@@ -122,8 +122,8 @@ mysql -u root -p zhou_portfolio < 24001010523-周雨欣.sql
 
 ## 7. 发布链接
 
-- GitHub / Gitee 仓库：待发布后填写
-- 在线访问地址：待发布后填写
+- GitHub 仓库：<https://github.com/523zyx/zyx0523>
+- 在线访问地址：本地运行 `http://localhost:9523`（部署后补充）
 
 ## 8. 页面与技术路线说明
 
