@@ -182,4 +182,20 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
+## 12. 2026-12-07 14:05 | 执行 Task 5：前台与公共接口
+
+**提示词全文**
+
+```text
+好的，执行吧
+```
+
+**产出与修改说明**
+
+- 产出：14 个前台/公共接口与图形验证码接口全部实现并自测通过——作品列表、作品详情、作品搜索、相关推荐、收藏切换、分类列表、评论列表、发表评论、用户登录、用户注册、用户名查重、当前用户资料、修改资料、图形验证码；新增模型层 `models/zhou_work_model.js`、`zhou_category_model.js`、`zhou_comment_model.js`、`zhou_user_model.js`，控制器与路由按 `controllers/`、`routes/` 分别新增 5 个文件并挂载到 `app.js`；`utils/zhou_captcha.js` 用原生 SVG 生成验证码（答案只存服务端内存，5 分钟过期、校验一次即失效）。
+- 修改：收藏功能需要记录“谁收藏了哪件作品”，原有 4 张表无法支撑收藏/取消切换与个人中心“我的收藏”，新增关系表 `zhou_likes`（12 条测试数据）并按顺序追加到 `backend/zhou_database.md`；`middlewares/zhou_auth_middleware.js` 增加可选鉴权 `zhouOptionalAuth`，使详情页在携带 token 时返回 `liked` 状态；`backend/zhou_interface.md` 追加 14 个接口的请求/响应示例与 41 项自测记录；自测使用 9524 临时端口与临时账号，测完清理临时数据并把误加的收藏数还原。
+- 自测结果：41 项断言全部通过（含 400 参数错误、401 未登录、404 不存在等分支）。
+
+---
+
 > 后续开发指令将继续追加于此文件。

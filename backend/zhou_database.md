@@ -219,3 +219,58 @@ INSERT INTO zhou_comments (id, work_id, user_id, content, status, created_at) VA
 测试账号：管理员 `zhouyuxin` / `admin123`、`wanglaoshi` / `admin123`；普通用户 `lintongxue` 等 / `123456`（数据库中均为 bcrypt 密文）。
 
 说明：作品封面 `frontend/images/zhou_work_1.svg` ~ `zhou_work_12.svg` 为本地原创渐变占位图，后续可替换为实际截图。
+
+---
+
+## 2026-12-07 新增收藏关系表 zhou_likes（收藏功能）
+
+### 字段说明
+
+**zhou_likes（作品收藏表）**
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| id | INT UNSIGNED AUTO_INCREMENT | 主键 |
+| work_id | INT UNSIGNED | 外键 → zhou_works.id（级联删除） |
+| user_id | INT UNSIGNED | 外键 → zhou_users.id |
+| created_at | DATETIME | 收藏时间 |
+
+说明：作品收藏需要记录“谁收藏了哪件作品”，否则无法实现收藏/取消收藏切换与个人中心“我的收藏”，因此新增该关系表；`(work_id, user_id)` 建唯一索引防止重复收藏，`zhou_works.likes` 字段与该表的记录数保持同步（测试数据中 likes 为历史累计值，实际增删按表内记录加减）。
+
+### 执行 SQL（按顺序）
+
+```sql
+USE zhou_portfolio;
+
+CREATE TABLE zhou_likes (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
+  work_id INT UNSIGNED NOT NULL COMMENT '收藏的作品',
+  user_id INT UNSIGNED NOT NULL COMMENT '收藏用户',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '收藏时间',
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_zhou_likes_work_user (work_id, user_id),
+  KEY idx_zhou_likes_user (user_id),
+  CONSTRAINT fk_zhou_likes_work FOREIGN KEY (work_id) REFERENCES zhou_works (id) ON DELETE CASCADE,
+  CONSTRAINT fk_zhou_likes_user FOREIGN KEY (user_id) REFERENCES zhou_users (id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '作品收藏表';
+
+INSERT INTO zhou_likes (id, work_id, user_id, created_at) VALUES
+  (1, 1, 3, '2026-11-20 09:30:00'),
+  (2, 1, 4, '2026-11-21 10:40:00'),
+  (3, 2, 3, '2026-11-27 11:20:00'),
+  (4, 2, 5, '2026-11-28 14:35:00'),
+  (5, 2, 6, '2026-11-29 09:55:00'),
+  (6, 3, 7, '2026-12-02 09:25:00'),
+  (7, 4, 4, '2026-10-30 16:50:00'),
+  (8, 5, 5, '2026-12-02 13:15:00'),
+  (9, 5, 9, '2026-12-03 10:35:00'),
+  (10, 6, 3, '2026-12-01 10:05:00'),
+  (11, 7, 8, '2026-11-22 15:12:00'),
+  (12, 8, 10, '2026-11-27 19:40:00');
+```
+
+### 执行结果
+
+| 表 | 记录数 |
+| --- | --- |
+| zhou_likes | 12 |

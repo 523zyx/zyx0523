@@ -20,12 +20,12 @@
   - [x] SubTask 4.2: 连接池已有，新增 `models/zhou_db_helper.js`（query / queryOne / transaction，保证释放连接）
   - [x] SubTask 4.3: JWT 鉴权中间件 `middlewares/zhou_auth_middleware.js`（登录校验、管理员校验、签发 token）
   - [x] SubTask 4.4: 静态资源与前端路由（`express.static` 托管 `frontend/`）确认，`.env` 增加 JWT 配置
-- [ ] Task 5: 前台与公共接口实现（14 个，Task 3、4 完成后）
-  - [ ] SubTask 5.1: 作品列表 / 详情 / 搜索 / 相关推荐
-  - [ ] SubTask 5.2: 分类列表（含各分类作品数）
-  - [ ] SubTask 5.3: 注册 / 登录 / 用户名查重 / 当前用户 / 修改资料 / 图形验证码
-  - [ ] SubTask 5.4: 评论列表 / 发表评论 / 收藏点赞
-  - [ ] SubTask 5.5: 逐个用 Postman 或 PowerShell 测试并保存请求响应示例，同步 `backend/zhou_interface.md`
+- [x] Task 5: 前台与公共接口实现（14 个，Task 3、4 完成后）
+  - [x] SubTask 5.1: 作品列表 / 详情 / 搜索 / 相关推荐
+  - [x] SubTask 5.2: 分类列表（含各分类作品数）
+  - [x] SubTask 5.3: 注册 / 登录 / 用户名查重 / 当前用户 / 修改资料 / 图形验证码
+  - [x] SubTask 5.4: 评论列表 / 发表评论 / 收藏点赞
+  - [x] SubTask 5.5: 逐个用 Postman 或 PowerShell 测试并保存请求响应示例，同步 `backend/zhou_interface.md`
 - [ ] Task 6: 后台接口与统计
   - [ ] SubTask 6.1: 作品 / 分类 / 用户三套 CRUD（含搜索、分页）+ 鉴权
   - [ ] SubTask 6.2: `/api/admin/stat/overview` 返回分类作品数、近 7 天新增、用户与作品总数
