@@ -2623,3 +2623,184 @@ body::after {
     padding: 0 16px 32px;
   }
 }
+
+/* ===== 站内大模型助手（Task 12） ===== */
+
+.zhou_chat_layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 22px;
+  align-items: start;
+}
+
+.zhou_chat_panel {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--zhou_line);
+  border-radius: 20px;
+  background: var(--zhou_glass);
+}
+
+.zhou_chat_messages {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 480px;
+  min-height: 300px;
+  padding: 6px 4px 14px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.zhou_msg {
+  display: flex;
+  gap: 10px;
+  max-width: 86%;
+  animation: zhou_rise 0.45s cubic-bezier(0.22, 0.68, 0, 1) both;
+}
+
+.zhou_msg.is_user {
+  flex-direction: row-reverse;
+  align-self: flex-end;
+}
+
+.zhou_msg_avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #06131c;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--zhou_accent), var(--zhou_accent_2));
+}
+
+.zhou_msg.is_user .zhou_msg_avatar {
+  color: var(--zhou_text);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.zhou_msg_bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 15px;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--zhou_text_dim);
+  word-break: break-word;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--zhou_line);
+  border-radius: 4px 14px 14px 14px;
+}
+
+.zhou_msg.is_user .zhou_msg_bubble {
+  color: var(--zhou_text);
+  background: rgba(110, 231, 255, 0.12);
+  border-color: rgba(110, 231, 255, 0.32);
+  border-radius: 14px 4px 14px 14px;
+}
+
+.zhou_msg_text {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.zhou_msg_source {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--zhou_text_faint);
+}
+
+.zhou_typing {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  height: 18px;
+}
+
+.zhou_typing span {
+  width: 6px;
+  height: 6px;
+  background: var(--zhou_accent);
+  border-radius: 50%;
+  opacity: 0.35;
+  animation: zhou_typing_dot 1.1s ease-in-out infinite;
+}
+
+.zhou_typing span:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.zhou_typing span:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes zhou_typing_dot {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.zhou_chat_quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 0 14px;
+  border-top: 1px solid var(--zhou_line);
+}
+
+.zhou_chat_form {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.zhou_chat_input {
+  flex: 1;
+  min-height: 76px;
+  max-height: 160px;
+  padding: 12px 14px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.zhou_chat_tip {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--zhou_text_faint);
+}
+
+.zhou_side_title_gap {
+  margin-top: 18px;
+}
+
+@media (max-width: 900px) {
+  .zhou_chat_layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zhou_msg {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zhou_msg {
+    animation: none;
+  }
+
+  .zhou_typing span {
+    animation: none;
+  }
+}

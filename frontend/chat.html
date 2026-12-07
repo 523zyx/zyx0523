@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!-- 姓名：周雨欣 | 学号：24001010523 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="站内助手 - 周雨欣个人作品展示" />
+  <title>站内助手 | 周雨欣 24001010523</title>
+  <link rel="stylesheet" href="fonts/zhou_iconfont.css" />
+  <link rel="stylesheet" href="css/zhou_style.css" />
+</head>
+<body>
+  <div class="zhou_progress"><span class="zhou_progress_bar" id="zhou_progress_bar"></span></div>
+
+  <header class="zhou_site_header" id="zhou_site_header">
+    <div class="zhou_site_header_inner">
+      <a class="zhou_logo" href="index.html">
+        <span class="zhou_logo_mark">周</span>
+        <span class="zhou_logo_text">周雨欣 · 作品集<small>PORTFOLIO 2026</small></span>
+      </a>
+
+      <nav class="zhou_site_nav" id="zhou_site_nav">
+        <a class="zhou_site_nav_link" href="index.html"><i class="zhou_icon zhou_icon-home"></i>首页</a>
+        <a class="zhou_site_nav_link" href="list.html"><i class="zhou_icon zhou_icon-grid"></i>作品列表</a>
+        <a class="zhou_site_nav_link" href="search.html"><i class="zhou_icon zhou_icon-search"></i>搜索</a>
+        <a class="zhou_site_nav_link" href="chat.html"><i class="zhou_icon zhou_icon-comment"></i>站内助手</a>
+        <a class="zhou_site_nav_link" href="about.html"><i class="zhou_icon zhou_icon-info"></i>关于我</a>
+        <a class="zhou_site_nav_link" href="database.html"><i class="zhou_icon zhou_icon-server"></i>数据库自检</a>
+      </nav>
+
+      <div class="zhou_site_actions">
+        <span data-zhou-user-entry></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="zhou_page">
+    <nav class="zhou_breadcrumb">
+      <a href="index.html">首页</a>
+      <span>/</span>
+      <span>站内助手</span>
+    </nav>
+
+    <section class="zhou_hero zhou_hero_compact">
+      <p class="zhou_eyebrow">AI ASSISTANT</p>
+      <h1 class="zhou_title zhou_title_page">站内助手</h1>
+      <p class="zhou_subtitle">可以问站点内容、作品推荐、接口与数据库设计；回答由后端代理调用大模型生成。</p>
+    </section>
+
+    <section class="zhou_section">
+      <div class="zhou_chat_layout">
+        <div class="zhou_chat_panel">
+          <div class="zhou_chat_messages" id="zhou_chat_messages"></div>
+
+          <div class="zhou_chat_quick" id="zhou_chat_quick">
+            <button class="zhou_chip" type="button">推荐几个作品</button>
+            <button class="zhou_chip" type="button">接口是怎么分层的</button>
+            <button class="zhou_chip" type="button">数据库有哪些表</button>
+            <button class="zhou_chip" type="button">怎么收藏作品</button>
+          </div>
+
+          <form class="zhou_chat_form" id="zhou_chat_form" novalidate>
+            <textarea
+              class="zhou_input zhou_chat_input"
+              id="zhou_chat_input"
+              maxlength="500"
+              placeholder="输入问题，Enter 发送，Shift + Enter 换行"
+            ></textarea>
+            <button class="zhou_btn" id="zhou_chat_send" type="submit">
+              <i class="zhou_icon zhou_icon-arrow-right"></i> 发送
+            </button>
+          </form>
+
+          <p class="zhou_chat_tip">
+            回答由后端 <code>/api/llm/chat</code> 代理生成；未在 <code>.env</code> 配置密钥或调用失败时自动降级为站内知识库回答，演示不会中断。
+          </p>
+        </div>
+
+        <aside class="zhou_side_card">
+          <h3 class="zhou_side_title">可以这样问</h3>
+          <div class="zhou_side_row"><span>作品推荐</span><span class="zhou_side_value">按分类推荐作品</span></div>
+          <div class="zhou_side_row"><span>接口设计</span><span class="zhou_side_value">分层与响应格式</span></div>
+          <div class="zhou_side_row"><span>数据库</span><span class="zhou_side_value">表结构与字段</span></div>
+          <div class="zhou_side_row"><span>功能使用</span><span class="zhou_side_value">收藏 / 评论 / 搜索</span></div>
+
+          <h3 class="zhou_side_title zhou_side_title_gap">技术说明</h3>
+          <p class="zhou_empty_desc">
+            前端把对话历史压缩为最近 6 条一并发给后端；后端补全系统提示词后请求大模型接口，超时 20 秒并做失败降级。
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="zhou_site_footer">
+    <div class="zhou_site_footer_inner">
+      <div class="zhou_footer_col">
+        <a class="zhou_logo" href="index.html">
+          <span class="zhou_logo_mark">周</span>
+          <span class="zhou_logo_text">周雨欣 · 作品集<small>PORTFOLIO 2026</small></span>
+        </a>
+        <p class="zhou_footer_desc">
+          《高级网页设计 I》三级项目 · 个人作品展示（自选题目）。前端原生 HTML / CSS / JavaScript，
+          后端 Node.js + Express，数据库 MySQL，接口统一以 /api 为前缀。
+        </p>
+      </div>
+
+      <div class="zhou_footer_col">
+        <h3 class="zhou_footer_title">页面导航</h3>
+        <a class="zhou_footer_link" href="index.html"><i class="zhou_icon zhou_icon-home"></i>首页</a>
+        <a class="zhou_footer_link" href="list.html"><i class="zhou_icon zhou_icon-grid"></i>作品列表</a>
+        <a class="zhou_footer_link" href="search.html"><i class="zhou_icon zhou_icon-search"></i>搜索</a>
+        <a class="zhou_footer_link" href="chat.html"><i class="zhou_icon zhou_icon-comment"></i>站内助手</a>
+        <a class="zhou_footer_link" href="about.html"><i class="zhou_icon zhou_icon-info"></i>关于我</a>
+        <a class="zhou_footer_link" href="profile.html"><i class="zhou_icon zhou_icon-dashboard"></i>个人中心</a>
+        <a class="zhou_footer_link" href="admin.html"><i class="zhou_icon zhou_icon-server"></i>后台管理</a>
+      </div>
+
+      <div class="zhou_footer_col">
+        <h3 class="zhou_footer_title">联系方式</h3>
+        <p class="zhou_footer_item"><i class="zhou_icon zhou_icon-mail"></i>zhouyuxin@example.com</p>
+        <p class="zhou_footer_item"><i class="zhou_icon zhou_icon-user"></i>24001010523 周雨欣</p>
+        <p class="zhou_footer_item"><i class="zhou_icon zhou_icon-server"></i>后端服务端口 9523</p>
+      </div>
+    </div>
+
+    <div class="zhou_footer_bottom">
+      <span>© 2026 周雨欣 · 24001010523 · 个人作品展示</span>
+      <span>原生 HTML / CSS / JavaScript + Node.js + MySQL</span>
+    </div>
+  </footer>
+
+  <button class="zhou_backtop" id="zhou_backtop" type="button" aria-label="回到顶部">
+    <i class="zhou_icon zhou_icon-arrow-up"></i>
+  </button>
+
+  <script src="js/zhou_common.js"></script>
+  <script src="js/zhou_chat.js"></script>
+</body>
+</html>

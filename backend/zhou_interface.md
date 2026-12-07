@@ -1401,3 +1401,63 @@ Authorization: Bearer <token>
 | `/api/admin/stat/overview` | 总计、8 个分类、近 7 天、浏览量前 5 | 通过 |
 
 自测产生的作品、分类、用户均已通过接口删除，复核数据保持 `zhou_works` 12、`zhou_categories` 8、`zhou_users` 10。
+
+---
+
+## 32. 站内助手对话（大模型代理）
+
+- 接口路径：`/api/llm/chat`
+- HTTP 方法：`POST`
+- 请求参数（`Content-Type: application/json`）：
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `message` | string | 是 | 用户问题，1-500 字 |
+| `history` | array | 否 | 历史对话，最多取最近 6 条，元素为 `{ role, content }`，role 只能为 `user` / `assistant` |
+
+请求示例：
+
+```json
+{
+  "message": "推荐几个作品",
+  "history": [
+    { "role": "user", "content": "你好" },
+    { "role": "assistant", "content": "你好，我是站内助手。" }
+  ]
+}
+```
+
+- 响应格式：`{ "code": 0, "msg": "提示信息", "data": { "reply": "", "source": "api|local" } }`
+
+成功示例（已配置密钥，走真实大模型）：
+
+```json
+{
+  "code": 0,
+  "msg": "大模型回复成功",
+  "data": { "reply": "推荐看看「作品展示站前后端联调」和「Canvas 粒子背景实验」……", "source": "api" }
+}
+```
+
+成功示例（未配置密钥或调用失败，降级为本地知识库）：
+
+```json
+{
+  "code": 0,
+  "msg": "未配置大模型密钥，已返回本地回答",
+  "data": {
+    "reply": "本站共收录 12 个作品，分为前端页面、课程项目、UI 设计……",
+    "source": "local"
+  }
+}
+```
+
+失败示例（问题为空）：
+
+```json
+{ "code": 400, "msg": "请输入问题内容", "data": null }
+```
+
+说明：密钥只放在 `backend/.env`（`LLM_API_KEY`、`LLM_BASE_URL`、`LLM_MODEL`），接口按 OpenAI 兼容格式请求，超时 20 秒；任何异常都会降级为本地知识库回答，保证演示不中断。
+
+- 修改时间：2026-12-07

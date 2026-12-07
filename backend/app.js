@@ -16,6 +16,7 @@ const zhouCategoryRouter = require('./routes/zhou_category_routes');
 const zhouCommentRouter = require('./routes/zhou_comment_routes');
 const zhouUserRouter = require('./routes/zhou_user_routes');
 const zhouCaptchaRouter = require('./routes/zhou_captcha_routes');
+const zhouLlmRouter = require('./routes/zhou_llm_routes');
 const zhouAdminRouter = require('./routes/zhou_admin_routes');
 const { zhouFail } = require('./utils/zhou_response');
 
@@ -38,6 +39,7 @@ zhouApp.use('/api', zhouCategoryRouter);
 zhouApp.use('/api', zhouCommentRouter);
 zhouApp.use('/api', zhouUserRouter);
 zhouApp.use('/api', zhouCaptchaRouter);
+zhouApp.use('/api', zhouLlmRouter);
 zhouApp.use('/api', zhouAdminRouter);
 
 // 未匹配的接口统一返回 404
