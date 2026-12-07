@@ -10,6 +10,7 @@ const cors = require('cors');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 
 const zhouHealthRouter = require('./routes/zhou_health_routes');
+const zhouDatabaseRouter = require('./routes/zhou_database_routes');
 
 const zhouApp = express();
 const ZHOU_PORT = Number(process.env.PORT) || 9523;
@@ -24,6 +25,7 @@ zhouApp.use(express.static(path.join(__dirname, '..', 'frontend')));
 
 // 业务接口统一挂载在 /api 下
 zhouApp.use('/api', zhouHealthRouter);
+zhouApp.use('/api', zhouDatabaseRouter);
 
 // 未匹配的接口统一返回 404
 zhouApp.use((req, res) => {
