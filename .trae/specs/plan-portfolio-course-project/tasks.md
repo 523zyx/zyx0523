@@ -58,11 +58,13 @@
   - [x] SubTask 13.1: 逐项核对 8 个 JS 效果与 5 处动画（含触发条件、时长、缓动）
   - [x] SubTask 13.2: 全局搜索确认无 CDN、无 Vue/React/jQuery/Bootstrap、无带文字截图充当图片
   - [x] SubTask 13.3: 检查所有文件头注释、`zhou_` 前缀命名、英文文件名、`viewport`
-- [ ] Task 14: 文档收尾、导出与发布
-  - [ ] SubTask 14.1: 补全 `README.md`（发布链接、运行与数据库初始化步骤）与 `AGENTS.md`
-  - [ ] SubTask 14.2: 导出 `24001010523-周雨欣-prompt.md`、`-interface.md`、`-database.md`、`.sql`
-  - [ ] SubTask 14.3: Git 推送到 GitHub / Gitee 公开仓库，按阶段补提交，确认 ≥ 3 次且 message 规范
+- [x] Task 14: 文档收尾、导出与发布
+  - [x] SubTask 14.1: 补全 `README.md`（发布链接、运行与数据库初始化步骤）与 `AGENTS.md`
+  - [x] SubTask 14.2: 导出 `24001010523-周雨欣-prompt.md`、`-interface.md`、`-database.md`、`.sql`
+  - [x] SubTask 14.3: Git 推送到 GitHub / Gitee 公开仓库，按阶段补提交，确认 ≥ 3 次且 message 规范
   - [ ] SubTask 14.4: 录制 1–3 分钟 MP4 演示视频，按模板撰写项目报告（页面原图与实现图对照）
+    - 已完成：`docs/report/24001010523-周雨欣-项目报告.docx`（含 10 组原型 / 实现对照）与 `docs/report/zhou_video_script.md` 录屏脚本
+    - 待完成：按脚本录制并导出 MP4（需人工录屏）
 
 # Task Dependencies
 
