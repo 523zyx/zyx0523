@@ -214,4 +214,20 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
+## 14. 2026-12-07 14:45 | 执行 Task 7：前端公共部分
+
+**提示词全文**
+
+```text
+好的，执行吧
+```
+
+**产出与修改说明**
+
+- 产出：新增本地 iconfont——用 Node 与自制 SVG 路径生成 `frontend/fonts/zhou_iconfont.ttf` 与 `.woff`（16 个原创图标：home、grid、search、info、heart、comment、user、mail、server、arrow-up、arrow-right、plus、edit、trash、dashboard、close），配套 `frontend/fonts/zhou_iconfont.css` 声明 `@font-face` 与 `.zhou_icon-*` 类；新增 `frontend/js/zhou_common.js`，统一暴露 `window.Zhou`（token 读写、`request`/`get` 请求封装与 401 拦截跳转登录、`toast` 轻提示、`formatDate`/`getQuery`/`escape` 工具、`addView`/`getViews` 浏览记录、`initPage` 初始化滚动进度条、导航吸顶、回到顶部、导航高亮、登录入口）；`frontend/css/zhou_style.css` 增补全站页头、三栏页脚、作品卡片、表格、分页、表单扩展、选项卡、搜索框、空状态、骨架屏、轻提示、抽屉、统计卡、正文排版等公共组件类，并新增 `.zhou_page` 内容容器。
+- 修改：`index.html` 与 `database.html` 改为统一结构（`.zhou_site_header` 吸顶页头 + `.zhou_page` 主体 + `.zhou_site_footer` 三栏页脚 + 进度条 + 回到顶部按钮），页头导航、页脚联系方式、首页导航卡片三处使用本地 iconfont；清理失效的 `.zhou_wrap`、`.zhou_header`、`.zhou_footer` 旧样式与 `fonts/`、`images/` 下多余 `.gitkeep`。
+- 自测结果：浏览器实测 16 个图标全部渲染为可辨识图形（据此修正信封图标的折痕方向）；首页与数据库页页头在 900px 宽度下 5 个导航不裁切、当前页高亮、页脚三栏完整、控制台无报错；全仓库无 CDN 资源引用。
+
+---
+
 > 后续开发指令将继续追加于此文件。

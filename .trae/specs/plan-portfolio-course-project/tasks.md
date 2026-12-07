@@ -30,11 +30,11 @@
   - [x] SubTask 6.1: 作品 / 分类 / 用户三套 CRUD（含搜索、分页）+ 鉴权
   - [x] SubTask 6.2: `/api/admin/stat/overview` 返回分类作品数、近 7 天新增、用户与作品总数
   - [x] SubTask 6.3: 验证无 token 与普通用户 token 均被拦截（401）
-- [ ] Task 7: 前端公共部分
-  - [ ] SubTask 7.1: 统一页头/页脚结构（各页复制统一结构，样式集中在 `zhou_style.css`）
-  - [ ] SubTask 7.2: `js/zhou_common.js`（token 读写、请求封装、401 拦截、导航吸顶、回到顶部、滚动进度）
-  - [ ] SubTask 7.3: 本地 iconfont 引入并用于 ≥ 3 处；本地图片素材放入 `frontend/images/`
-  - [ ] SubTask 7.4: 核查主样式复用，补齐卡片、表格、表单、分页、按钮等组件类
+- [x] Task 7: 前端公共部分
+  - [x] SubTask 7.1: 统一页头/页脚结构（各页复制统一结构，样式集中在 `zhou_style.css`）
+  - [x] SubTask 7.2: `js/zhou_common.js`（token 读写、请求封装、401 拦截、导航吸顶、回到顶部、滚动进度）
+  - [x] SubTask 7.3: 本地 iconfont 引入并用于 ≥ 3 处；本地图片素材放入 `frontend/images/`
+  - [x] SubTask 7.4: 核查主样式复用，补齐卡片、表格、表单、分页、按钮等组件类
 - [ ] Task 8: 前台一级/二级/三级页面
   - [ ] SubTask 8.1: 重构 `index.html` 首页（个人信息、轮播、分类 tab、最新作品接口渲染、canvas 动画保留）
   - [ ] SubTask 8.2: 新建 `list.html`（分类筛选、卡片列表、分页、搜索框）
