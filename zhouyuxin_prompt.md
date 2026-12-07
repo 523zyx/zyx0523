@@ -382,4 +382,86 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
+## 24. 2026-12-07 20:05 | 运行项目查看效果
+
+**提示词全文**
+
+```text
+运行项目我要看效果
+```
+
+**产出与修改说明**
+
+- 检查后端 `/api/health` 返回 `database: connected`，通过 `Start-Process` 在默认浏览器打开 http://localhost:9523/index.html。
+- 输出全部页面地址与测试账号（管理员 `zhouyuxin / admin123`、普通用户 `lintongxue / 123456`）以及建议体验顺序，便于课堂演示。
+
+---
+
+## 25. 2026-12-07 20:30 | 配置大模型、作品改为真实课程作品、封面美化
+
+**提示词全文**
+
+```text
+要配置大模型密钥 然后我的作品是在D:\UNIVERSITY\Grade2 先不着急做报告 先把内容弄对 然后作品的那个页面 我图片的这些地方 帮我弄好看一点 不要这个样子什么都没有
+```
+
+**产出与修改说明**
+
+- 诊断空白原因：12 条作品封面原为程序生成的纯渐变 SVG 占位图，卡片上确实只有色块没有内容。
+- 作品数据：把 12 条占位作品按 `D:\UNIVERSITY\Grade2` 的真实课程作品重写，含标题、摘要、正文技术要点、技术栈、标签与分类（数据大屏、Three.js、智能客服架构图、Mermaid、粒子动画、异步流程、商品列表、定时器、fetch 接口、数 7 游戏、数据类型卡片、本站）。
+- 封面：逐页截取 11 个作品页面 + 本站首页，统一裁成 16:10、1280×800，存为 `frontend/images/zhou_cover_01.jpg` ~ `12.jpg`。
+- 样式：作品卡封面增加底部渐隐遮罩与悬停浮出的「查看详情 →」胶囊按钮，封面轻微缩放。
+- 校验：列表页与首页 12 张封面全部 1280×800 加载成功，无 404。
+
+---
+
+## 26. 2026-12-07 20:45 | 作品演示页并入项目
+
+**提示词全文**
+
+```text
+好的，执行吧
+```
+
+**产出与修改说明**
+
+- 把 `D:\UNIVERSITY\Grade2` 的 12 个作品页面与其 `cdn/css/font/img/js` 资源复制到项目根目录 `demo/`。
+- `backend/app.js` 增加 `zhouApp.use('/demo', express.static(...))`，作品详情页「在线演示」按钮跳转到对应页面。
+- 12 条作品补充 `demo_url` 并写入 `backend/zhou_database.md`；README 目录树补 `demo/`。
+- 校验：`/demo/18-8.html` 与本地 echarts 资源均 200，详情页 id=1 点击后在数据大屏页面渲染出 9 个 canvas 图表，控制台无报错。
+
+---
+
+## 27. 2026-12-07 21:10 | 接入真实大模型
+
+**提示词全文**
+
+```text
+sk-enfyntcphjxtssbisqfemdzcjmmwehowkjcngiogmqgbhwzc
+```
+
+**产出与修改说明**
+
+- 该密钥在 DeepSeek 官方接口返回 `Authentication Fails`，逐个平台验证后确认属于硅基流动（SiliconFlow），故配置为 `LLM_BASE_URL=https://api.siliconflow.cn/v1/chat/completions`、`LLM_MODEL=deepseek-ai/DeepSeek-V3`，密钥只写入 `backend/.env`（已被 .gitignore 排除）。
+- 接口 `/api/llm/chat` 由本地兜底切换为真实回答（`source=api`），浏览器端回复气泡显示「由大模型生成」。
+- 修正助手知识：系统提示词补充 12 个真实作品、8 个分类、30 个接口与「在线演示」能力；本地兜底文案中过时的「28 个接口 / 前台 14 + 后台 14」改为实际数量。
+- README 的环境变量示例同步改为硅基流动配置，并说明可替换为任意 OpenAI 兼容服务。
+
+---
+
+## 28. 2026-12-07 21:30 | 交付件同步与 favicon
+
+**提示词全文**
+
+```text
+好的，先处理交付件同步和 favicon
+```
+
+**产出与修改说明**
+
+- 补齐第 24-27 条提示词记录，随后重新导出 `24001010523-周雨欣-prompt.md`、`-interface.md`、`-database.md`，并由 `backend/zhou_database.md` 重新汇总生成 `-database.sql`（含真实作品数据与 demo_url 的 UPDATE 语句）。
+- 新增 `frontend/favicon.svg`（深色圆角 + 青紫渐变 Z 字），并在 11 个 HTML 的 `<title>` 后插入 `link rel="icon"`，消除控制台 `GET /favicon.ico` 404。
+
+---
+
 > 后续开发指令将继续追加于此文件。
