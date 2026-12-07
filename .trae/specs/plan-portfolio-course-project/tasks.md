@@ -39,10 +39,10 @@
   - [x] SubTask 8.1: 重构 `index.html` 首页（个人信息、轮播、分类 tab、最新作品接口渲染、canvas 动画保留）
   - [x] SubTask 8.2: 新建 `list.html`（分类筛选、卡片列表、分页、搜索框）
   - [x] SubTask 8.3: 新建 `detail.html`（URL 传参、详情接口、浏览量、收藏、评论、相关推荐）
-- [ ] Task 9: 登录、注册、个人中心
-  - [ ] SubTask 9.1: `login.html`（校验、验证码、token 保存、登录态保持）
-  - [ ] SubTask 9.2: `register.html`（正则校验、用户名查重、注册成功跳登录）
-  - [ ] SubTask 9.3: `profile.html`（资料展示与修改、收藏与浏览记录、退出登录、未登录拦截）
+- [x] Task 9: 登录、注册、个人中心
+  - [x] SubTask 9.1: `login.html`（校验、验证码、token 保存、登录态保持）
+  - [x] SubTask 9.2: `register.html`（正则校验、用户名查重、注册成功跳登录）
+  - [x] SubTask 9.3: `profile.html`（资料展示与修改、收藏与浏览记录、退出登录、未登录拦截）
 - [ ] Task 10: 搜索页与关于页
   - [ ] SubTask 10.1: `search.html`（关键词搜索、搜索历史、分页、空状态）
   - [ ] SubTask 10.2: `about.html`（个人经历、技能、联系方式）
