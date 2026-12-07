@@ -101,11 +101,11 @@ PORT=9523
 JWT_SECRET=自定义的随机字符串
 JWT_EXPIRES_IN=7d
 LLM_API_KEY=
-LLM_BASE_URL=https://api.deepseek.com/v1/chat/completions
-LLM_MODEL=deepseek-chat
+LLM_BASE_URL=https://api.siliconflow.cn/v1/chat/completions
+LLM_MODEL=deepseek-ai/DeepSeek-V3
 ```
 
-`LLM_API_KEY` 留空时 AI 助手自动降级为站内知识库回答，不影响其他功能演示；填入任意 OpenAI 兼容服务密钥后即切换为真实大模型回复。
+`LLM_API_KEY` 留空时 AI 助手自动降级为站内知识库回答，不影响其他功能演示；填入任意 OpenAI 兼容服务的密钥（如硅基流动、DeepSeek 官方）并同步修改 `LLM_BASE_URL` 与 `LLM_MODEL` 后即切换为真实大模型回复。
 
 3. 启动服务：
 

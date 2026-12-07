@@ -9,7 +9,12 @@ const ZHOU_SYSTEM_PROMPT =
   '你是「周雨欣个人作品展示」网站的站内助手，回答要简洁、友好、分点表达，控制在 200 字以内。' +
   '本站技术栈为原生 HTML/CSS/JavaScript + Node.js/Express + MySQL，端口 9523，接口统一以 /api 为前缀。' +
   '页面包括首页、作品列表 list.html、作品详情 detail.html、搜索 search.html、关于 about.html、登录 login.html、' +
-  '注册 register.html、个人中心 profile.html、后台管理 admin.html。若问题超出站点范围，可以简短回答后引导回站点内容。';
+  '注册 register.html、个人中心 profile.html、后台管理 admin.html、AI 助手 chat.html。' +
+  '本站收录 12 个作品：数据大屏 · 地理飞线圈、Three.js 三维场景、智能客服架构图、Mermaid 三类图表、粒子文字动画、' +
+  '异步流程 · 包饺子、商品列表 · dummyjson、两种定时器、fetch 请求接口、数 7 游戏、数据类型卡片、个人作品展示网站（本站）。' +
+  '分类共 8 个：前端页面、课程项目、UI 设计、工具作品、练习组件、Canvas 动画、数据可视化、全栈联调。' +
+  '每个作品详情页都有「在线演示」按钮，可直接打开对应作品页面。' +
+  '若问题超出站点范围，可以简短回答后引导回站点内容。';
 
 const ZHOU_LLM_TIMEOUT = 20000;
 
@@ -24,14 +29,16 @@ function zhouLocalAnswer(zhouMessage) {
   if (/作品|推荐|案例/.test(zhouText)) {
     return (
       '本站共收录 12 个作品，分为前端页面、课程项目、UI 设计、工具作品、练习组件、Canvas 动画、数据可视化、全栈联调 8 个分类。\n' +
-      '可以在「作品列表」按分类筛选，也可以在首页看推荐轮播；点开卡片即可查看详情、收藏和评论。'
+      '代表作有：数据大屏 · 地理飞线圈、Three.js 三维场景、智能客服架构图、Mermaid 三类图表、粒子文字动画。\n' +
+      '可以在「作品列表」按分类筛选，也可以在首页看推荐轮播；详情页的「在线演示」可直接打开作品页面。'
     );
   }
 
   if (/接口|后端|express|api/.test(zhouText)) {
     return (
-      '后端使用 Node.js + Express，按 routes / controllers / models / middlewares / utils 分层，共 28 个接口。\n' +
-      '前台 14 个（作品、分类、评论、用户、验证码等），后台 14 个（三套 CRUD + 统计），全部以 /api 为前缀，统一返回 { code, msg, data }。'
+      '后端使用 Node.js + Express，按 routes / controllers / models / middlewares / utils 分层，共 30 个接口。\n' +
+      '前台与公共 16 个（作品、分类、评论、用户、验证码、健康检查等），后台 13 个（三套 CRUD + 统计），大模型 1 个，' +
+      '全部以 /api 为前缀，统一返回 { code, msg, data }。'
     );
   }
 
@@ -72,7 +79,7 @@ function zhouLocalAnswer(zhouMessage) {
 
   return (
     '这是周雨欣的个人作品展示站，你可以问我：推荐作品、接口设计、数据库表结构、收藏与评论怎么用、搜索怎么玩、后台管理怎么进。\n' +
-    '（当前未配置大模型密钥，返回的是站内本地回答，配置 LLM_API_KEY 后可切换为真实大模型回复。）'
+    '（大模型暂时不可用，返回的是站内本地回答；配置 LLM_API_KEY 后可切换为真实大模型回复。）'
   );
 }
 
