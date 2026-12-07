@@ -263,4 +263,20 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
+## 17. 2026-12-07 15:50 | 执行 Task 10：搜索页与关于页
+
+**提示词全文**
+
+```text
+好的，继续执行 Task 10
+```
+
+**产出与修改说明**
+
+- 产出：新增 `frontend/search.html`（搜索框、关键词命中提示、搜索结果卡片、分页、无关键词与无结果两种空状态、搜索历史标签与清空），新增 `frontend/about.html`（个人简介、学习与项目经历时间线、技能条、联系方式四栏内容）；新增脚本 `js/zhou_search.js`（搜索历史读写 localStorage、地址栏同步 `kw`/`page`、分页复用 `Zhou.renderPager`）与 `js/zhou_about.js`（IntersectionObserver 滚动渐显 + 技能条进场动画，兼容“减少动态效果”）。
+- 修改：`css/zhou_style.css` 增补搜索框、搜索历史 chip、搜索信息行、时间线、联系方式条目、渐显动画与两栏关于页布局；`about.html` 去掉行内样式改用 `.zhou_stack` 竖排容器；修复 `zhou_about.js` 技能条只填充第一条的问题（`querySelector` 改 `querySelectorAll`）。
+- 自测结果：浏览器实测 `search.html?kw=接口` 命中 1 条并显示计数，搜索「Canvas」后历史出现两个标签，搜索「zzzz」显示无结果空状态；关于页 4 个区块滚动后全部渐显，5 条技能条宽度分别为 90%/85%/80%/75%/70%，两个页面控制台均无报错。
+
+---
+
 > 后续开发指令将继续追加于此文件。

@@ -43,9 +43,9 @@
   - [x] SubTask 9.1: `login.html`（校验、验证码、token 保存、登录态保持）
   - [x] SubTask 9.2: `register.html`（正则校验、用户名查重、注册成功跳登录）
   - [x] SubTask 9.3: `profile.html`（资料展示与修改、收藏与浏览记录、退出登录、未登录拦截）
-- [ ] Task 10: 搜索页与关于页
-  - [ ] SubTask 10.1: `search.html`（关键词搜索、搜索历史、分页、空状态）
-  - [ ] SubTask 10.2: `about.html`（个人经历、技能、联系方式）
+- [x] Task 10: 搜索页与关于页
+  - [x] SubTask 10.1: `search.html`（关键词搜索、搜索历史、分页、空状态）
+  - [x] SubTask 10.2: `about.html`（个人经历、技能、联系方式）
 - [ ] Task 11: 后台管理页与仪表盘
   - [ ] SubTask 11.1: `admin.html` 左侧导航 + hash 视图切换 + 登录拦截
   - [ ] SubTask 11.2: 作品 / 分类 / 用户三视图的列表、搜索、分页、新增、编辑、删除表单与校验
