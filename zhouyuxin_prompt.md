@@ -230,4 +230,20 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
+## 15. 2026-12-07 15:10 | 执行 Task 8：前台一级/二级/三级页面
+
+**提示词全文**
+
+```text
+好的，继续执行 Task 8
+```
+
+**产出与修改说明**
+
+- 产出：重构 `frontend/index.html` 为个人信息区 + 推荐作品轮播 + 分类 tab + 最新作品 + 技能展示；新增 `frontend/list.html`（分类筛选、卡片列表、分页、搜索入口）与 `frontend/detail.html`（封面、标题、技术栈标签、收藏/演示/源码入口、正文、评论、相关推荐、作品信息侧栏）；新增脚本 `js/zhou_list.js`、`js/zhou_detail.js`，重写 `js/zhou_index.js`（保留 canvas 粒子背景，新增轮播自动播放与左右箭头、指示点切换、分类筛选、技能条动画）。
+- 修改：把作品卡片与分页渲染抽到 `js/zhou_common.js` 的 `Zhou.workCard` 与 `Zhou.renderPager`，供首页、列表页、搜索页复用；`css/zhou_style.css` 增补轮播、技能条、面包屑、详情两栏布局、评论列表、侧栏信息卡等样式，并把作品网格最小列宽调至 278px 让 960px 视口下保持三列。
+- 自测结果：首页接口渲染 6 张作品卡、8 个分类 + 全部、轮播 5 张可切换、技能条宽度正常；列表页 9 条/页、翻页与分类筛选后地址栏同步 `page`、`category` 参数；详情页 `detail.html?id=3` 正确渲染标题/正文/标签/评论 2 条/相关推荐 4 条，未登录点收藏跳转 `login.html?redirect=detail.html%3Fid%3D3`；三个页面控制台均无报错。
+
+---
+
 > 后续开发指令将继续追加于此文件。

@@ -35,10 +35,10 @@
   - [x] SubTask 7.2: `js/zhou_common.js`（token 读写、请求封装、401 拦截、导航吸顶、回到顶部、滚动进度）
   - [x] SubTask 7.3: 本地 iconfont 引入并用于 ≥ 3 处；本地图片素材放入 `frontend/images/`
   - [x] SubTask 7.4: 核查主样式复用，补齐卡片、表格、表单、分页、按钮等组件类
-- [ ] Task 8: 前台一级/二级/三级页面
-  - [ ] SubTask 8.1: 重构 `index.html` 首页（个人信息、轮播、分类 tab、最新作品接口渲染、canvas 动画保留）
-  - [ ] SubTask 8.2: 新建 `list.html`（分类筛选、卡片列表、分页、搜索框）
-  - [ ] SubTask 8.3: 新建 `detail.html`（URL 传参、详情接口、浏览量、收藏、评论、相关推荐）
+- [x] Task 8: 前台一级/二级/三级页面
+  - [x] SubTask 8.1: 重构 `index.html` 首页（个人信息、轮播、分类 tab、最新作品接口渲染、canvas 动画保留）
+  - [x] SubTask 8.2: 新建 `list.html`（分类筛选、卡片列表、分页、搜索框）
+  - [x] SubTask 8.3: 新建 `detail.html`（URL 传参、详情接口、浏览量、收藏、评论、相关推荐）
 - [ ] Task 9: 登录、注册、个人中心
   - [ ] SubTask 9.1: `login.html`（校验、验证码、token 保存、登录态保持）
   - [ ] SubTask 9.2: `register.html`（正则校验、用户名查重、注册成功跳登录）
