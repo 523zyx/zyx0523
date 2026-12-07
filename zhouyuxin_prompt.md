@@ -312,4 +312,22 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
+## 20. 2026-12-07 17:05 | 执行 Task 13：效果、动画与规范自查
+
+**提示词全文**
+
+```text
+好的，继续执行 Task 13
+```
+
+**产出与修改说明**
+
+- 规范自查：全局检索确认无 CDN 引用、无 Vue / React / jQuery / Bootstrap；`frontend/images/` 仅 12 个 SVG 原创封面，不存在“带文字截图当图片”；12 个 HTML 全部含 `viewport`，所有 HTML / CSS / 自写 JS 文件头部注释块齐全；前端文件名全部英文小写。
+- 修复：按用户确认，把 14 个状态类（`is_active`、`is_ok`、`is_error`、`is_open` 等，共 81 处）统一加前缀改为 `zhou_is_*`，同步修改 CSS 选择器、JS 类名操作与 HTML 静态类；改后 11 个 JS 文件语法检查通过，HTML 中非 `zhou_` 前缀类名数量为 0。
+- 效果清单（JS）：① canvas 粒子网络（requestAnimationFrame，粒子间欧氏距离 <132px 连线，鼠标 168px 内高亮连线）② 首页作品轮播（4.5s 自动播放，箭头/指示点切换，0.6s cubic-bezier(0.22,0.68,0,1)，悬停暂停）③ 分类 tab 联动接口与骨架屏 ④ 技能条填充（首页延迟 260ms，关于页进入视口触发，1s 缓动）⑤ 顶部滚动进度条 ⑥ 页头吸顶（scrollY>8）与当前页高亮 ⑦ 回到顶部（scrollY>320 显示，平滑滚动）⑧ 验证码刷新与登录/注册/个人中心三类表单校验 ⑨ 搜索历史（localStorage 最多 8 条，可复搜、可清空）⑩ 收藏切换与评论即时插入 ⑪ 后台 hash 路由 + 抽屉表单 + 删除确认 ⑫ 站内助手对话（打字三点动画 1.1s 循环、Enter 发送、历史裁剪）⑬ 关于页滚动渐显（IntersectionObserver，0.7s）⑭ 轻提示 toast。
+- 动画清单（5 处以上）：粒子背景、轮播位移动画、技能条宽度过渡、卡片/表格条目 hover 位移与边框高亮、轮播指示点呼吸（2.2s）、评论区入场（zhou_rise）、抽屉滑入、打字点点跳动；全部遵循 `prefers-reduced-motion` 降级。
+- 自测结果：浏览器回归首页——分类 tab 高亮随点击切换且作品随之变化、页头吸顶与回到顶部正常、控制台无 error。
+
+---
+
 > 后续开发指令将继续追加于此文件。

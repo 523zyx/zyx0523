@@ -54,10 +54,10 @@
   - [x] SubTask 12.1: `backend/controllers/zhou_llm_controller.js` 代理调用大模型，密钥写入 `.env`
   - [x] SubTask 12.2: `chat.html` 对话界面、快捷问题、加载态、`console.log` 输出请求与响应
   - [x] SubTask 12.3: 无密钥/失败时降级提示，确保演示不中断
-- [ ] Task 13: 效果、动画与规范自查
-  - [ ] SubTask 13.1: 逐项核对 8 个 JS 效果与 5 处动画（含触发条件、时长、缓动）
-  - [ ] SubTask 13.2: 全局搜索确认无 CDN、无 Vue/React/jQuery/Bootstrap、无带文字截图充当图片
-  - [ ] SubTask 13.3: 检查所有文件头注释、`zhou_` 前缀命名、英文文件名、`viewport`
+- [x] Task 13: 效果、动画与规范自查
+  - [x] SubTask 13.1: 逐项核对 8 个 JS 效果与 5 处动画（含触发条件、时长、缓动）
+  - [x] SubTask 13.2: 全局搜索确认无 CDN、无 Vue/React/jQuery/Bootstrap、无带文字截图充当图片
+  - [x] SubTask 13.3: 检查所有文件头注释、`zhou_` 前缀命名、英文文件名、`viewport`
 - [ ] Task 14: 文档收尾、导出与发布
   - [ ] SubTask 14.1: 补全 `README.md`（发布链接、运行与数据库初始化步骤）与 `AGENTS.md`
   - [ ] SubTask 14.2: 导出 `24001010523-周雨欣-prompt.md`、`-interface.md`、`-database.md`、`.sql`
