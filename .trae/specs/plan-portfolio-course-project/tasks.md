@@ -26,10 +26,10 @@
   - [x] SubTask 5.3: 注册 / 登录 / 用户名查重 / 当前用户 / 修改资料 / 图形验证码
   - [x] SubTask 5.4: 评论列表 / 发表评论 / 收藏点赞
   - [x] SubTask 5.5: 逐个用 Postman 或 PowerShell 测试并保存请求响应示例，同步 `backend/zhou_interface.md`
-- [ ] Task 6: 后台接口与统计
-  - [ ] SubTask 6.1: 作品 / 分类 / 用户三套 CRUD（含搜索、分页）+ 鉴权
-  - [ ] SubTask 6.2: `/api/admin/stat/overview` 返回分类作品数、近 7 天新增、用户与作品总数
-  - [ ] SubTask 6.3: 验证无 token 与普通用户 token 均被拦截（401）
+- [x] Task 6: 后台接口与统计
+  - [x] SubTask 6.1: 作品 / 分类 / 用户三套 CRUD（含搜索、分页）+ 鉴权
+  - [x] SubTask 6.2: `/api/admin/stat/overview` 返回分类作品数、近 7 天新增、用户与作品总数
+  - [x] SubTask 6.3: 验证无 token 与普通用户 token 均被拦截（401）
 - [ ] Task 7: 前端公共部分
   - [ ] SubTask 7.1: 统一页头/页脚结构（各页复制统一结构，样式集中在 `zhou_style.css`）
   - [ ] SubTask 7.2: `js/zhou_common.js`（token 读写、请求封装、401 拦截、导航吸顶、回到顶部、滚动进度）

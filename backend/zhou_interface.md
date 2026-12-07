@@ -833,3 +833,571 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 | `/api/user/profile`（PUT） | 改昵称、邮箱非法（400）、缺原密码（400）、改密码后登录验证 | 通过 |
 
 自测产生的临时用户、评论、收藏记录已清理，数据库表记录数保持 `zhou_users` 10、`zhou_comments` 12、`zhou_likes` 12。
+
+---
+
+## 18. 后台作品列表
+
+- 接口路径：`/api/admin/works`
+- HTTP 方法：`GET`
+- 鉴权：需登录且 `role = admin`
+- 请求参数：
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `page` | number | 否 | 页码，默认 1 |
+| `size` | number | 否 | 每页条数，默认 10 |
+| `kw` | string | 否 | 关键词，匹配标题、技术栈、标签 |
+
+请求示例：
+
+```
+GET http://localhost:9523/api/admin/works?page=1&size=5&kw=接口
+Authorization: Bearer <token>
+```
+
+- 响应格式：`{ "code": 0, "msg": "获取作品列表成功", "data": { "list": [], "total": 12, "page": 1, "size": 5 } }`
+
+响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "获取作品列表成功",
+  "data": {
+    "list": [
+      { "id": 2, "title": "作品展示站前后端联调", "category_id": 8, "category_name": "全栈联调", "author_nickname": "周雨欣", "views": 194, "likes": 31, "status": 1, "created_at": "2026-11-26T07:30:00.000Z" }
+    ],
+    "total": 1,
+    "page": 1,
+    "size": 5
+  }
+}
+```
+
+说明：后台列表返回全部作品（含 `status = 0` 已下架），与前台列表区分。
+
+失败示例：
+
+```json
+{ "code": 401, "msg": "未登录，请先登录", "data": null }
+```
+
+```json
+{ "code": 403, "msg": "无管理员权限", "data": null }
+```
+
+- 修改时间：2026-12-07
+
+---
+
+## 19. 后台新增作品
+
+- 接口路径：`/api/admin/works`
+- HTTP 方法：`POST`
+- 鉴权：需登录且 `role = admin`
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `title` | string | 是 | 标题，≤120 字符 |
+| `summary` | string | 是 | 摘要，≤255 字符 |
+| `category_id` | number | 是 | 所属分类，必须存在 |
+| `content` | string | 否 | 详情正文 |
+| `cover` | string | 否 | 封面本地路径 |
+| `tech_stack` | string | 否 | 技术栈，逗号分隔 |
+| `tags` | string | 否 | 标签，逗号分隔 |
+| `demo_url` / `repo_url` | string | 否 | 演示 / 仓库链接 |
+| `status` | number | 否 | 1 发布（默认）、0 下架 |
+
+请求示例：
+
+```json
+{
+  "title": "自测作品标题",
+  "summary": "自测摘要",
+  "content": "自测详情内容",
+  "category_id": 1,
+  "tech_stack": "HTML,CSS",
+  "tags": "自测",
+  "status": 1
+}
+```
+
+- 响应格式：`{ "code": 0, "msg": "新增作品成功", "data": { ...作品详情 } }`
+
+响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "新增作品成功",
+  "data": { "id": 13, "title": "自测作品标题", "summary": "自测摘要", "category_id": 1, "category_name": "前端页面", "author_id": 1, "author_nickname": "周雨欣", "views": 0, "likes": 0, "status": 1 }
+}
+```
+
+失败示例：
+
+```json
+{ "code": 400, "msg": "作品标题不能为空", "data": null }
+```
+
+```json
+{ "code": 400, "msg": "所属分类不存在", "data": null }
+```
+
+```json
+{ "code": 400, "msg": "状态只能是 0（下架）或 1（发布）", "data": null }
+```
+
+说明：作者取当前登录管理员；新增后前台 `/api/works/list` 可立即查到（`status = 1` 时）。
+
+- 修改时间：2026-12-07
+
+---
+
+## 20. 后台修改作品
+
+- 接口路径：`/api/admin/works/:id`
+- HTTP 方法：`PUT`
+- 鉴权：需登录且 `role = admin`
+- 请求参数：路径参数 `id` 为作品 id；请求体字段同「后台新增作品」，均为可选，只更新传入的字段
+
+请求示例：
+
+```
+PUT http://localhost:9523/api/admin/works/13
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{ "title": "自测作品标题（已改）", "status": 0 }
+```
+
+- 响应格式：`{ "code": 0, "msg": "修改作品成功", "data": { ...作品详情 } }`
+
+响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "修改作品成功",
+  "data": { "id": 13, "title": "自测作品标题（已改）", "status": 0, "category_name": "前端页面" }
+}
+```
+
+失败示例：
+
+```json
+{ "code": 404, "msg": "作品不存在", "data": null }
+```
+
+```json
+{ "code": 400, "msg": "没有需要修改的内容", "data": null }
+```
+
+- 修改时间：2026-12-07
+
+---
+
+## 21. 后台删除作品
+
+- 接口路径：`/api/admin/works/:id`
+- HTTP 方法：`DELETE`
+- 鉴权：需登录且 `role = admin`
+
+请求示例：
+
+```
+DELETE http://localhost:9523/api/admin/works/13
+Authorization: Bearer <token>
+```
+
+- 响应格式：`{ "code": 0, "msg": "删除作品成功", "data": { "id": 13 } }`
+
+响应示例：
+
+```json
+{ "code": 0, "msg": "删除作品成功", "data": { "id": 13 } }
+```
+
+失败示例：
+
+```json
+{ "code": 404, "msg": "作品不存在", "data": null }
+```
+
+说明：后台删除为物理删除，该作品的评论与收藏记录随外键级联删除。
+
+- 修改时间：2026-12-07
+
+---
+
+## 22. 后台分类列表
+
+- 接口路径：`/api/admin/categories`
+- HTTP 方法：`GET`
+- 鉴权：需登录且 `role = admin`
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `page` | number | 否 | 页码，默认 1 |
+| `size` | number | 否 | 每页条数，默认 10 |
+| `kw` | string | 否 | 分类名称关键词 |
+
+请求示例：
+
+```
+GET http://localhost:9523/api/admin/categories?page=1&size=10
+Authorization: Bearer <token>
+```
+
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "获取分类列表成功",
+  "data": {
+    "list": [
+      { "id": 1, "name": "前端页面", "description": "使用原生 HTML/CSS 完成的响应式页面", "sort_order": 1, "work_count": 3 }
+    ],
+    "total": 8,
+    "page": 1,
+    "size": 10
+  }
+}
+```
+
+- 修改时间：2026-12-07
+
+---
+
+## 23. 后台新增分类
+
+- 接口路径：`/api/admin/categories`
+- HTTP 方法：`POST`
+- 鉴权：需登录且 `role = admin`
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `name` | string | 是 | 分类名称，唯一，≤32 字符 |
+| `description` | string | 否 | 分类说明，≤255 字符 |
+| `sort_order` | number | 否 | 排序值，默认 0 |
+
+请求示例：
+
+```json
+{ "name": "自测分类", "description": "自测用分类", "sort_order": 99 }
+```
+
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "新增分类成功",
+  "data": { "id": 10, "name": "自测分类", "description": "自测用分类", "sort_order": 99 }
+}
+```
+
+失败示例：
+
+```json
+{ "code": 400, "msg": "分类名称已存在", "data": null }
+```
+
+- 修改时间：2026-12-07
+
+---
+
+## 24. 后台修改分类
+
+- 接口路径：`/api/admin/categories/:id`
+- HTTP 方法：`PUT`
+- 鉴权：需登录且 `role = admin`
+- 请求参数：`name` / `description` / `sort_order` 均可选，只更新传入字段
+
+请求示例：
+
+```json
+{ "name": "自测分类（已改）", "sort_order": 100 }
+```
+
+- 响应示例：
+
+```json
+{ "code": 0, "msg": "修改分类成功", "data": { "id": 10, "name": "自测分类（已改）", "sort_order": 100 } }
+```
+
+失败示例：
+
+```json
+{ "code": 404, "msg": "分类不存在", "data": null }
+```
+
+- 修改时间：2026-12-07
+
+---
+
+## 25. 后台删除分类
+
+- 接口路径：`/api/admin/categories/:id`
+- HTTP 方法：`DELETE`
+- 鉴权：需登录且 `role = admin`
+
+请求示例：
+
+```
+DELETE http://localhost:9523/api/admin/categories/10
+Authorization: Bearer <token>
+```
+
+- 响应示例：
+
+```json
+{ "code": 0, "msg": "删除分类成功", "data": { "id": 10 } }
+```
+
+失败示例（分类下仍有作品）：
+
+```json
+{ "code": 400, "msg": "该分类下还有 3 件作品，请先转移或删除", "data": null }
+```
+
+- 修改时间：2026-12-07
+
+---
+
+## 26. 后台用户列表
+
+- 接口路径：`/api/admin/users`
+- HTTP 方法：`GET`
+- 鉴权：需登录且 `role = admin`
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `page` | number | 否 | 页码，默认 1 |
+| `size` | number | 否 | 每页条数，默认 10 |
+| `kw` | string | 否 | 用户名 / 昵称关键词 |
+
+请求示例：
+
+```
+GET http://localhost:9523/api/admin/users?page=1&size=5&kw=林同学
+Authorization: Bearer <token>
+```
+
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "获取用户列表成功",
+  "data": {
+    "list": [
+      { "id": 3, "username": "lintongxue", "nickname": "林同学", "email": "lin@example.com", "avatar": null, "role": "user", "status": 1, "created_at": "2026-10-12T06:20:00.000Z" }
+    ],
+    "total": 1,
+    "page": 1,
+    "size": 5
+  }
+}
+```
+
+说明：接口不返回密码字段。
+
+- 修改时间：2026-12-07
+
+---
+
+## 27. 后台新增用户
+
+- 接口路径：`/api/admin/users`
+- HTTP 方法：`POST`
+- 鉴权：需登录且 `role = admin`
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `username` | string | 是 | 4-16 位字母、数字或下划线，唯一 |
+| `password` | string | 是 | 6-32 位，入库前 bcrypt 加密 |
+| `nickname` | string | 否 | 昵称，默认取用户名 |
+| `email` | string | 否 | 邮箱 |
+| `role` | string | 否 | `user`（默认）/ `admin` |
+| `status` | number | 否 | 1 正常（默认）/ 0 禁用 |
+
+请求示例：
+
+```json
+{ "username": "zhou_admin_test", "password": "123456", "nickname": "后台自测用户", "email": "admin_test@example.com", "role": "user", "status": 1 }
+```
+
+- 响应示例：
+
+```json
+{ "code": 0, "msg": "新增用户成功", "data": { "id": 13, "username": "zhou_admin_test", "nickname": "后台自测用户", "role": "user", "status": 1 } }
+```
+
+失败示例：
+
+```json
+{ "code": 400, "msg": "用户名已存在，请更换", "data": null }
+```
+
+- 修改时间：2026-12-07
+
+---
+
+## 28. 后台修改用户
+
+- 接口路径：`/api/admin/users/:id`
+- HTTP 方法：`PUT`
+- 鉴权：需登录且 `role = admin`
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `nickname` / `email` / `avatar` | string | 否 | 资料字段 |
+| `role` | string | 否 | `user` / `admin`，不能修改当前登录账号的角色 |
+| `status` | number | 否 | 0 / 1，不能禁用当前登录账号 |
+| `password` | string | 否 | 新密码，6-32 位 |
+
+请求示例：
+
+```json
+{ "nickname": "后台自测用户（已改）", "status": 0 }
+```
+
+- 响应示例：
+
+```json
+{ "code": 0, "msg": "修改用户成功", "data": { "id": 13, "username": "zhou_admin_test", "nickname": "后台自测用户（已改）", "status": 0 } }
+```
+
+失败示例：
+
+```json
+{ "code": 400, "msg": "不能修改当前登录账号的角色", "data": null }
+```
+
+```json
+{ "code": 400, "msg": "不能禁用当前登录账号", "data": null }
+```
+
+- 修改时间：2026-12-07
+
+---
+
+## 29. 后台删除用户
+
+- 接口路径：`/api/admin/users/:id`
+- HTTP 方法：`DELETE`
+- 鉴权：需登录且 `role = admin`
+
+请求示例：
+
+```
+DELETE http://localhost:9523/api/admin/users/13
+Authorization: Bearer <token>
+```
+
+- 响应示例：
+
+```json
+{ "code": 0, "msg": "删除用户成功", "data": { "id": 13 } }
+```
+
+失败示例（删除自己）：
+
+```json
+{ "code": 400, "msg": "不能删除当前登录账号", "data": null }
+```
+
+失败示例（存在关联作品或评论）：
+
+```json
+{ "code": 400, "msg": "该用户已发布作品或发表评论，无法删除", "data": null }
+```
+
+- 修改时间：2026-12-07
+
+---
+
+## 30. 仪表盘统计
+
+- 接口路径：`/api/admin/stat/overview`
+- HTTP 方法：`GET`
+- 鉴权：需登录且 `role = admin`
+- 请求参数：无
+
+请求示例：
+
+```
+GET http://localhost:9523/api/admin/stat/overview
+Authorization: Bearer <token>
+```
+
+- 响应格式：`{ "code": 0, "msg": "获取统计数据成功", "data": { "totals": {}, "category_stats": [], "recent_stats": [], "top_works": [] } }`
+
+响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "获取统计数据成功",
+  "data": {
+    "totals": { "users": 10, "works": 12, "categories": 8, "comments": 12, "likes": 12, "views": 1748 },
+    "category_stats": [
+      { "id": 1, "name": "前端页面", "count": 3 },
+      { "id": 2, "name": "课程项目", "count": 2 },
+      { "id": 3, "name": "UI 设计", "count": 1 },
+      { "id": 4, "name": "工具作品", "count": 1 },
+      { "id": 5, "name": "练习组件", "count": 2 },
+      { "id": 6, "name": "Canvas 动画", "count": 1 },
+      { "id": 7, "name": "数据可视化", "count": 1 },
+      { "id": 8, "name": "全栈联调", "count": 1 }
+    ],
+    "recent_stats": [
+      { "date": "2026-12-01", "count": 1 },
+      { "date": "2026-12-02", "count": 1 },
+      { "date": "2026-12-03", "count": 0 },
+      { "date": "2026-12-04", "count": 1 },
+      { "date": "2026-12-05", "count": 1 },
+      { "date": "2026-12-06", "count": 0 },
+      { "date": "2026-12-07", "count": 0 }
+    ],
+    "top_works": [
+      { "id": 1, "title": "响应式个人博客首页", "views": 288, "likes": 23 },
+      { "id": 6, "title": "学生信息管理表格", "views": 203, "likes": 17 },
+      { "id": 2, "title": "作品展示站前后端联调", "views": 194, "likes": 31 },
+      { "id": 7, "title": "Canvas 粒子背景实验", "views": 168, "likes": 21 },
+      { "id": 4, "title": "原生轮播图组件", "views": 153, "likes": 19 }
+    ]
+  }
+}
+```
+
+说明：`recent_stats` 固定返回近 7 天（含当天），无新增作品的日期补 `count: 0`，可直接作为 ECharts 折线图数据源；`category_stats` 用于柱状图/饼图。
+
+- 修改时间：2026-12-07
+
+---
+
+## 31. 后台接口自测记录（2026-12-07）
+
+自测方式：本地启动服务后覆盖「401 未登录 / 403 非管理员 / 400 参数错误 / 404 不存在 / 正常增删改查」五类分支，共 36 项断言，全部通过。
+
+| 接口 | 覆盖分支 | 结果 |
+| --- | --- | --- |
+| `/api/admin/works` | 无 token（401）、普通用户（403）、列表、关键词搜索 | 通过 |
+| `/api/admin/works`（POST） | 新增成功、缺标题（400）、分类不存在（400）、状态非法（400）、新增后前台可见 | 通过 |
+| `/api/admin/works/:id`（PUT） | 修改成功、id 不存在（404） | 通过 |
+| `/api/admin/works/:id`（DELETE） | 删除成功、重复删除（404） | 通过 |
+| `/api/admin/categories` | 列表 8 条 | 通过 |
+| `/api/admin/categories`（POST） | 新增成功、名称为空（400）、名称重复（400） | 通过 |
+| `/api/admin/categories/:id`（PUT） | 修改成功 | 通过 |
+| `/api/admin/categories/:id`（DELETE） | 有作品拒删（400）、空分类删除成功 | 通过 |
+| `/api/admin/users` | 列表 10 条且不含密码、昵称搜索 | 通过 |
+| `/api/admin/users`（POST） | 新增成功、用户名非法（400）、用户名重复（400） | 通过 |
+| `/api/admin/users/:id`（PUT） | 修改成功、降级自己（400）、禁用自己（400）、id 不存在（404） | 通过 |
+| `/api/admin/users/:id`（DELETE） | 删除自己（400）、有关联数据（400）、删除成功 | 通过 |
+| `/api/admin/stat/overview` | 总计、8 个分类、近 7 天、浏览量前 5 | 通过 |
+
+自测产生的作品、分类、用户均已通过接口删除，复核数据保持 `zhou_works` 12、`zhou_categories` 8、`zhou_users` 10。

@@ -198,4 +198,20 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
+## 13. 2026-12-07 14:40 | 执行 Task 6：后台接口与统计
+
+**提示词全文**
+
+```text
+（在“提交并推送 / 接着做哪一步”的确认中选择：提交并推送；Task 6：后台接口与统计）
+```
+
+**产出与修改说明**
+
+- 产出：后台 13 个接口全部实现——作品/分类/用户三套 CRUD（分页、关键词搜索、新增、修改、删除）与仪表盘统计 `/api/admin/stat/overview`；新增控制器 `zhou_admin_work_controller.js`、`zhou_admin_category_controller.js`、`zhou_admin_user_controller.js`、`zhou_stat_controller.js`，路由 `zhou_admin_routes.js` 统一用 `zhouAdminRequired` 鉴权；新增统计模型 `models/zhou_stat_model.js`，并在作品/分类/用户模型中补充后台查询与增删改 SQL。
+- 修改：`models/zhou_user_model.js` 的 `zhouCreateUser` 支持由后台指定角色与状态（注册仍默认普通用户）；删除分类前校验其下作品数，删除用户时拦截“删除自己 / 有作品或评论关联”两种误操作，修改用户时拦截“降级或禁用当前登录账号”。
+- 自测结果：36 项断言全部通过（无 token 401、普通用户 403、400 参数错误、404 不存在、增删改查与统计），自测数据已通过接口删除，表记录数保持不变。
+
+---
+
 > 后续开发指令将继续追加于此文件。
