@@ -50,10 +50,10 @@
   - [x] SubTask 11.1: `admin.html` 左侧导航 + hash 视图切换 + 登录拦截
   - [x] SubTask 11.2: 作品 / 分类 / 用户三视图的列表、搜索、分页、新增、编辑、删除表单与校验
   - [x] SubTask 11.3: 仪表盘接入 ECharts（本地 `echarts.min.js`），图表数据来自统计接口
-- [ ] Task 12: LLM 功能
-  - [ ] SubTask 12.1: `backend/controllers/zhou_llm_controller.js` 代理调用大模型，密钥写入 `.env`
-  - [ ] SubTask 12.2: `chat.html` 对话界面、快捷问题、加载态、`console.log` 输出请求与响应
-  - [ ] SubTask 12.3: 无密钥/失败时降级提示，确保演示不中断
+- [x] Task 12: LLM 功能
+  - [x] SubTask 12.1: `backend/controllers/zhou_llm_controller.js` 代理调用大模型，密钥写入 `.env`
+  - [x] SubTask 12.2: `chat.html` 对话界面、快捷问题、加载态、`console.log` 输出请求与响应
+  - [x] SubTask 12.3: 无密钥/失败时降级提示，确保演示不中断
 - [ ] Task 13: 效果、动画与规范自查
   - [ ] SubTask 13.1: 逐项核对 8 个 JS 效果与 5 处动画（含触发条件、时长、缓动）
   - [ ] SubTask 13.2: 全局搜索确认无 CDN、无 Vue/React/jQuery/Bootstrap、无带文字截图充当图片

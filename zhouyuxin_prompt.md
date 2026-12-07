@@ -296,4 +296,20 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
+## 19. 2026-12-07 16:40 | 执行 Task 12：LLM 站内助手
+
+**提示词全文**
+
+```text
+好的，继续执行 Task 12
+```
+
+**产出与修改说明**
+
+- 产出：新增 `backend/controllers/zhou_llm_controller.js`（系统提示词 + 历史对话裁剪 + OpenAI 兼容接口调用 + 20 秒超时 + 失败降级本地知识库）、`backend/routes/zhou_llm_routes.js`（`POST /api/llm/chat`），并在 `app.js` 注册；新增 `frontend/chat.html`（对话气泡区、4 个快捷问题、输入框与发送按钮、侧栏说明）与 `frontend/js/zhou_chat.js`（消息渲染、打字中动画、Enter 发送 / Shift+Enter 换行、`console.log` 输出请求与响应、失败提示）；`css/zhou_style.css` 增补对话气泡、打字动画、聊天布局样式。
+- 修改：`backend/.env` 增加 `LLM_API_KEY`（默认留空）、`LLM_BASE_URL`、`LLM_MODEL` 三个占位项；`backend/zhou_interface.md` 追加第 32 节接口说明；11 个页面的顶部导航统一新增「站内助手」入口。
+- 自测结果：接口实测无密钥时 `code=0` 且 `source=local`，空问题返回 400；浏览器实测欢迎气泡、快捷问题问答、Enter 发送均正常，回复带「本地知识库回答」标注，控制台有 `[大模型请求]` / `[大模型响应]` 日志且无报错。
+
+---
+
 > 后续开发指令将继续追加于此文件。
