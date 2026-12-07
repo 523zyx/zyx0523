@@ -16,10 +16,10 @@
   }
 
   if (!zhouCurrentUser || zhouCurrentUser.role !== 'admin') {
-    Zhou.toast('仅管理员可访问后台管理', 'error');
+    Zhou.toast('当前账号不是管理员，请退出后用管理员账号登录', 'error');
     window.setTimeout(function () {
       window.location.replace('index.html');
-    }, 800);
+    }, 1600);
     return;
   }
 

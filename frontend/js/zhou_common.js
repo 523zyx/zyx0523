@@ -426,7 +426,35 @@
   }
 
   /**
-   * 页面初始化：页头、进度条、回到顶部、导航高亮、登录入口
+   * 后台入口拦截：未登录引导登录，非管理员原地提示，避免直接跳走造成「闪退」
+   */
+  function zhouInitAdminEntry() {
+    document.addEventListener('click', function (zhouEvent) {
+      var zhouLink = zhouEvent.target.closest ? zhouEvent.target.closest('a[href="admin.html"]') : null;
+      if (!zhouLink) {
+        return;
+      }
+
+      var zhouUser = zhouGetUser();
+
+      if (!zhouIsLogin()) {
+        zhouEvent.preventDefault();
+        zhouToast('请先用管理员账号登录后再进入后台', 'error');
+        window.setTimeout(function () {
+          window.location.href = 'login.html?redirect=' + encodeURIComponent('admin.html');
+        }, 900);
+        return;
+      }
+
+      if (!zhouUser || zhouUser.role !== 'admin') {
+        zhouEvent.preventDefault();
+        zhouToast('当前账号不是管理员，无法进入后台', 'error');
+      }
+    });
+  }
+
+  /**
+   * 页面初始化：页头、进度条、回到顶部、导航高亮、登录入口、后台入口
    */
   function zhouInitPage() {
     zhouInitHeader();
@@ -434,6 +462,7 @@
     zhouInitBackTop();
     zhouInitNavActive();
     zhouInitUserEntry();
+    zhouInitAdminEntry();
   }
 
   window.Zhou = {
