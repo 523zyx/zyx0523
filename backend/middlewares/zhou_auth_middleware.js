@@ -33,7 +33,7 @@ function zhouAuthRequired(zhouReq, zhouRes, zhouNext) {
 
   if (!zhouToken) {
     console.error('[鉴权失败] 未携带 token：' + zhouReq.method + ' ' + zhouReq.originalUrl);
-    return zhouFail(zhouRes, 401, '未登录，请先登录');
+    return zhouFail(zhouRes.status(401), 401, '未登录，请先登录');
   }
 
   try {
@@ -41,7 +41,7 @@ function zhouAuthRequired(zhouReq, zhouRes, zhouNext) {
     return zhouNext();
   } catch (zhouErr) {
     console.error('[鉴权失败] token 无效：' + zhouErr.message);
-    return zhouFail(zhouRes, 401, '登录状态已失效，请重新登录');
+    return zhouFail(zhouRes.status(401), 401, '登录状态已失效，请重新登录');
   }
 }
 
@@ -77,7 +77,7 @@ function zhouAdminRequired(zhouReq, zhouRes, zhouNext) {
   return zhouAuthRequired(zhouReq, zhouRes, function () {
     if (!zhouReq.zhouAuth || zhouReq.zhouAuth.role !== 'admin') {
       console.error('[鉴权失败] 非管理员访问：' + zhouReq.originalUrl);
-      return zhouFail(zhouRes, 403, '无管理员权限');
+      return zhouFail(zhouRes.status(403), 403, '无管理员权限');
     }
     return zhouNext();
   });
