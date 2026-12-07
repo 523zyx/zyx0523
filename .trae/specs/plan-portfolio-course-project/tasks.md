@@ -11,15 +11,15 @@
   - [x] SubTask 2.2: 补充 `AGENTS.md`：目录约定、前后端职责、代码风格、接口规则、数据库规则（保留原有内容，只追加）
   - [x] SubTask 2.3: `.gitignore` 追加 `.trae-html-share-packages/`、`*.zip` 等忽略项
   - [x] SubTask 2.4: `zhouyuxin_prompt.md` 升级为“时间 | 提示词全文 | 模型 | 产出与修改说明”，已记录 8 条真实指令（开发中继续补足 ≥ 10 条）
-- [ ] Task 3: 数据库建表与测试数据
-  - [ ] SubTask 3.1: 建 `zhou_users`、`zhou_categories`、`zhou_works`、`zhou_comments`（主键、唯一索引、外键、时间字段）
-  - [ ] SubTask 3.2: 插入测试数据（用户 10、分类 8、作品 12、评论 12）
-  - [ ] SubTask 3.3: 按执行顺序记录到 `backend/zhou_database.md`（含字段说明与 INSERT），并验证可从零重建
-- [ ] Task 4: 后端基础层
-  - [ ] SubTask 4.1: 统一响应工具与全局错误处理（`{ code, msg, data }`）
-  - [ ] SubTask 4.2: 连接池已有，补 `models/` 层 SQL 封装
-  - [ ] SubTask 4.3: JWT 鉴权中间件（`zhou_auth_middleware.js`）与管理员校验
-  - [ ] SubTask 4.4: 静态资源与前端路由（`express.static` 托管 `frontend/`）确认
+- [x] Task 3: 数据库建表与测试数据
+  - [x] SubTask 3.1: 建 `zhou_users`、`zhou_categories`、`zhou_works`、`zhou_comments`（主键、唯一索引、外键、时间字段）
+  - [x] SubTask 3.2: 插入测试数据（用户 10、分类 8、作品 12、评论 12）与 12 张本地 SVG 封面占位图
+  - [x] SubTask 3.3: 按执行顺序记录到 `backend/zhou_database.md`（含字段说明与 INSERT），并整份 SQL 实跑验证可从零重建
+- [x] Task 4: 后端基础层
+  - [x] SubTask 4.1: 统一响应工具 `utils/zhou_response.js`（success / fail / page / 分页参数解析）与全局 404、错误处理
+  - [x] SubTask 4.2: 连接池已有，新增 `models/zhou_db_helper.js`（query / queryOne / transaction，保证释放连接）
+  - [x] SubTask 4.3: JWT 鉴权中间件 `middlewares/zhou_auth_middleware.js`（登录校验、管理员校验、签发 token）
+  - [x] SubTask 4.4: 静态资源与前端路由（`express.static` 托管 `frontend/`）确认，`.env` 增加 JWT 配置
 - [ ] Task 5: 前台与公共接口实现（14 个，Task 3、4 完成后）
   - [ ] SubTask 5.1: 作品列表 / 详情 / 搜索 / 相关推荐
   - [ ] SubTask 5.2: 分类列表（含各分类作品数）

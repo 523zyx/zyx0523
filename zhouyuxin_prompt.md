@@ -151,4 +151,19 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-> 后续开发指令将继续追加于此文件，累计不少于 10 条。
+## 10. 2026-12-07 13:37 | 执行 Task 3 与 Task 4
+
+**提示词全文**
+
+```text
+好的，开始执行 Task 3 和 Task 4
+```
+
+**产出与修改说明**
+
+- 产出：4 张表（`zhou_users` 10 条、`zhou_categories` 8 条、`zhou_works` 12 条、`zhou_comments` 12 条）与 12 张本地 SVG 封面占位图；`backend/zhou_database.md` 追加字段说明与可重建 SQL；后端基础层 `utils/zhou_response.js`、`models/zhou_db_helper.js`、`middlewares/zhou_auth_middleware.js`，`app.js` 接入统一 404 与错误响应，`.env` 增加 JWT_SECRET。
+- 修改：`cnpm i bcryptjs jsonwebtoken` 因缓存目录 EPERM 失败，改用 `npm i` 成功；`.env` 新增 JWT 配置；`AGENTS.md` 目录约定补充 `middlewares/`、`utils/`；测试时发现 9523 端口被另一个项目（`d:\UNIVERSITY\31\zhouyuxin`，pm2 进程 `zhou-portfolio`）占用，改用 9524 临时端口完成验证后关闭。
+
+---
+
+> 后续开发指令将继续追加于此文件，累计不少于 10 条（当前已 10 条）。

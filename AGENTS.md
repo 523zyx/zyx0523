@@ -50,7 +50,7 @@
 ## 目录约定
 
 - 前端页面、样式、脚本、静态资源全部位于 `frontend/`：页面在根、样式在 `css/`、脚本在 `js/`、图标字体在 `fonts/`、图片在 `images/`
-- 后端分层固定为 `backend/routes/`（路由）、`backend/controllers/`（控制器）、`backend/models/`（SQL 模型）、`backend/config/`（连接配置）
+- 后端分层固定为 `backend/routes/`（路由）、`backend/controllers/`（控制器）、`backend/models/`（SQL 模型）、`backend/config/`（连接配置）、`backend/middlewares/`（鉴权等中间件）、`backend/utils/`（统一响应等公共工具）
 - 文件名与目录名一律英文小写或首字母大写单词，禁止汉字与空格；首页固定为 `index.html`
 - 原型、规划等非运行资源放 `docs/`，不放入 `frontend/` 或 `backend/`
 

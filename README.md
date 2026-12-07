@@ -81,6 +81,8 @@ DB_HOST=localhost
 DB_NAME=zhou_portfolio
 DB_PORT=3306
 PORT=9523
+JWT_SECRET=自定义的随机字符串
+JWT_EXPIRES_IN=7d
 ```
 
 3. 启动服务：
