@@ -799,6 +799,42 @@ body::after {
   background: #0a1020;
 }
 
+.zhou_work_cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 10, 20, 0) 52%, rgba(6, 10, 20, 0.62) 100%);
+  opacity: 0.95;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.zhou_work_card:hover .zhou_work_cover::after {
+  opacity: 0.55;
+}
+
+.zhou_work_cover_more {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: var(--zhou_text);
+  background: rgba(8, 14, 26, 0.72);
+  border: 1px solid rgba(110, 231, 255, 0.35);
+  border-radius: 999px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  backdrop-filter: blur(6px);
+}
+
+.zhou_work_card:hover .zhou_work_cover_more {
+  opacity: 1;
+  transform: none;
+}
+
 .zhou_work_cover img {
   display: block;
   width: 100%;

@@ -262,6 +262,7 @@
       '" alt="' +
       zhouEscape(zhouWork.title) +
       '" loading="lazy" />' +
+      '<span class="zhou_work_cover_more">查看详情 →</span>' +
       '</div>' +
       '<div class="zhou_work_body">' +
       '<h3 class="zhou_work_title">' +
