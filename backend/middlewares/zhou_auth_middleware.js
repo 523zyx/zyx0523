@@ -46,6 +46,28 @@ function zhouAuthRequired(zhouReq, zhouRes, zhouNext) {
 }
 
 /**
+ * 可选登录校验：带有效 token 时挂载 req.zhouAuth，未带或无效时也放行（详情页判断是否已收藏）
+ * @param {Object} zhouReq Express 请求对象
+ * @param {Object} zhouRes Express 响应对象
+ * @param {Function} zhouNext 下一个中间件
+ */
+function zhouOptionalAuth(zhouReq, zhouRes, zhouNext) {
+  const zhouToken = zhouGetToken(zhouReq);
+
+  if (!zhouToken) {
+    return zhouNext();
+  }
+
+  try {
+    zhouReq.zhouAuth = jwt.verify(zhouToken, process.env.JWT_SECRET);
+  } catch (zhouErr) {
+    console.error('[可选鉴权] token 无效，按未登录处理：' + zhouErr.message);
+  }
+
+  return zhouNext();
+}
+
+/**
  * 管理员校验：在登录校验基础上要求 role = admin
  * @param {Object} zhouReq Express 请求对象
  * @param {Object} zhouRes Express 响应对象
@@ -74,4 +96,4 @@ function zhouSignToken(zhouUser) {
   );
 }
 
-module.exports = { zhouAuthRequired, zhouAdminRequired, zhouSignToken, zhouGetToken };
+module.exports = { zhouAuthRequired, zhouOptionalAuth, zhouAdminRequired, zhouSignToken, zhouGetToken };

@@ -11,6 +11,11 @@ require('dotenv').config({ path: path.join(__dirname, '.env') });
 
 const zhouHealthRouter = require('./routes/zhou_health_routes');
 const zhouDatabaseRouter = require('./routes/zhou_database_routes');
+const zhouWorkRouter = require('./routes/zhou_work_routes');
+const zhouCategoryRouter = require('./routes/zhou_category_routes');
+const zhouCommentRouter = require('./routes/zhou_comment_routes');
+const zhouUserRouter = require('./routes/zhou_user_routes');
+const zhouCaptchaRouter = require('./routes/zhou_captcha_routes');
 const { zhouFail } = require('./utils/zhou_response');
 
 const zhouApp = express();
@@ -27,6 +32,11 @@ zhouApp.use(express.static(path.join(__dirname, '..', 'frontend')));
 // 业务接口统一挂载在 /api 下
 zhouApp.use('/api', zhouHealthRouter);
 zhouApp.use('/api', zhouDatabaseRouter);
+zhouApp.use('/api', zhouWorkRouter);
+zhouApp.use('/api', zhouCategoryRouter);
+zhouApp.use('/api', zhouCommentRouter);
+zhouApp.use('/api', zhouUserRouter);
+zhouApp.use('/api', zhouCaptchaRouter);
 
 // 未匹配的接口统一返回 404
 zhouApp.use((req, res) => {
