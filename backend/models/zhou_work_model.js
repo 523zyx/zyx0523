@@ -196,6 +196,111 @@ async function zhouFindLikedWorks(zhouUserId, zhouLimit = 20) {
   );
 }
 
+/**
+ * 后台分页查询作品（不区分上架状态，支持标题/技术栈/标签关键词）
+ * @param {{keyword?: string, offset?: number, size?: number}} zhouOptions 查询条件
+ * @returns {Promise<{list: Array, total: number}>} 列表与总条数
+ */
+async function zhouFindWorksForAdmin(zhouOptions = {}) {
+  const zhouKeyword = (zhouOptions.keyword || '').trim();
+  const zhouOffset = Number(zhouOptions.offset) || 0;
+  const zhouSize = Number(zhouOptions.size) || 10;
+
+  const zhouWhere = [];
+  const zhouParams = [];
+
+  if (zhouKeyword) {
+    zhouWhere.push('(w.title LIKE ? OR w.tech_stack LIKE ? OR w.tags LIKE ?)');
+    const zhouLike = '%' + zhouKeyword + '%';
+    zhouParams.push(zhouLike, zhouLike, zhouLike);
+  }
+
+  const zhouWhereSql = zhouWhere.length > 0 ? ' WHERE ' + zhouWhere.join(' AND ') : '';
+
+  const zhouTotalRow = await zhouQueryOne(
+    'SELECT COUNT(*) AS total FROM zhou_works w' + zhouWhereSql,
+    zhouParams
+  );
+
+  const zhouList = await zhouQuery(
+    'SELECT ' + ZHOU_WORK_LIST_FIELDS +
+    ' FROM zhou_works w' +
+    ' LEFT JOIN zhou_categories c ON c.id = w.category_id' +
+    ' LEFT JOIN zhou_users u ON u.id = w.author_id' +
+    zhouWhereSql +
+    ' ORDER BY w.created_at DESC, w.id DESC LIMIT ? OFFSET ?',
+    zhouParams.concat([zhouSize, zhouOffset])
+  );
+
+  return { list: zhouList, total: Number(zhouTotalRow.total) };
+}
+
+/**
+ * 后台新增作品
+ * @param {Object} zhouData 作品字段
+ * @returns {Promise<number>} 新作品 id
+ */
+async function zhouCreateWork(zhouData) {
+  const zhouResult = await zhouQuery(
+    'INSERT INTO zhou_works (title, cover, summary, content, category_id, tech_stack, tags,' +
+    ' demo_url, repo_url, author_id, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+    [
+      zhouData.title,
+      zhouData.cover || null,
+      zhouData.summary,
+      zhouData.content || null,
+      zhouData.category_id,
+      zhouData.tech_stack || null,
+      zhouData.tags || null,
+      zhouData.demo_url || null,
+      zhouData.repo_url || null,
+      zhouData.author_id,
+      zhouData.status === undefined ? 1 : zhouData.status
+    ]
+  );
+  return zhouResult.insertId;
+}
+
+/**
+ * 后台修改作品（只更新传入的字段）
+ * @param {number} zhouId 作品 id
+ * @param {Object} zhouData 需要更新的字段
+ * @returns {Promise<number>} 影响行数
+ */
+async function zhouUpdateWork(zhouId, zhouData) {
+  const zhouFields = [];
+  const zhouParams = [];
+
+  ['title', 'cover', 'summary', 'content', 'category_id', 'tech_stack', 'tags',
+    'demo_url', 'repo_url', 'status'].forEach(function (zhouField) {
+    if (zhouData[zhouField] !== undefined && zhouData[zhouField] !== null) {
+      zhouFields.push(zhouField + ' = ?');
+      zhouParams.push(zhouData[zhouField]);
+    }
+  });
+
+  if (zhouFields.length === 0) {
+    return 0;
+  }
+
+  zhouParams.push(zhouId);
+  const zhouResult = await zhouQuery(
+    'UPDATE zhou_works SET ' + zhouFields.join(', ') + ' WHERE id = ?',
+    zhouParams
+  );
+  return zhouResult.affectedRows;
+}
+
+/**
+ * 后台删除作品（评论与收藏记录随外键级联删除）
+ * @param {number} zhouId 作品 id
+ * @returns {Promise<number>} 影响行数
+ */
+async function zhouDeleteWork(zhouId) {
+  const zhouResult = await zhouQuery('DELETE FROM zhou_works WHERE id = ?', [zhouId]);
+  return zhouResult.affectedRows;
+}
+
 module.exports = {
   zhouFindWorkList,
   zhouFindWorkById,
@@ -203,5 +308,9 @@ module.exports = {
   zhouFindRecommendWorks,
   zhouIsWorkLiked,
   zhouToggleWorkLike,
-  zhouFindLikedWorks
+  zhouFindLikedWorks,
+  zhouFindWorksForAdmin,
+  zhouCreateWork,
+  zhouUpdateWork,
+  zhouDeleteWork
 };
