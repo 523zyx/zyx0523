@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 姓名：周雨欣 | 学号：24001010523 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
  * 说明：首页样式，深色玻璃拟态风格，所有类名以 zhou_ 开头
  */
@@ -100,7 +100,7 @@ body::after {
   transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
-.zhou_site_header.is_stuck {
+.zhou_site_header.zhou_is_stuck {
   background: rgba(5, 7, 15, 0.94);
   box-shadow: 0 20px 44px -34px rgba(110, 231, 255, 0.7);
 }
@@ -188,7 +188,7 @@ body::after {
   background: rgba(255, 255, 255, 0.06);
 }
 
-.zhou_site_nav_link.is_active {
+.zhou_site_nav_link.zhou_is_active {
   color: var(--zhou_accent);
   background: rgba(110, 231, 255, 0.1);
   border-color: rgba(110, 231, 255, 0.34);
@@ -238,12 +238,12 @@ body::after {
   box-shadow: 0 0 10px rgba(246, 196, 83, 0.7);
 }
 
-.zhou_status.is_ok .zhou_status_dot {
+.zhou_status.zhou_is_ok .zhou_status_dot {
   background: #4ade80;
   box-shadow: 0 0 10px rgba(74, 222, 128, 0.75);
 }
 
-.zhou_status.is_error .zhou_status_dot {
+.zhou_status.zhou_is_error .zhou_status_dot {
   background: #f87171;
   box-shadow: 0 0 10px rgba(248, 113, 113, 0.75);
 }
@@ -598,12 +598,12 @@ body::after {
   animation: zhou_rise 0.5s cubic-bezier(0.22, 0.68, 0, 1) both;
 }
 
-.zhou_result.is_ok {
+.zhou_result.zhou_is_ok {
   border-color: rgba(74, 222, 128, 0.42);
   background: rgba(74, 222, 128, 0.08);
 }
 
-.zhou_result.is_error {
+.zhou_result.zhou_is_error {
   border-color: rgba(248, 113, 113, 0.42);
   background: rgba(248, 113, 113, 0.08);
 }
@@ -614,11 +614,11 @@ body::after {
   font-weight: 600;
 }
 
-.zhou_result.is_ok .zhou_result_title {
+.zhou_result.zhou_is_ok .zhou_result_title {
   color: #86efac;
 }
 
-.zhou_result.is_error .zhou_result_title {
+.zhou_result.zhou_is_error .zhou_result_title {
   color: #fca5a5;
 }
 
@@ -718,7 +718,7 @@ body::after {
   transition: opacity 0.3s ease, transform 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
-.zhou_backtop.is_show {
+.zhou_backtop.zhou_is_show {
   opacity: 1;
   transform: none;
   pointer-events: auto;
@@ -880,19 +880,19 @@ body::after {
   border-radius: 999px;
 }
 
-.zhou_badge.is_ok {
+.zhou_badge.zhou_is_ok {
   color: #86efac;
   background: rgba(74, 222, 128, 0.08);
   border-color: rgba(74, 222, 128, 0.4);
 }
 
-.zhou_badge.is_warn {
+.zhou_badge.zhou_is_warn {
   color: #fcd34d;
   background: rgba(246, 196, 83, 0.08);
   border-color: rgba(246, 196, 83, 0.4);
 }
 
-.zhou_badge.is_danger {
+.zhou_badge.zhou_is_danger {
   color: #fca5a5;
   background: rgba(248, 113, 113, 0.08);
   border-color: rgba(248, 113, 113, 0.4);
@@ -961,7 +961,7 @@ body::after {
   border-color: rgba(110, 231, 255, 0.4);
 }
 
-.zhou_tab.is_active {
+.zhou_tab.zhou_is_active {
   color: #06131c;
   font-weight: 600;
   border-color: transparent;
@@ -1094,7 +1094,7 @@ body::after {
   border-color: rgba(110, 231, 255, 0.45);
 }
 
-.zhou_pager_btn.is_active {
+.zhou_pager_btn.zhou_is_active {
   font-weight: 600;
   color: #06131c;
   border-color: transparent;
@@ -1159,9 +1159,9 @@ body::after {
   color: #fca5a5;
 }
 
-.zhou_input.is_error,
-.zhou_select.is_error,
-.zhou_textarea.is_error {
+.zhou_input.zhou_is_error,
+.zhou_select.zhou_is_error,
+.zhou_textarea.zhou_is_error {
   border-color: rgba(248, 113, 113, 0.6);
   box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.1);
 }
@@ -1252,15 +1252,15 @@ body::after {
   animation: zhou_toast_in 0.3s cubic-bezier(0.22, 0.68, 0, 1) both;
 }
 
-.zhou_toast.is_ok {
+.zhou_toast.zhou_is_ok {
   border-color: rgba(74, 222, 128, 0.42);
 }
 
-.zhou_toast.is_error {
+.zhou_toast.zhou_is_error {
   border-color: rgba(248, 113, 113, 0.42);
 }
 
-.zhou_toast.is_out {
+.zhou_toast.zhou_is_out {
   animation: zhou_toast_out 0.3s ease forwards;
 }
 
@@ -1293,7 +1293,7 @@ body::after {
   transition: opacity 0.3s ease;
 }
 
-.zhou_drawer_mask.is_open {
+.zhou_drawer_mask.zhou_is_open {
   opacity: 1;
   pointer-events: auto;
 }
@@ -1313,7 +1313,7 @@ body::after {
   transition: transform 0.35s cubic-bezier(0.22, 0.68, 0, 1);
 }
 
-.zhou_drawer.is_open {
+.zhou_drawer.zhou_is_open {
   transform: none;
 }
 
@@ -1694,15 +1694,15 @@ body::after {
   background: rgba(5, 7, 15, 0.86);
 }
 
-.zhou_carousel_arrow.is_prev {
+.zhou_carousel_arrow.zhou_is_prev {
   left: 16px;
 }
 
-.zhou_carousel_arrow.is_prev .zhou_icon {
+.zhou_carousel_arrow.zhou_is_prev .zhou_icon {
   transform: rotate(180deg);
 }
 
-.zhou_carousel_arrow.is_next {
+.zhou_carousel_arrow.zhou_is_next {
   right: 16px;
 }
 
@@ -1726,7 +1726,7 @@ body::after {
   transition: width 0.3s ease, background 0.3s ease;
 }
 
-.zhou_dot.is_active {
+.zhou_dot.zhou_is_active {
   width: 22px;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--zhou_accent), var(--zhou_accent_2));
@@ -2022,7 +2022,7 @@ body::after {
     transition: none;
   }
 
-  .zhou_dot.is_active,
+  .zhou_dot.zhou_is_active,
   .zhou_comment {
     animation: none;
   }
@@ -2192,7 +2192,7 @@ body::after {
   display: none;
 }
 
-.zhou_tab_panel.is_active {
+.zhou_tab_panel.zhou_is_active {
   display: block;
 }
 
@@ -2439,7 +2439,7 @@ body::after {
   transition: opacity 0.7s cubic-bezier(0.22, 0.68, 0, 1), transform 0.7s cubic-bezier(0.22, 0.68, 0, 1);
 }
 
-.zhou_reveal.is_visible {
+.zhou_reveal.zhou_is_visible {
   opacity: 1;
   transform: none;
 }
@@ -2518,7 +2518,7 @@ body::after {
   background: rgba(255, 255, 255, 0.05);
 }
 
-.zhou_admin_nav_link.is_active {
+.zhou_admin_nav_link.zhou_is_active {
   color: var(--zhou_accent);
   background: rgba(110, 231, 255, 0.1);
   border-color: rgba(110, 231, 255, 0.32);
@@ -2567,7 +2567,7 @@ body::after {
   padding-top: 24px;
 }
 
-.zhou_admin_view.is_active {
+.zhou_admin_view.zhou_is_active {
   display: block;
 }
 
@@ -2660,7 +2660,7 @@ body::after {
   animation: zhou_rise 0.45s cubic-bezier(0.22, 0.68, 0, 1) both;
 }
 
-.zhou_msg.is_user {
+.zhou_msg.zhou_is_user {
   flex-direction: row-reverse;
   align-self: flex-end;
 }
@@ -2678,7 +2678,7 @@ body::after {
   background: linear-gradient(135deg, var(--zhou_accent), var(--zhou_accent_2));
 }
 
-.zhou_msg.is_user .zhou_msg_avatar {
+.zhou_msg.zhou_is_user .zhou_msg_avatar {
   color: var(--zhou_text);
   background: rgba(255, 255, 255, 0.12);
 }
@@ -2697,7 +2697,7 @@ body::after {
   border-radius: 4px 14px 14px 14px;
 }
 
-.zhou_msg.is_user .zhou_msg_bubble {
+.zhou_msg.zhou_is_user .zhou_msg_bubble {
   color: var(--zhou_text);
   background: rgba(110, 231, 255, 0.12);
   border-color: rgba(110, 231, 255, 0.32);

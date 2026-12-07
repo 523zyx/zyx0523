@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 姓名：周雨欣 | 学号：24001010523 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
  * 说明：站内助手脚本，负责对话渲染、快捷问题、加载态、请求与响应控制台输出、失败提示
  */
@@ -29,7 +29,7 @@
    */
   function zhouAppendMessage(zhouRole, zhouText, zhouSource) {
     var zhouWrap = document.createElement('div');
-    zhouWrap.className = 'zhou_msg ' + (zhouRole === 'user' ? 'is_user' : 'is_bot');
+    zhouWrap.className = 'zhou_msg ' + (zhouRole === 'user' ? 'zhou_is_user' : 'zhou_is_bot');
 
     var zhouAvatar = document.createElement('span');
     zhouAvatar.className = 'zhou_msg_avatar';
@@ -68,7 +68,7 @@
    */
   function zhouShowTyping() {
     var zhouWrap = document.createElement('div');
-    zhouWrap.className = 'zhou_msg is_bot';
+    zhouWrap.className = 'zhou_msg zhou_is_bot';
 
     var zhouAvatar = document.createElement('span');
     zhouAvatar.className = 'zhou_msg_avatar';

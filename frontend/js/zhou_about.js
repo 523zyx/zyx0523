@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 姓名：周雨欣 | 学号：24001010523 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
  * 说明：关于页脚本，负责滚动进入视口的渐显动画与技能条进场动画
  */
@@ -22,7 +22,7 @@
 
   if (zhouReduceMotion || !('IntersectionObserver' in window)) {
     Array.prototype.forEach.call(zhouReveals, function (zhouItem) {
-      zhouItem.classList.add('is_visible');
+      zhouItem.classList.add('zhou_is_visible');
       zhouFillSkill(zhouItem);
     });
     return;
@@ -35,7 +35,7 @@
           return;
         }
 
-        zhouEntry.target.classList.add('is_visible');
+        zhouEntry.target.classList.add('zhou_is_visible');
         zhouFillSkill(zhouEntry.target);
         zhouObserver.unobserve(zhouEntry.target);
 

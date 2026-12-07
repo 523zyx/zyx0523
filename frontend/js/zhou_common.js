@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 姓名：周雨欣 | 学号：24001010523 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
  * 说明：全站公共脚本，提供 token 读写、接口请求封装与 401 拦截、滚动进度、导航吸顶、回到顶部、轻提示等公共能力
  */
@@ -142,7 +142,7 @@
     zhouArea.appendChild(zhouItem);
 
     window.setTimeout(function () {
-      zhouItem.classList.add('is_out');
+      zhouItem.classList.add('zhou_is_out');
       window.setTimeout(function () {
         zhouItem.remove();
       }, 320);
@@ -313,7 +313,7 @@
     for (var zhouI = zhouStart; zhouI <= zhouEnd; zhouI++) {
       zhouHtml +=
         '<button class="zhou_pager_btn' +
-        (zhouI === zhouPage ? ' is_active' : '') +
+        (zhouI === zhouPage ? ' zhou_is_active' : '') +
         '" type="button" data-page="' +
         zhouI +
         '">' +
@@ -343,7 +343,7 @@
 
     // 滚动监听：吸顶样式切换
     window.addEventListener('scroll', function () {
-      zhouHeader.classList.toggle('is_stuck', window.scrollY > 8);
+      zhouHeader.classList.toggle('zhou_is_stuck', window.scrollY > 8);
     });
   }
 
@@ -374,7 +374,7 @@
     window.addEventListener(
       'scroll',
       function () {
-        zhouBtn.classList.toggle('is_show', window.scrollY > 320);
+        zhouBtn.classList.toggle('zhou_is_show', window.scrollY > 320);
       },
       { passive: true }
     );
@@ -391,7 +391,7 @@
     Array.prototype.forEach.call(zhouLinks, function (zhouLink) {
       var zhouHref = (zhouLink.getAttribute('href') || '').split('?')[0].split('#')[0];
       if (zhouHref === zhouCurrent) {
-        zhouLink.classList.add('is_active');
+        zhouLink.classList.add('zhou_is_active');
       }
     });
   }

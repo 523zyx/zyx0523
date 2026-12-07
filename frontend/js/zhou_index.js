@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 姓名：周雨欣 | 学号：24001010523 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
  * 说明：首页脚本，负责 canvas 粒子背景动画、后端状态检测、推荐作品轮播、分类筛选与最新作品渲染、技能条动画
  */
@@ -153,12 +153,12 @@
 
     Zhou.get('/api/health')
       .then(function (zhouData) {
-        zhouStatusEl.classList.add('is_ok');
+        zhouStatusEl.classList.add('zhou_is_ok');
         zhouStatusText.textContent =
           '后端服务正常 · 数据库' + (zhouData.database === 'connected' ? '已连接' : '未连接');
       })
       .catch(function (zhouErr) {
-        zhouStatusEl.classList.add('is_error');
+        zhouStatusEl.classList.add('zhou_is_error');
         zhouStatusText.textContent = '后端服务未连接';
         console.error('[后端服务请求失败]', zhouErr);
       });
@@ -211,7 +211,7 @@
     Zhou.get('/api/categories/list')
       .then(function (zhouData) {
         var zhouList = zhouData.list || [];
-        var zhouHtml = '<button class="zhou_tab is_active" type="button" data-id="0">全部</button>';
+        var zhouHtml = '<button class="zhou_tab zhou_is_active" type="button" data-id="0">全部</button>';
 
         zhouList.forEach(function (zhouItem) {
           zhouHtml +=
@@ -238,9 +238,9 @@
       }
 
       Array.prototype.forEach.call(zhouTabs.querySelectorAll('.zhou_tab'), function (zhouItem) {
-        zhouItem.classList.remove('is_active');
+        zhouItem.classList.remove('zhou_is_active');
       });
-      zhouBtn.classList.add('is_active');
+      zhouBtn.classList.add('zhou_is_active');
 
       zhouLoadWorks(Number(zhouBtn.getAttribute('data-id')));
     });
@@ -261,7 +261,7 @@
     zhouTrack.style.transform = 'translateX(-' + zhouCarouselIndex * 100 + '%)';
 
     Array.prototype.forEach.call(zhouDots.children, function (zhouDot, zhouI) {
-      zhouDot.classList.toggle('is_active', zhouI === zhouCarouselIndex);
+      zhouDot.classList.toggle('zhou_is_active', zhouI === zhouCarouselIndex);
     });
   }
 
@@ -338,7 +338,7 @@
           .map(function (zhouWork, zhouI) {
             return (
               '<button class="zhou_dot' +
-              (zhouI === 0 ? ' is_active' : '') +
+              (zhouI === 0 ? ' zhou_is_active' : '') +
               '" type="button" data-index="' +
               zhouI +
               '" aria-label="第 ' +

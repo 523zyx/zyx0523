@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 姓名：周雨欣 | 学号：24001010523 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
  * 说明：数据库连接页面脚本，提交用户名与密码到 /api/database/connect 并展示成功或错误提示
  */
@@ -20,7 +20,7 @@
    */
   function zhouRenderResult(zhouOk, zhouMsg, zhouDetails) {
     zhouResultBox.innerHTML = '';
-    zhouResultBox.className = 'zhou_result ' + (zhouOk ? 'is_ok' : 'is_error');
+    zhouResultBox.className = 'zhou_result ' + (zhouOk ? 'zhou_is_ok' : 'zhou_is_error');
     zhouResultBox.hidden = false;
 
     var zhouTitle = document.createElement('p');

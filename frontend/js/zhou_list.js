@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 姓名：周雨欣 | 学号：24001010523 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
  * 说明：作品列表页脚本，负责分类筛选、分页、地址栏参数同步与作品卡片渲染
  */
@@ -84,13 +84,13 @@
         var zhouList = zhouData.list || [];
         var zhouHtml =
           '<button class="zhou_tab' +
-          (zhouState.category === 0 ? ' is_active' : '') +
+          (zhouState.category === 0 ? ' zhou_is_active' : '') +
           '" type="button" data-id="0">全部</button>';
 
         zhouList.forEach(function (zhouItem) {
           zhouHtml +=
             '<button class="zhou_tab' +
-            (Number(zhouItem.id) === zhouState.category ? ' is_active' : '') +
+            (Number(zhouItem.id) === zhouState.category ? ' zhou_is_active' : '') +
             '" type="button" data-id="' +
             Number(zhouItem.id) +
             '">' +
@@ -116,9 +116,9 @@
     }
 
     Array.prototype.forEach.call(zhouTabs.querySelectorAll('.zhou_tab'), function (zhouItem) {
-      zhouItem.classList.remove('is_active');
+      zhouItem.classList.remove('zhou_is_active');
     });
-    zhouBtn.classList.add('is_active');
+    zhouBtn.classList.add('zhou_is_active');
 
     zhouState.category = Number(zhouBtn.getAttribute('data-id'));
     zhouState.page = 1;

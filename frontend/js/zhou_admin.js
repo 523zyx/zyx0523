@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 姓名：周雨欣 | 学号：24001010523 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
  * 说明：后台管理脚本，负责管理员鉴权、hash 视图切换、作品/分类/用户三套 CRUD 与 ECharts 数据看板
  */
@@ -67,12 +67,12 @@
     document.getElementById('zhou_admin_subtitle').textContent = zhouMeta.subtitle;
 
     Array.prototype.forEach.call(document.querySelectorAll('.zhou_admin_view'), function (zhouItem) {
-      zhouItem.classList.remove('is_active');
+      zhouItem.classList.remove('zhou_is_active');
     });
-    document.getElementById('zhou_view_' + zhouView).classList.add('is_active');
+    document.getElementById('zhou_view_' + zhouView).classList.add('zhou_is_active');
 
     Array.prototype.forEach.call(document.querySelectorAll('.zhou_admin_nav_link'), function (zhouLink) {
-      zhouLink.classList.toggle('is_active', zhouLink.getAttribute('data-view') === zhouView);
+      zhouLink.classList.toggle('zhou_is_active', zhouLink.getAttribute('data-view') === zhouView);
     });
 
     if (zhouView === 'dashboard') {
@@ -257,8 +257,8 @@
             .map(function (zhouWork) {
               var zhouStatusBadge =
                 Number(zhouWork.status) === 1
-                  ? '<span class="zhou_badge is_ok">已发布</span>'
-                  : '<span class="zhou_badge is_warn">已下架</span>';
+                  ? '<span class="zhou_badge zhou_is_ok">已发布</span>'
+                  : '<span class="zhou_badge zhou_is_warn">已下架</span>';
 
               return (
                 '<tr><td>' +
@@ -381,12 +381,12 @@
             .map(function (zhouUser) {
               var zhouRoleBadge =
                 zhouUser.role === 'admin'
-                  ? '<span class="zhou_badge is_warn">管理员</span>'
+                  ? '<span class="zhou_badge zhou_is_warn">管理员</span>'
                   : '<span class="zhou_badge">普通用户</span>';
               var zhouStatusBadge =
                 Number(zhouUser.status) === 1
-                  ? '<span class="zhou_badge is_ok">正常</span>'
-                  : '<span class="zhou_badge is_danger">禁用</span>';
+                  ? '<span class="zhou_badge zhou_is_ok">正常</span>'
+                  : '<span class="zhou_badge zhou_is_danger">禁用</span>';
 
               return (
                 '<tr><td>' +
@@ -629,13 +629,13 @@
       zhouDrawerBody.innerHTML = zhouUserFormHtml(zhouItem);
     }
 
-    zhouDrawer.classList.add('is_open');
-    zhouDrawerMask.classList.add('is_open');
+    zhouDrawer.classList.add('zhou_is_open');
+    zhouDrawerMask.classList.add('zhou_is_open');
   }
 
   function zhouCloseDrawer() {
-    zhouDrawer.classList.remove('is_open');
-    zhouDrawerMask.classList.remove('is_open');
+    zhouDrawer.classList.remove('zhou_is_open');
+    zhouDrawerMask.classList.remove('zhou_is_open');
     zhouDrawerState.type = '';
     zhouDrawerState.id = 0;
   }

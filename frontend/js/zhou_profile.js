@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 姓名：周雨欣 | 学号：24001010523 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
  * 说明：个人中心脚本，负责登录拦截、资料展示与修改、我的收藏、浏览记录、退出登录
  */
@@ -153,22 +153,22 @@
     Array.prototype.forEach.call(
       document.querySelectorAll('#zhou_profile_tabs .zhou_tab'),
       function (zhouItem) {
-        zhouItem.classList.remove('is_active');
+        zhouItem.classList.remove('zhou_is_active');
       }
     );
-    zhouBtn.classList.add('is_active');
+    zhouBtn.classList.add('zhou_is_active');
 
     Array.prototype.forEach.call(
       document.querySelectorAll('.zhou_tab_panel'),
       function (zhouPanel) {
-        zhouPanel.classList.remove('is_active');
+        zhouPanel.classList.remove('zhou_is_active');
       }
     );
 
     var zhouPanelId = zhouBtn.getAttribute('data-tab');
     var zhouPanel = document.getElementById(zhouPanelId);
     if (zhouPanel) {
-      zhouPanel.classList.add('is_active');
+      zhouPanel.classList.add('zhou_is_active');
     }
   });
 

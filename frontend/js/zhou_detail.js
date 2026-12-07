@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 姓名：周雨欣 | 学号：24001010523 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
  * 说明：作品详情页脚本，通过 URLSearchParams 取 id 调详情接口，负责渲染详情、收藏切换、评论列表与发表、相关推荐
  */
@@ -302,17 +302,17 @@
 
     if (!zhouText) {
       zhouCommentError.textContent = '评论内容不能为空';
-      zhouCommentInput.classList.add('is_error');
+      zhouCommentInput.classList.add('zhou_is_error');
       return;
     }
 
     if (zhouText.length > 500) {
       zhouCommentError.textContent = '评论内容不能超过 500 字';
-      zhouCommentInput.classList.add('is_error');
+      zhouCommentInput.classList.add('zhou_is_error');
       return;
     }
 
-    zhouCommentInput.classList.remove('is_error');
+    zhouCommentInput.classList.remove('zhou_is_error');
     zhouCommentSubmit.disabled = true;
     zhouCommentSubmit.textContent = '提交中…';
 
@@ -339,7 +339,7 @@
 
   zhouCommentInput.addEventListener('input', function () {
     zhouCommentError.textContent = '';
-    zhouCommentInput.classList.remove('is_error');
+    zhouCommentInput.classList.remove('zhou_is_error');
   });
 
   zhouLoadDetail();
