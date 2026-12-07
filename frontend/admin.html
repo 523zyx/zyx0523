@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<!-- 姓名：周雨欣 | 学号：24001010523 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="后台管理 - 周雨欣个人作品展示" />
+  <title>后台管理 | 周雨欣 24001010523</title>
+  <link rel="stylesheet" href="fonts/zhou_iconfont.css" />
+  <link rel="stylesheet" href="css/zhou_style.css" />
+</head>
+<body class="zhou_admin_body">
+  <div class="zhou_progress"><span class="zhou_progress_bar" id="zhou_progress_bar"></span></div>
+
+  <!-- 左侧导航 -->
+  <aside class="zhou_admin_side">
+    <a class="zhou_logo" href="index.html">
+      <span class="zhou_logo_mark">周</span>
+      <span class="zhou_logo_text">后台管理<small>ADMIN CONSOLE</small></span>
+    </a>
+
+    <nav class="zhou_admin_nav" id="zhou_admin_nav">
+      <a class="zhou_admin_nav_link" href="#dashboard" data-view="dashboard">
+        <i class="zhou_icon zhou_icon-dashboard"></i>数据看板
+      </a>
+      <a class="zhou_admin_nav_link" href="#works" data-view="works">
+        <i class="zhou_icon zhou_icon-grid"></i>作品管理
+      </a>
+      <a class="zhou_admin_nav_link" href="#categories" data-view="categories">
+        <i class="zhou_icon zhou_icon-info"></i>分类管理
+      </a>
+      <a class="zhou_admin_nav_link" href="#users" data-view="users">
+        <i class="zhou_icon zhou_icon-user"></i>用户管理
+      </a>
+    </nav>
+
+    <div class="zhou_admin_side_foot">
+      <span id="zhou_admin_who">当前账号：—</span>
+      <a class="zhou_footer_link" href="index.html"><i class="zhou_icon zhou_icon-home"></i>返回前台首页</a>
+    </div>
+  </aside>
+
+  <div class="zhou_admin_main">
+    <header class="zhou_admin_topbar">
+      <div>
+        <h1 class="zhou_admin_title" id="zhou_admin_title">数据看板</h1>
+        <p class="zhou_admin_subtitle" id="zhou_admin_subtitle">站点数据总览与分类分布</p>
+      </div>
+      <div class="zhou_site_actions">
+        <span data-zhou-user-entry></span>
+      </div>
+    </header>
+
+    <main class="zhou_admin_content">
+      <!-- 数据看板 -->
+      <section class="zhou_admin_view" id="zhou_view_dashboard">
+        <div class="zhou_stat_grid" id="zhou_stat_grid"></div>
+
+        <div class="zhou_admin_charts">
+          <div class="zhou_chart_card">
+            <h2 class="zhou_chart_title">各分类作品数</h2>
+            <div class="zhou_chart" id="zhou_chart_category"></div>
+          </div>
+          <div class="zhou_chart_card">
+            <h2 class="zhou_chart_title">近 7 天新增作品</h2>
+            <div class="zhou_chart" id="zhou_chart_recent"></div>
+          </div>
+        </div>
+
+        <h2 class="zhou_admin_section_title">浏览量前 5 的作品</h2>
+        <div class="zhou_table_wrap">
+          <table class="zhou_table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>标题</th>
+                <th>浏览量</th>
+                <th>收藏数</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="zhou_top_works"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 作品管理 -->
+      <section class="zhou_admin_view" id="zhou_view_works">
+        <div class="zhou_toolbar">
+          <form class="zhou_search_form" id="zhou_works_search">
+            <input class="zhou_search_input" id="zhou_works_kw" type="search" placeholder="按标题 / 技术栈 / 标签搜索" />
+            <button class="zhou_btn zhou_btn_small" type="submit"><i class="zhou_icon zhou_icon-search"></i> 搜索</button>
+          </form>
+          <button class="zhou_btn zhou_btn_small" id="zhou_works_create" type="button">
+            <i class="zhou_icon zhou_icon-plus"></i> 新增作品
+          </button>
+        </div>
+
+        <div class="zhou_table_wrap">
+          <table class="zhou_table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>标题</th>
+                <th>分类</th>
+                <th>状态</th>
+                <th>浏览</th>
+                <th>收藏</th>
+                <th>创建时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="zhou_works_tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="zhou_pager" id="zhou_works_pager"></div>
+      </section>
+
+      <!-- 分类管理 -->
+      <section class="zhou_admin_view" id="zhou_view_categories">
+        <div class="zhou_toolbar">
+          <form class="zhou_search_form" id="zhou_categories_search">
+            <input class="zhou_search_input" id="zhou_categories_kw" type="search" placeholder="按分类名称搜索" />
+            <button class="zhou_btn zhou_btn_small" type="submit"><i class="zhou_icon zhou_icon-search"></i> 搜索</button>
+          </form>
+          <button class="zhou_btn zhou_btn_small" id="zhou_categories_create" type="button">
+            <i class="zhou_icon zhou_icon-plus"></i> 新增分类
+          </button>
+        </div>
+
+        <div class="zhou_table_wrap">
+          <table class="zhou_table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>名称</th>
+                <th>说明</th>
+                <th>排序</th>
+                <th>作品数</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="zhou_categories_tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="zhou_pager" id="zhou_categories_pager"></div>
+      </section>
+
+      <!-- 用户管理 -->
+      <section class="zhou_admin_view" id="zhou_view_users">
+        <div class="zhou_toolbar">
+          <form class="zhou_search_form" id="zhou_users_search">
+            <input class="zhou_search_input" id="zhou_users_kw" type="search" placeholder="按用户名 / 昵称搜索" />
+            <button class="zhou_btn zhou_btn_small" type="submit"><i class="zhou_icon zhou_icon-search"></i> 搜索</button>
+          </form>
+          <button class="zhou_btn zhou_btn_small" id="zhou_users_create" type="button">
+            <i class="zhou_icon zhou_icon-plus"></i> 新增用户
+          </button>
+        </div>
+
+        <div class="zhou_table_wrap">
+          <table class="zhou_table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>用户名</th>
+                <th>昵称</th>
+                <th>邮箱</th>
+                <th>角色</th>
+                <th>状态</th>
+                <th>注册时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="zhou_users_tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="zhou_pager" id="zhou_users_pager"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 表单抽屉 -->
+  <div class="zhou_drawer_mask" id="zhou_drawer_mask"></div>
+  <aside class="zhou_drawer" id="zhou_drawer">
+    <div class="zhou_drawer_head">
+      <h2 class="zhou_drawer_title" id="zhou_drawer_title">编辑</h2>
+      <button class="zhou_drawer_close" id="zhou_drawer_close" type="button" aria-label="关闭">
+        <i class="zhou_icon zhou_icon-close"></i>
+      </button>
+    </div>
+    <div class="zhou_drawer_body" id="zhou_drawer_body"></div>
+    <div class="zhou_drawer_foot">
+      <button class="zhou_btn zhou_btn_ghost zhou_btn_small" id="zhou_drawer_cancel" type="button">取消</button>
+      <button class="zhou_btn zhou_btn_small" id="zhou_drawer_save" type="button">保存</button>
+    </div>
+  </aside>
+
+  <script src="js/zhou_common.js"></script>
+  <script src="js/echarts.min.js"></script>
+  <script src="js/zhou_admin.js"></script>
+</body>
+</html>
