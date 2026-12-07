@@ -46,3 +46,41 @@
 
 - 服务器返回的数据和错误信息输出到浏览器控制台（`console.log` / `console.error`）
 - 新建 HTML 页面后，在 `frontend/index.html` 中追加超链接入口；文件名包含 `detail` 的页面除外
+
+## 目录约定
+
+- 前端页面、样式、脚本、静态资源全部位于 `frontend/`：页面在根、样式在 `css/`、脚本在 `js/`、图标字体在 `fonts/`、图片在 `images/`
+- 后端分层固定为 `backend/routes/`（路由）、`backend/controllers/`（控制器）、`backend/models/`（SQL 模型）、`backend/config/`（连接配置）
+- 文件名与目录名一律英文小写或首字母大写单词，禁止汉字与空格；首页固定为 `index.html`
+- 原型、规划等非运行资源放 `docs/`，不放入 `frontend/` 或 `backend/`
+
+## 前后端职责
+
+- 前端只负责结构、样式与交互，不直连数据库，所有数据通过 `/api/` 接口获取
+- 后端只返回 JSON 数据，不拼接 HTML；静态页面由 `express.static` 直接托管
+- 路由层只做路径与中间件绑定；控制器负责参数校验、调用模型、组装统一响应；模型层只写 SQL，不处理 HTTP
+- 鉴权统一由中间件完成，业务控制器内不重复校验 token
+
+## 代码风格
+
+- 缩进 2 个空格；语句结尾加分号；字符串统一使用单引号（HTML 属性使用双引号）
+- 前端脚本使用 IIFE 或模块化包裹，避免污染全局；事件统一用 `addEventListener` 绑定
+- 后端使用 `async/await` + `try/catch`，数据库操作必须释放连接
+- 注释只写必要说明，使用中文；每个文件头部注释块不可省略
+- CSS 使用 `zhou_` 前缀类名，禁止使用行内样式承载页面布局；布局优先 Flex/Grid
+
+## 接口规则
+
+- 风格接近 RESTful：`/api/资源/动作`，查询用 GET、新增用 POST、修改用 PUT、删除用 DELETE
+- 统一响应：`{ "code": 0, "msg": "提示信息", "data": {} }`；`code=0` 成功、`401` 未登录、`404` 不存在、`500` 服务器错误
+- 需要登录的接口从请求头读取 `Authorization: Bearer <token>`；`/api/admin/*` 还必须校验 `role = admin`
+- 列表类接口统一支持 `page`、`size`，返回 `{ list, total, page, size }`
+- 新增或修改接口后，必须同步追加到 `backend/zhou_interface.md`
+
+## 数据库规则
+
+- 表名、字段名统一使用 `zhou_` 前缀，小写下划线风格；字符集 `utf8mb4`，引擎 InnoDB
+- 主键统一为 `id` 自增；每表包含 `created_at`，需要时增加 `updated_at`
+- 关联字段以 `_id` 结尾并建立外键或索引；删除数据优先使用状态字段而非物理删除（后台删除除外）
+- 每张表建立后必须插入至少 8 条有真实业务意义的测试数据
+- 建表、改表、插入数据的 SQL 必须按执行顺序追加到 `backend/zhou_database.md`，保证可仅凭该文件重建数据库

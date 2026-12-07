@@ -1,11 +1,63 @@
-# 开发指令记录
+# 开发指令（提示词）记录
 
 > 姓名：周雨欣 | 学号：24001010523 | 大模型：DeepSeek-V4.1-Flash
-> 记录规则：每次向 AI 发出开发指令后，按 `时间 | 提示词全文 | 大模型名称` 追加记录，禁止覆盖已有内容。
+> 记录规则：每次向 AI 发出开发指令后，按 `时间 | 提示词全文 | 大模型名称 | 产出与修改说明` 追加记录，禁止覆盖已有内容。
+> 说明：标注“约”的时间为同一次会话中未逐条计时的近似时间。
 
 ---
 
-## 2026-12-03 14:07 | 项目初始化 | DeepSeek-V4.1-Flash
+## 1. 2026-12-03 约 13:45 | 建立项目开发规则
+
+**提示词全文**
+
+```text
+在当前项目根目录创建 AGENTS.md，写入以下规则。
+（项目结构与技术栈：前端 frontend/ 原生 HTML/CSS/JS，禁止第三方库与 CDN；后端 backend/ Node.js + Express，
+RESTful + MVC，接口 /api/ 前缀，端口固定，express.static 托管 frontend/；cnpm 优先、失败用 npm；
+MySQL；凭据写入 backend/.env 并加入 .gitignore；每表至少 8 条测试数据。命名与注释：类名、变量、函数、
+表名以 zhou_ 开头；文件头注释含姓名、学号、时间、大模型。记录文件：zhouyuxin_prompt.md、
+backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应 { code, msg, data }。前端约定：
+数据与错误输出控制台；新页面在 frontend/index.html 追加超链接入口，detail 页除外。）
+```
+
+**产出与修改说明**
+
+- 产出：根目录 `AGENTS.md`。
+- 修改：规则原文含数据库明文密码，与“凭据不得出现在本文件”冲突，故改为“凭据只写入 `backend/.env`”；端口原文写作 `0523` 与学号后三位不符，暂按原文保留并在回复中提示。
+
+---
+
+## 2. 2026-12-03 约 14:00 | 修正端口
+
+**提示词全文**
+
+```text
+错了错了端口号是9523
+```
+
+**产出与修改说明**
+
+- 修改：`AGENTS.md` 端口改为 `9523`，并删除“（学号后 3 位）”错误说明。
+
+---
+
+## 3. 2026-12-03 约 14:02 | 调整第三方库限制
+
+**提示词全文**
+
+```text
+修改规则：原生 HTML、CSS、JavaScript，禁止使用任何第三方库、框架、CDN 链接（supabase和eecharts可以用）
+```
+
+**产出与修改说明**
+
+- 修改：`AGENTS.md` 前端约定改为“禁止第三方库、框架、CDN（supabase 和 echarts 除外）”；用户原文拼写 `eecharts`，按通用拼写记为 `echarts`。
+
+---
+
+## 4. 2026-12-03 14:07 | 初始化项目骨架与首页
+
+**提示词全文**
 
 ```text
 请初始化本项目：
@@ -15,4 +67,88 @@
 4、创建readme.md，在根目录下，包括学号、姓名。
 ```
 
-补充指令：首页检索到项目主题选择「个人作品展示」，项目类别选择「自选」。
+**产出与修改说明**
+
+- 产出：`frontend/`（`css/ js/ fonts/ images/`）、`backend/`（`app.js`、`config/`、`routes/`、`controllers/`、`models/`）、首页 `frontend/index.html` + `css/zhou_style.css` + `js/zhou_index.js`（canvas 粒子动画）、`readme.md`、`zhouyuxin_prompt.md`、`backend/zhou_interface.md`、`backend/zhou_database.md`、`.gitignore`；`git init` 并首次提交（`530ab5a`）。
+- 修改：`cnpm i` 因 registry 连接被拒失败，按规则改用 `npm i` 成功；项目主题经询问确定为“个人作品展示 / 自选”；创建数据库 `zhou_portfolio`；`npm` 安装出 Express 5，接口写法按 v5 兼容。
+
+---
+
+## 5. 2026-12-03 约 14:18 | 后端启动脚本
+
+**提示词全文**
+
+```text
+创建运行后台的bat文件，在根目录下。
+```
+
+**产出与修改说明**
+
+- 产出：根目录 `zhou_start.bat`（进入 `backend/`、缺依赖时先 `cnpm i` 后 `npm i`、启动 `node app.js`）。
+- 修改：首版为 UTF-8 编码，cmd 按 GBK 解析导致 `REM` 中文被拆成命令、`cd` 失败；已转为 GBK + CRLF 并补充目录校验与错误分支，实测启动成功。
+
+---
+
+## 6. 2026-12-03 约 14:32 | 数据库连接测试页
+
+**提示词全文**
+
+```text
+创建database.html页面，输入用户名，密码，链接数据库，成功和错误都有提示。
+```
+
+**产出与修改说明**
+
+- 产出：`frontend/database.html`、`frontend/js/zhou_database.js`、`backend/controllers/zhou_database_controller.js`、`backend/routes/zhou_database_routes.js`、`POST /api/database/connect`；样式与导航入口同步更新。
+- 修改：错误密码时 MySQL 8 `caching_sha2_password` 先报“需获取公钥”掩盖真实错误，补充 `allowPublicKeyRetrieval: true` 与错误码映射，现可正确提示“用户名或密码错误”。
+
+---
+
+## 7. 2026-12-03 约 14:45 | 项目规划（Spec）
+
+**提示词全文**
+
+```text
+/spec `高级网页设计I 三级项目报告2026.doc` `Trae个人作品展示项目说明.md` `高级网页设计I 三级项目实验指导书.docx`
+完成项目的规划，生成规划文档，暂不实际开发项目，我的项目名称是个人作品展示 是自选题目，根据评分标准规划项目开发文档。
+`开发信息.txt`
+```
+
+**产出与修改说明**
+
+- 产出：`.trae/specs/plan-portfolio-course-project/` 下 `spec.md`、`tasks.md`、`checklist.md`（页面清单、4 实体、前台 14 + 后台 13 接口、8 个 JS 效果、5 处动画、鉴权、仪表盘、LLM、里程碑、风险与评分自查）。
+- 修改：`.doc` / `.docx` 为二进制无法直读，改用 Word COM 与解压 XML 提取正文后据实规划；经确认采用“页面放 `frontend/`、响应字段用 `msg`、保留 `database.html` 为扩展页”。
+
+---
+
+## 8. 2026-12-03 14:57 | 执行 Task 1 与 Task 2
+
+**提示词全文**
+
+```text
+好的，按这个方案开始开发，先执行 Task 1 原型稿和 Task 2 规范补全
+```
+
+**产出与修改说明**
+
+- 产出：`docs/prototype/zhou_prototype.html`（10 屏高保真原创原型）与 10 张原型图 `zhou_prototype_{home,list,detail,login,register,profile,search,about,chat,admin}.png`；`README.md`（由 `readme.md` 更名，补项目概况、技术架构、目录结构、运行步骤、数据库初始化、文档索引、发布链接）；`AGENTS.md` 追加目录约定、前后端职责、代码风格、接口规则、数据库规则；`.gitignore` 追加 `.trae-html-share-packages/`、`*.zip` 等；本记录升级为四字段格式。
+- 修改：原型截图由 headless Edge 逐屏导出（1440×960）；`readme.md` 用 `git mv` 更名以保留历史。
+
+---
+
+## 9. 2026-12-07 13:32 | 提交本轮改动
+
+**提示词全文**
+
+```text
+好的，提交这次改动
+```
+
+**产出与修改说明**
+
+- 产出：按功能拆分并提交本轮改动——① 数据库连接自检页与接口；② Windows 一键启动脚本；③ 原型稿与工程规范文档（`docs/prototype/`、`README.md`、`AGENTS.md`、`.gitignore`、提示词记录）。
+- 修改：提交前将教师下发的参考资料（中文件名模板与说明）加入 `.gitignore`，不纳入版本库，避免“汉字文件名 / 无关文件”扣分。
+
+---
+
+> 后续开发指令将继续追加于此文件，累计不少于 10 条。

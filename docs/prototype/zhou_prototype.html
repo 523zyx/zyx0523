@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<!-- 姓名：周雨欣 | 学号：24001010523 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 说明：个人作品展示网站 高保真原创原型（静态，仅用于规划与报告插图，不含业务逻辑） -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>个人作品展示 · 高保真原型</title>
+<style>
+  :root {
+    --p-bg: #05070f;
+    --p-glass: rgba(255, 255, 255, 0.05);
+    --p-line: rgba(255, 255, 255, 0.09);
+    --p-text: #eaf1fb;
+    --p-dim: #9aabc2;
+    --p-faint: #6b7c94;
+    --p-cyan: #6ee7ff;
+    --p-violet: #a78bfa;
+    --p-pink: #f472b6;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--p-bg);
+    color: var(--p-text);
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(820px 520px at 8% -10%, rgba(110, 231, 255, 0.16), transparent 62%),
+      radial-gradient(760px 560px at 96% 4%, rgba(167, 139, 250, 0.18), transparent 60%),
+      radial-gradient(700px 460px at 62% 104%, rgba(244, 114, 182, 0.12), transparent 66%);
+    pointer-events: none;
+  }
+
+  .p-screen { display: none; width: 1440px; min-height: 900px; position: relative; }
+  .p-screen:target { display: block; }
+
+  /* 原型导航（截图时隐藏） */
+  .p-nav {
+    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+    display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+    max-width: 1180px; padding: 8px 12px; z-index: 99;
+    background: rgba(10, 16, 32, 0.86); border: 1px solid var(--p-line);
+    border-radius: 999px; backdrop-filter: blur(12px);
+  }
+  .p-nav a {
+    padding: 5px 12px; font-size: 12px; color: var(--p-dim);
+    text-decoration: none; border-radius: 999px;
+  }
+  .p-nav a:hover { color: #06131c; background: linear-gradient(120deg, var(--p-cyan), var(--p-violet)); }
+  body.p-shot .p-nav { display: none; }
+
+  /* 通用布局 */
+  .p-topbar {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; gap: 30px;
+    height: 64px; padding: 0 48px;
+    border-bottom: 1px solid var(--p-line);
+    background: rgba(8, 12, 24, 0.72);
+  }
+  .p-logo { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; letter-spacing: 0.04em; }
+  .p-logo i {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--p-cyan), var(--p-violet));
+    box-shadow: 0 0 14px rgba(110, 231, 255, 0.8);
+  }
+  .p-menu { display: flex; gap: 26px; font-size: 13.5px; color: var(--p-dim); }
+  .p-menu span.is-on { color: var(--p-cyan); }
+  .p-topbar .p-right { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+  .p-mini-search {
+    display: flex; align-items: center; gap: 8px;
+    width: 220px; height: 34px; padding: 0 12px;
+    font-size: 12.5px; color: var(--p-faint);
+    border: 1px solid var(--p-line); border-radius: 999px; background: rgba(255, 255, 255, 0.04);
+  }
+  .p-btn {
+    padding: 9px 20px; font-size: 13px; font-weight: 600; color: #06131c;
+    border: none; border-radius: 999px;
+    background: linear-gradient(120deg, var(--p-cyan), var(--p-violet));
+  }
+  .p-btn.is-ghost {
+    color: var(--p-text); background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--p-line);
+  }
+  .p-avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(135deg, #7dd3fc, #a78bfa);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: #06131c;
+  }
+
+  .p-wrap { position: relative; z-index: 1; width: 1344px; margin: 0 auto; }
+
+  .p-card {
+    border: 1px solid var(--p-line); border-radius: 18px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
+  }
+  .p-tag {
+    display: inline-block; padding: 3px 10px; font-size: 11.5px;
+    color: var(--p-cyan); border: 1px solid rgba(110, 231, 255, 0.3);
+    border-radius: 999px; background: rgba(110, 231, 255, 0.08);
+  }
+  .p-section-title { display: flex; align-items: center; gap: 14px; font-size: 17px; font-weight: 600; }
+  .p-section-title em { font-style: normal; font-size: 12px; color: var(--p-faint); font-weight: 400; }
+  .p-section-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(110, 231, 255, 0.45), transparent); }
+
+  .p-cover {
+    height: 132px; border-radius: 13px;
+    background: linear-gradient(135deg, rgba(110, 231, 255, 0.35), rgba(167, 139, 250, 0.35));
+    display: flex; align-items: flex-end; padding: 12px;
+    font-size: 12px; color: rgba(6, 19, 28, 0.78); font-weight: 700; letter-spacing: 0.08em;
+  }
+
+  .p-footer {
+    position: relative; z-index: 1;
+    display: flex; justify-content: space-between; align-items: center;
+    margin: 0 48px; padding: 16px 0 22px; font-size: 12px; color: var(--p-faint);
+    border-top: 1px solid var(--p-line);
+  }
+
+  .p-pager { display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 12.5px; color: var(--p-dim); }
+  .p-pager span {
+    min-width: 30px; height: 30px; padding: 0 9px; display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--p-line); border-radius: 9px; background: rgba(255, 255, 255, 0.035);
+  }
+  .p-pager span.is-on { color: #06131c; background: linear-gradient(120deg, var(--p-cyan), var(--p-violet)); border-color: transparent; }
+
+  /* ---------- 首页 ---------- */
+  .p-hero { display: flex; gap: 32px; padding: 44px 0 26px; }
+  .p-hero-main { flex: 1; }
+  .p-eyebrow { font-size: 11.5px; letter-spacing: 0.3em; color: var(--p-cyan); text-transform: uppercase; }
+  .p-h1 { margin-top: 14px; font-size: 52px; line-height: 1.1; letter-spacing: -0.02em;
+    background: linear-gradient(96deg, #fff 8%, #a8c8ff 48%, #c9a8ff 84%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .p-lead { margin-top: 16px; width: 640px; font-size: 14px; line-height: 1.9; color: var(--p-dim); }
+  .p-tags { display: flex; gap: 8px; margin-top: 18px; }
+  .p-actions { display: flex; gap: 12px; margin-top: 24px; }
+  .p-hero-side { width: 292px; padding: 22px; }
+  .p-hero-side .p-avatar { width: 62px; height: 62px; font-size: 22px; border-radius: 20px; }
+  .p-stat-row { display: flex; gap: 10px; margin-top: 18px; }
+  .p-stat { flex: 1; padding: 10px; text-align: center; border-radius: 12px; background: rgba(255, 255, 255, 0.04); }
+  .p-stat b { display: block; font-size: 17px; }
+  .p-stat span { font-size: 11px; color: var(--p-faint); }
+
+  .p-slides { display: flex; gap: 16px; margin-top: 4px; }
+  .p-slide { flex: 1; height: 152px; border-radius: 16px; padding: 20px; position: relative;
+    background: linear-gradient(120deg, rgba(110, 231, 255, 0.22), rgba(167, 139, 250, 0.28));
+    border: 1px solid var(--p-line); overflow: hidden; }
+  .p-slide b { font-size: 17px; }
+  .p-slide p { margin-top: 8px; font-size: 12.5px; color: rgba(234, 241, 251, 0.8); }
+  .p-dots { display: flex; gap: 7px; justify-content: center; margin-top: 12px; }
+  .p-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); }
+  .p-dots i.is-on { width: 18px; border-radius: 999px; background: linear-gradient(90deg, var(--p-cyan), var(--p-violet)); }
+
+  .p-filter { display: flex; gap: 10px; margin: 14px 0 16px; }
+  .p-filter span { padding: 6px 14px; font-size: 12.5px; color: var(--p-dim); border: 1px solid var(--p-line); border-radius: 999px; }
+  .p-filter span.is-on { color: #06131c; background: linear-gradient(120deg, var(--p-cyan), var(--p-violet)); border-color: transparent; }
+
+  .p-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .p-work { padding: 12px; }
+  .p-work b { display: block; margin-top: 10px; font-size: 14.5px; }
+  .p-work p { margin-top: 6px; font-size: 12px; line-height: 1.7; color: var(--p-dim); }
+  .p-work .p-meta { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 11px; color: var(--p-faint); }
+
+  /* ---------- 列表页 ---------- */
+  .p-page-head { padding: 34px 0 6px; }
+  .p-crumb { font-size: 12px; color: var(--p-faint); }
+  .p-page-title { margin-top: 10px; font-size: 30px; font-weight: 700; }
+  .p-page-sub { margin-top: 8px; font-size: 13px; color: var(--p-dim); }
+  .p-toolbar { display: flex; align-items: center; gap: 12px; margin: 22px 0 18px; }
+  .p-search-big {
+    display: flex; align-items: center; gap: 10px; flex: 1; height: 42px; padding: 0 16px;
+    font-size: 13px; color: var(--p-faint); border: 1px solid var(--p-line);
+    border-radius: 12px; background: rgba(255, 255, 255, 0.04);
+  }
+
+  /* ---------- 详情页 ---------- */
+  .p-detail { display: flex; gap: 26px; padding: 30px 0 10px; }
+  .p-detail-main { flex: 1; }
+  .p-detail-title { margin: 12px 0 10px; font-size: 32px; font-weight: 700; line-height: 1.25; }
+  .p-detail-meta { display: flex; gap: 18px; font-size: 12px; color: var(--p-faint); }
+  .p-detail-cover { height: 240px; margin: 18px 0; border-radius: 16px;
+    background: linear-gradient(135deg, rgba(110, 231, 255, 0.3), rgba(167, 139, 250, 0.34)); }
+  .p-article h4 { margin: 18px 0 8px; font-size: 15px; }
+  .p-article p { font-size: 13px; line-height: 2; color: var(--p-dim); }
+  .p-detail-side { width: 320px; padding: 20px; height: fit-content; }
+  .p-side-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+  .p-side-item i { width: 54px; height: 40px; border-radius: 9px; flex: none;
+    background: linear-gradient(135deg, rgba(110, 231, 255, 0.4), rgba(167, 139, 250, 0.4)); }
+  .p-side-item b { font-size: 12.5px; font-weight: 600; }
+  .p-side-item span { display: block; margin-top: 4px; font-size: 11px; color: var(--p-faint); }
+  .p-comment { display: flex; gap: 10px; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+  .p-comment i { width: 30px; height: 30px; border-radius: 50%; flex: none; background: linear-gradient(135deg, #7dd3fc, #a78bfa); }
+  .p-comment b { font-size: 12.5px; }
+  .p-comment p { margin-top: 5px; font-size: 12.5px; color: var(--p-dim); line-height: 1.7; }
+
+  /* ---------- 登录 / 注册 ---------- */
+  .p-auth { display: flex; align-items: center; justify-content: center; min-height: 780px; }
+  .p-auth-card { width: 420px; padding: 34px 34px 30px; }
+  .p-auth-card h2 { font-size: 24px; }
+  .p-auth-card .p-sub { margin-top: 8px; font-size: 12.5px; color: var(--p-faint); }
+  .p-field { margin-top: 16px; }
+  .p-field label { display: block; margin-bottom: 7px; font-size: 11.5px; letter-spacing: 0.16em; color: var(--p-faint); }
+  .p-input {
+    display: flex; align-items: center; height: 42px; padding: 0 14px;
+    font-size: 13px; color: var(--p-faint); border: 1px solid var(--p-line);
+    border-radius: 11px; background: rgba(255, 255, 255, 0.045);
+  }
+  .p-input.is-code { justify-content: space-between; }
+  .p-code { width: 92px; height: 32px; border-radius: 8px; letter-spacing: 0.28em; font-size: 13px;
+    color: var(--p-cyan); background: rgba(110, 231, 255, 0.1); border: 1px solid rgba(110, 231, 255, 0.3);
+    display: flex; align-items: center; justify-content: center; }
+  .p-form-btn { margin-top: 22px; width: 100%; height: 44px; border: none; border-radius: 11px;
+    font-size: 14px; font-weight: 600; color: #06131c;
+    background: linear-gradient(120deg, var(--p-cyan), var(--p-violet)); }
+  .p-auth-foot { margin-top: 16px; display: flex; justify-content: space-between; font-size: 12px; color: var(--p-faint); }
+  .p-auth-foot b { color: var(--p-cyan); }
+  .p-hint { margin-top: 12px; font-size: 11.5px; color: var(--p-faint); }
+
+  /* ---------- 个人中心 ---------- */
+  .p-profile { display: flex; gap: 24px; padding: 32px 0 8px; }
+  .p-profile-left { width: 306px; padding: 24px; height: fit-content; text-align: center; }
+  .p-profile-left .p-avatar { width: 70px; height: 70px; margin: 0 auto; border-radius: 22px; font-size: 24px; }
+  .p-profile-left h3 { margin-top: 14px; font-size: 17px; }
+  .p-profile-left p { margin-top: 6px; font-size: 12px; color: var(--p-faint); }
+  .p-profile-right { flex: 1; }
+  .p-tabs { display: flex; gap: 8px; }
+  .p-tabs span { padding: 9px 18px; font-size: 13px; color: var(--p-dim); border: 1px solid var(--p-line); border-radius: 10px; }
+  .p-tabs span.is-on { color: var(--p-cyan); border-color: rgba(110, 231, 255, 0.4); background: rgba(110, 231, 255, 0.08); }
+  .p-list-row { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--p-line);
+    border-radius: 13px; background: rgba(255, 255, 255, 0.035); margin-top: 12px; }
+  .p-list-row i { width: 92px; height: 58px; border-radius: 10px; flex: none;
+    background: linear-gradient(135deg, rgba(110, 231, 255, 0.36), rgba(167, 139, 250, 0.36)); }
+  .p-list-row b { font-size: 13.5px; }
+  .p-list-row span { display: block; margin-top: 5px; font-size: 11.5px; color: var(--p-faint); }
+  .p-list-row em { margin-left: auto; font-style: normal; font-size: 11.5px; color: var(--p-faint); }
+
+  /* ---------- 搜索页 ---------- */
+  .p-search-hero { padding: 40px 0 10px; text-align: center; }
+  .p-search-box { display: flex; align-items: center; gap: 12px; width: 760px; height: 48px; margin: 18px auto 0;
+    padding: 0 18px; border: 1px solid rgba(110, 231, 255, 0.35); border-radius: 14px;
+    background: rgba(110, 231, 255, 0.06); font-size: 13.5px; }
+  .p-hot { display: flex; gap: 8px; justify-content: center; margin-top: 14px; font-size: 12px; color: var(--p-faint); }
+  .p-result-head { display: flex; align-items: center; justify-content: space-between; margin: 26px 0 10px; font-size: 13px; color: var(--p-dim); }
+  .p-result { padding: 16px 18px; margin-bottom: 12px; }
+  .p-result b { font-size: 15px; }
+  .p-result p { margin-top: 7px; font-size: 12.5px; line-height: 1.8; color: var(--p-dim); }
+  .p-result .p-meta { margin-top: 9px; display: flex; gap: 12px; font-size: 11px; color: var(--p-faint); }
+
+  /* ---------- 关于页 ---------- */
+  .p-about { display: flex; gap: 26px; padding: 40px 0 10px; }
+  .p-about-left { width: 360px; padding: 26px; }
+  .p-about-left h2 { font-size: 26px; }
+  .p-about-left p { margin-top: 12px; font-size: 12.5px; line-height: 1.9; color: var(--p-dim); }
+  .p-contact { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 12.5px; color: var(--p-dim); }
+  .p-about-right { flex: 1; }
+  .p-timeline { padding-left: 18px; border-left: 1px solid var(--p-line); }
+  .p-time-item { position: relative; padding: 0 0 20px 18px; }
+  .p-time-item::before { content: ""; position: absolute; left: -23px; top: 4px; width: 9px; height: 9px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--p-cyan), var(--p-violet)); box-shadow: 0 0 12px rgba(110, 231, 255, 0.8); }
+  .p-time-item b { font-size: 14px; }
+  .p-time-item span { margin-left: 8px; font-size: 11.5px; color: var(--p-faint); }
+  .p-time-item p { margin-top: 6px; font-size: 12.5px; color: var(--p-dim); line-height: 1.8; }
+
+  /* ---------- AI 助手 ---------- */
+  .p-chat { display: flex; gap: 18px; padding: 26px 0 8px; height: 792px; }
+  .p-chat-side { width: 300px; padding: 18px; }
+  .p-chat-side h4 { font-size: 12px; letter-spacing: 0.16em; color: var(--p-faint); }
+  .p-quick { margin-top: 12px; display: flex; flex-direction: column; gap: 9px; }
+  .p-quick span { padding: 10px 12px; font-size: 12.5px; color: var(--p-dim);
+    border: 1px solid var(--p-line); border-radius: 10px; background: rgba(255, 255, 255, 0.03); }
+  .p-chat-main { flex: 1; display: flex; flex-direction: column; padding: 20px; }
+  .p-bubble-row { display: flex; gap: 10px; margin-bottom: 16px; }
+  .p-bubble-row.is-me { flex-direction: row-reverse; }
+  .p-bubble-row i { width: 32px; height: 32px; border-radius: 10px; flex: none;
+    background: linear-gradient(135deg, #7dd3fc, #a78bfa); }
+  .p-bubble { max-width: 560px; padding: 12px 14px; font-size: 13px; line-height: 1.85;
+    border: 1px solid var(--p-line); border-radius: 4px 14px 14px 14px; background: rgba(255, 255, 255, 0.05); }
+  .p-bubble-row.is-me .p-bubble { border-radius: 14px 4px 14px 14px;
+    background: linear-gradient(120deg, rgba(110, 231, 255, 0.2), rgba(167, 139, 250, 0.24)); }
+  .p-chat-input { margin-top: auto; display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 8px 0 16px;
+    border: 1px solid var(--p-line); border-radius: 13px; background: rgba(255, 255, 255, 0.045);
+    font-size: 13px; color: var(--p-faint); }
+  .p-chat-input .p-btn { margin-left: auto; }
+
+  /* ---------- 后台 ---------- */
+  .p-admin { display: flex; min-height: 900px; }
+  .p-admin-side { width: 232px; padding: 22px 16px; border-right: 1px solid var(--p-line); background: rgba(8, 12, 24, 0.6); }
+  .p-admin-side .p-logo { padding: 0 8px 22px; }
+  .p-admin-menu { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+  .p-admin-menu span { padding: 11px 14px; border-radius: 10px; color: var(--p-dim); }
+  .p-admin-menu span.is-on { color: var(--p-cyan); background: rgba(110, 231, 255, 0.1); }
+  .p-admin-main { flex: 1; padding: 22px 28px; }
+  .p-admin-top { display: flex; align-items: center; margin-bottom: 20px; }
+  .p-admin-top h3 { font-size: 19px; }
+  .p-admin-top .p-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .p-kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .p-kpi div { padding: 16px 18px; }
+  .p-kpi b { display: block; font-size: 24px; }
+  .p-kpi span { font-size: 11.5px; color: var(--p-faint); }
+  .p-charts { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; margin-top: 14px; }
+  .p-chart { padding: 16px 18px; }
+  .p-chart h5 { font-size: 13px; font-weight: 600; }
+  .p-bars { display: flex; align-items: flex-end; gap: 22px; height: 150px; margin-top: 14px; padding-left: 6px; }
+  .p-bar-item { flex: 1; text-align: center; }
+  .p-bar { border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, var(--p-cyan), rgba(167, 139, 250, 0.75)); }
+  .p-bar-item small { display: block; margin-top: 8px; font-size: 10.5px; color: var(--p-faint); }
+  .p-table { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 12.5px; }
+  .p-table th, .p-table td { padding: 11px 12px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+  .p-table th { font-size: 11.5px; font-weight: 500; color: var(--p-faint); }
+  .p-table td { color: var(--p-dim); }
+  .p-table td b { color: var(--p-text); font-weight: 600; }
+  .p-op { font-size: 11.5px; color: var(--p-cyan); }
+  .p-op.is-del { color: #fca5a5; margin-left: 10px; }
+</style>
+</head>
+<body>
+
+<nav class="p-nav">
+  <a href="#home">首页</a>
+  <a href="#list">列表页</a>
+  <a href="#detail">详情页</a>
+  <a href="#login">登录</a>
+  <a href="#register">注册</a>
+  <a href="#profile">个人中心</a>
+  <a href="#search">搜索</a>
+  <a href="#about">关于</a>
+  <a href="#chat">AI 助手</a>
+  <a href="#admin">后台</a>
+</nav>
+
+<!-- ================= 1 首页 ================= -->
+<section class="p-screen" id="home">
+  <header class="p-topbar">
+    <div class="p-logo"><i></i>个人作品展示</div>
+    <nav class="p-menu">
+      <span class="is-on">首页</span><span>作品</span><span>分类</span><span>搜索</span><span>关于</span><span>AI 助手</span>
+    </nav>
+    <div class="p-right">
+      <div class="p-mini-search">搜索作品、技术栈…</div>
+      <button class="p-btn is-ghost">登录</button>
+      <div class="p-avatar">周</div>
+    </div>
+  </header>
+
+  <div class="p-wrap">
+    <div class="p-hero">
+      <div class="p-hero-main">
+        <div class="p-eyebrow">Personal Portfolio · 自选题目</div>
+        <h1 class="p-h1">个人作品展示</h1>
+        <p class="p-lead">
+          周雨欣 · 24001010523。这里收录我在《高级网页设计 I》与课外练习中完成的页面、组件与课程项目，
+          全部使用原生 HTML5 / CSS3 / JavaScript 实现，数据由 Express + MySQL 接口驱动。
+        </p>
+        <div class="p-tags">
+          <span class="p-tag">HTML5</span><span class="p-tag">CSS3</span>
+          <span class="p-tag">JavaScript</span><span class="p-tag">Express</span><span class="p-tag">MySQL</span>
+        </div>
+        <div class="p-actions">
+          <button class="p-btn">浏览作品</button>
+          <button class="p-btn is-ghost">关于我</button>
+        </div>
+      </div>
+      <aside class="p-card p-hero-side">
+        <div class="p-avatar">周</div>
+        <h3 style="margin-top:14px;font-size:16px;">周雨欣</h3>
+        <p style="margin-top:6px;font-size:12px;color:var(--p-faint);">前端学习者 · 大连东软信息学院</p>
+        <div class="p-stat-row">
+          <div class="p-stat"><b>12</b><span>作品</span></div>
+          <div class="p-stat"><b>4</b><span>分类</span></div>
+          <div class="p-stat"><b>2.3k</b><span>浏览</span></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="p-slides">
+      <div class="p-slide"><span class="p-tag">本周推荐</span><b style="display:block;margin-top:12px;">课程项目 · 图书借阅后台</b><p>分类筛选 + 数据表格 + ECharts 统计</p></div>
+      <div class="p-slide"><b>练手组件 · 轮播图与选项卡</b><p>原生 JS 实现，无任何框架依赖</p></div>
+      <div class="p-slide"><b>AI 助手已上线</b><p>可回答技能与作品相关问题</p></div>
+    </div>
+    <div class="p-dots"><i class="is-on"></i><i></i><i></i></div>
+
+    <div style="margin-top:26px;">
+      <div class="p-section-title">精选作品 <em>按分类筛选</em></div>
+      <div class="p-filter">
+        <span class="is-on">全部</span><span>前端页面</span><span>课程项目</span><span>UI 设计</span><span>工具作品</span>
+      </div>
+      <div class="p-grid3">
+        <article class="p-card p-work">
+          <div class="p-cover">前端页面</div>
+          <b>响应式个人博客首页</b>
+          <p>深色玻璃拟态风格，含 Canvas 粒子背景与滚动监听。</p>
+          <div class="p-meta"><span class="p-tag">HTML/CSS</span><span>2026-11-18</span><span>· 286 浏览</span></div>
+        </article>
+        <article class="p-card p-work">
+          <div class="p-cover">课程项目</div>
+          <b>作品展示站前后端联调</b>
+          <p>Express + MySQL 提供列表、详情、搜索接口。</p>
+          <div class="p-meta"><span class="p-tag">Express</span><span>2026-11-26</span><span>· 194 浏览</span></div>
+        </article>
+        <article class="p-card p-work">
+          <div class="p-cover">UI 设计</div>
+          <b>后台管理界面视觉稿</b>
+          <p>左侧导航 + 数据看板，统一的圆角与阴影规范。</p>
+          <div class="p-meta"><span class="p-tag">UI</span><span>2026-12-01</span><span>· 118 浏览</span></div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <footer class="p-footer">
+    <span>周雨欣 · 24001010523 · 个人作品展示（自选）</span>
+    <span>后端 Node.js + Express · 端口 9523</span>
+  </footer>
+</section>
+
+<!-- ================= 2 列表页 ================= -->
+<section class="p-screen" id="list">
+  <header class="p-topbar">
+    <div class="p-logo"><i></i>个人作品展示</div>
+    <nav class="p-menu"><span>首页</span><span class="is-on">作品</span><span>分类</span><span>搜索</span><span>关于</span><span>AI 助手</span></nav>
+    <div class="p-right"><div class="p-mini-search">搜索作品、技术栈…</div><div class="p-avatar">周</div></div>
+  </header>
+
+  <div class="p-wrap">
+    <div class="p-page-head">
+      <div class="p-crumb">首页 / 作品列表</div>
+      <h2 class="p-page-title">全部作品</h2>
+      <p class="p-page-sub">数据来自 /api/works/list，支持分类筛选与分页</p>
+    </div>
+
+    <div class="p-toolbar">
+      <div class="p-search-big">搜索作品标题、技术栈关键词…</div>
+      <button class="p-btn is-ghost">最新发布</button>
+      <button class="p-btn is-ghost">浏览最多</button>
+    </div>
+
+    <div class="p-filter">
+      <span class="is-on">全部</span><span>前端页面</span><span>课程项目</span><span>UI 设计</span><span>工具作品</span><span>练习组件</span>
+    </div>
+
+    <div class="p-grid3">
+      <article class="p-card p-work"><div class="p-cover">前端页面</div><b>响应式个人博客首页</b><p>玻璃拟态 + Canvas 粒子背景。</p><div class="p-meta"><span class="p-tag">HTML/CSS</span><span>2026-11-18</span></div></article>
+      <article class="p-card p-work"><div class="p-cover">课程项目</div><b>作品展示站前后端联调</b><p>Express + MySQL 接口驱动渲染。</p><div class="p-meta"><span class="p-tag">Express</span><span>2026-11-26</span></div></article>
+      <article class="p-card p-work"><div class="p-cover">UI 设计</div><b>后台管理界面视觉稿</b><p>导航 + 看板 + 表格规范。</p><div class="p-meta"><span class="p-tag">UI</span><span>2026-12-01</span></div></article>
+      <article class="p-card p-work"><div class="p-cover">练习组件</div><b>原生轮播图组件</b><p>自动播放、指示点与左右箭头。</p><div class="p-meta"><span class="p-tag">JavaScript</span><span>2026-10-29</span></div></article>
+      <article class="p-card p-work"><div class="p-cover">工具作品</div><b>数据库连接自检页</b><p>输入账号密码测试 MySQL 连通性。</p><div class="p-meta"><span class="p-tag">Node.js</span><span>2026-12-03</span></div></article>
+      <article class="p-card p-work"><div class="p-cover">课程项目</div><b>学生信息管理表格</b><p>搜索、分页与表单校验练习。</p><div class="p-meta"><span class="p-tag">JavaScript</span><span>2026-10-16</span></div></article>
+    </div>
+
+    <div class="p-pager" style="margin-top:22px;">
+      <span>上一页</span><span class="is-on">1</span><span>2</span><span>3</span><span>下一页</span>
+    </div>
+  </div>
+
+  <footer class="p-footer">
+    <span>周雨欣 · 24001010523 · 个人作品展示（自选）</span>
+    <span>共 12 件作品 · 每页 6 条</span>
+  </footer>
+</section>
+
+<!-- ================= 3 详情页 ================= -->
+<section class="p-screen" id="detail">
+  <header class="p-topbar">
+    <div class="p-logo"><i></i>个人作品展示</div>
+    <nav class="p-menu"><span>首页</span><span class="is-on">作品</span><span>分类</span><span>搜索</span><span>关于</span><span>AI 助手</span></nav>
+    <div class="p-right"><div class="p-mini-search">搜索作品、技术栈…</div><div class="p-avatar">周</div></div>
+  </header>
+
+  <div class="p-wrap">
+    <div class="p-detail">
+      <div class="p-detail-main">
+        <div class="p-crumb">首页 / 作品列表 / 详情</div>
+        <h1 class="p-detail-title">作品展示站前后端联调</h1>
+        <div class="p-detail-meta">
+          <span>分类：课程项目</span><span>完成时间：2026-11-26</span><span>浏览量：194</span><span>收藏：23</span>
+        </div>
+
+        <div class="p-detail-cover"></div>
+
+        <div class="p-article">
+          <h4>项目简介</h4>
+          <p>
+            以“个人作品展示”为主题完成的前后端分离练习：前端使用原生 HTML/CSS/JavaScript 渲染页面，
+            后端使用 Express 提供 RESTful 接口，MySQL 存储作品、分类与用户数据，接口统一返回
+            <code>{ code, msg, data }</code> 结构。
+          </p>
+          <h4>实现要点</h4>
+          <p>
+            列表页按分类分页取数；详情页通过 URL 传参 <code>detail.html?id=3</code> 调用详情接口；
+            搜索接口对标题、摘要与技术栈进行关键词匹配；后台接口统一校验 token，未登录返回 401。
+          </p>
+          <h4>技术栈</h4>
+          <div class="p-tags"><span class="p-tag">HTML5</span><span class="p-tag">CSS3</span><span class="p-tag">JavaScript</span><span class="p-tag">Express</span><span class="p-tag">MySQL</span></div>
+          <div class="p-actions"><button class="p-btn">查看演示</button><button class="p-btn is-ghost">源码仓库</button><button class="p-btn is-ghost">收藏</button></div>
+          <h4 style="margin-top:24px;">评论（3）</h4>
+          <div class="p-input" style="height:38px;">写下你的评论…</div>
+          <div class="p-comment"><i></i><div><b>林同学</b><p>详情页的 URL 传参写得很清楚，学到了。</p></div></div>
+          <div class="p-comment"><i></i><div><b>王老师</b><p>接口响应格式统一，建议补充异常分支的提示。</p></div></div>
+          <div class="p-comment"><i></i><div><b>张同学</b><p>收藏功能很实用，希望后续加上浏览记录。</p></div></div>
+        </div>
+      </div>
+
+      <aside class="p-card p-detail-side">
+        <div class="p-section-title" style="font-size:14px;">相关推荐</div>
+        <div class="p-side-item"><i></i><div><b>响应式个人博客首页</b><span>前端页面 · 286 浏览</span></div></div>
+        <div class="p-side-item"><i></i><div><b>后台管理界面视觉稿</b><span>UI 设计 · 118 浏览</span></div></div>
+        <div class="p-side-item"><i></i><div><b>数据库连接自检页</b><span>工具作品 · 96 浏览</span></div></div>
+        <div class="p-side-item" style="border-bottom:none;"><i></i><div><b>原生轮播图组件</b><span>练习组件 · 152 浏览</span></div></div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="p-footer">
+    <span>周雨欣 · 24001010523 · 个人作品展示（自选）</span>
+    <span>详情内容多于列表展示内容</span>
+  </footer>
+</section>
+
+<!-- ================= 4 登录 ================= -->
+<section class="p-screen" id="login">
+  <header class="p-topbar">
+    <div class="p-logo"><i></i>个人作品展示</div>
+    <nav class="p-menu"><span>首页</span><span>作品</span><span>分类</span><span>搜索</span><span>关于</span><span>AI 助手</span></nav>
+    <div class="p-right"><div class="p-avatar">周</div></div>
+  </header>
+
+  <div class="p-wrap p-auth">
+    <div class="p-card p-auth-card">
+      <h2>欢迎回来</h2>
+      <p class="p-sub">登录后可收藏作品、发表评论并使用 AI 助手</p>
+
+      <div class="p-field">
+        <label>用户名</label>
+        <div class="p-input">请输入用户名</div>
+      </div>
+      <div class="p-field">
+        <label>密码</label>
+        <div class="p-input">请输入密码</div>
+      </div>
+      <div class="p-field">
+        <label>图形验证码</label>
+        <div class="p-input is-code"><span>请输入验证码</span><span class="p-code">7K3D</span></div>
+      </div>
+
+      <button class="p-form-btn">登录</button>
+      <div class="p-auth-foot"><span>还没有账号？<b>立即注册</b></span><span>忘记密码</span></div>
+      <p class="p-hint">密码使用 bcrypt 加密存储，登录成功后 token 保存在 localStorage</p>
+    </div>
+  </div>
+
+  <footer class="p-footer">
+    <span>周雨欣 · 24001010523 · 个人作品展示（自选）</span>
+    <span>登录页 · 表单校验 + 验证码</span>
+  </footer>
+</section>
+
+<!-- ================= 5 注册 ================= -->
+<section class="p-screen" id="register">
+  <header class="p-topbar">
+    <div class="p-logo"><i></i>个人作品展示</div>
+    <nav class="p-menu"><span>首页</span><span>作品</span><span>分类</span><span>搜索</span><span>关于</span><span>AI 助手</span></nav>
+    <div class="p-right"><div class="p-avatar">周</div></div>
+  </header>
+
+  <div class="p-wrap p-auth" style="min-height:700px;">
+    <div class="p-card p-auth-card">
+      <h2>创建账号</h2>
+      <p class="p-sub">填写以下信息完成注册，用户名不可重复</p>
+
+      <div class="p-field"><label>用户名</label><div class="p-input">4–16 位字母、数字或下划线</div></div>
+      <div class="p-field"><label>昵称</label><div class="p-input">展示在评论与个人中心</div></div>
+      <div class="p-field"><label>邮箱</label><div class="p-input">用于找回密码</div></div>
+      <div class="p-field"><label>密码</label><div class="p-input">至少 6 位，包含字母与数字</div></div>
+      <div class="p-field"><label>确认密码</label><div class="p-input">请再次输入密码</div></div>
+
+      <button class="p-form-btn">注册</button>
+      <div class="p-auth-foot"><span>已有账号？<b>返回登录</b></span><span>《用户协议》</span></div>
+    </div>
+  </div>
+
+  <footer class="p-footer">
+    <span>周雨欣 · 24001010523 · 个人作品展示（自选）</span>
+    <span>注册页 · 正则校验 + 用户名查重</span>
+  </footer>
+</section>
+
+<!-- ================= 6 个人中心 ================= -->
+<section class="p-screen" id="profile">
+  <header class="p-topbar">
+    <div class="p-logo"><i></i>个人作品展示</div>
+    <nav class="p-menu"><span>首页</span><span>作品</span><span>分类</span><span>搜索</span><span>关于</span><span>AI 助手</span></nav>
+    <div class="p-right"><div class="p-mini-search">搜索作品、技术栈…</div><div class="p-avatar">周</div></div>
+  </header>
+
+  <div class="p-wrap">
+    <div class="p-profile">
+      <aside class="p-card p-profile-left">
+        <div class="p-avatar">周</div>
+        <h3>周雨欣</h3>
+        <p>24001010523 · zhouyuxin@example.com</p>
+        <div class="p-stat-row">
+          <div class="p-stat"><b>23</b><span>收藏</span></div>
+          <div class="p-stat"><b>8</b><span>评论</span></div>
+          <div class="p-stat"><b>31</b><span>浏览记录</span></div>
+        </div>
+        <button class="p-btn is-ghost" style="width:100%;margin-top:16px;">退出登录</button>
+      </aside>
+
+      <div class="p-profile-right">
+        <div class="p-tabs"><span class="is-on">我的收藏</span><span>浏览记录</span><span>个人资料</span></div>
+
+        <div class="p-list-row"><i></i><div><b>作品展示站前后端联调</b><span>课程项目 · 收藏于 2026-11-27</span></div><em>取消收藏</em></div>
+        <div class="p-list-row"><i></i><div><b>响应式个人博客首页</b><span>前端页面 · 收藏于 2026-11-20</span></div><em>取消收藏</em></div>
+        <div class="p-list-row"><i></i><div><b>原生轮播图组件</b><span>练习组件 · 收藏于 2026-11-02</span></div><em>取消收藏</em></div>
+        <div class="p-list-row"><i></i><div><b>后台管理界面视觉稿</b><span>UI 设计 · 收藏于 2026-10-30</span></div><em>取消收藏</em></div>
+
+        <div class="p-card" style="margin-top:16px;padding:18px 20px;">
+          <div class="p-section-title" style="font-size:14px;">资料概览</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin-top:14px;font-size:12.5px;color:var(--p-dim);">
+            <div>昵称：周雨欣</div><div>角色：普通用户</div>
+            <div>邮箱：zhouyuxin@example.com</div><div>注册时间：2026-10-08</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="p-footer">
+    <span>周雨欣 · 24001010523 · 个人作品展示（自选）</span>
+    <span>未登录访问本页将跳转登录</span>
+  </footer>
+</section>
+
+<!-- ================= 7 搜索页 ================= -->
+<section class="p-screen" id="search">
+  <header class="p-topbar">
+    <div class="p-logo"><i></i>个人作品展示</div>
+    <nav class="p-menu"><span>首页</span><span>作品</span><span>分类</span><span class="is-on">搜索</span><span>关于</span><span>AI 助手</span></nav>
+    <div class="p-right"><div class="p-mini-search">搜索作品、技术栈…</div><div class="p-avatar">周</div></div>
+  </header>
+
+  <div class="p-wrap">
+    <div class="p-search-hero">
+      <h2 style="font-size:28px;">搜索作品</h2>
+      <p style="margin-top:8px;font-size:12.5px;color:var(--p-faint);">按标题、摘要、技术栈关键词匹配</p>
+      <div class="p-search-box"><span>JavaScript</span><span style="margin-left:auto;" class="p-tag">搜索</span></div>
+      <div class="p-hot"><span>热门：</span><span>轮播图</span><span>· Express</span><span>· MySQL</span><span>· Canvas</span><span>· 表单校验</span></div>
+    </div>
+
+    <div class="p-result-head">
+      <span>共找到 <b style="color:var(--p-cyan);">3</b> 条与“JavaScript”相关的结果</span>
+      <span>每页 6 条</span>
+    </div>
+
+    <article class="p-card p-result">
+      <b>原生轮播图组件</b>
+      <p>使用原生 <mark style="background:none;color:var(--p-cyan);">JavaScript</mark> 实现自动播放、指示点与左右箭头切换，含 0.35s 过渡动画。</p>
+      <div class="p-meta"><span class="p-tag">练习组件</span><span>2026-10-29</span><span>152 浏览</span></div>
+    </article>
+    <article class="p-card p-result">
+      <b>学生信息管理表格</b>
+      <p>表格渲染、关键词过滤、分页与表单校验，全部由 <mark style="background:none;color:var(--p-cyan);">JavaScript</mark> 事件驱动。</p>
+      <div class="p-meta"><span class="p-tag">课程项目</span><span>2026-10-16</span><span>203 浏览</span></div>
+    </article>
+    <article class="p-card p-result">
+      <b>响应式个人博客首页</b>
+      <p>滚动监听与 Canvas 粒子背景，交互逻辑由 <mark style="background:none;color:var(--p-cyan);">JavaScript</mark> 实现。</p>
+      <div class="p-meta"><span class="p-tag">前端页面</span><span>2026-11-18</span><span>286 浏览</span></div>
+    </article>
+
+    <div class="p-pager" style="margin-top:20px;"><span class="is-on">1</span></div>
+
+    <div style="margin-top:22px;font-size:12px;color:var(--p-faint);">搜索历史：JavaScript · 轮播图 · Canvas 背景</div>
+  </div>
+
+  <footer class="p-footer">
+    <span>周雨欣 · 24001010523 · 个人作品展示（自选）</span>
+    <span>搜索接口 /api/works/search</span>
+  </footer>
+</section>
+
+<!-- ================= 8 关于 ================= -->
+<section class="p-screen" id="about">
+  <header class="p-topbar">
+    <div class="p-logo"><i></i>个人作品展示</div>
+    <nav class="p-menu"><span>首页</span><span>作品</span><span>分类</span><span>搜索</span><span class="is-on">关于</span><span>AI 助手</span></nav>
+    <div class="p-right"><div class="p-mini-search">搜索作品、技术栈…</div><div class="p-avatar">周</div></div>
+  </header>
+
+  <div class="p-wrap">
+    <div class="p-about">
+      <aside class="p-card p-about-left">
+        <div class="p-avatar" style="width:66px;height:66px;border-radius:20px;font-size:22px;">周</div>
+        <h2 style="margin-top:18px;">周雨欣</h2>
+        <p>
+          大连东软信息学院学生，学号 24001010523。方向为 Web 前端开发，
+          熟悉原生 HTML/CSS/JavaScript，正在学习 Node.js + Express 与 MySQL 的全栈协作。
+        </p>
+        <div class="p-contact">
+          <span>邮箱：zhouyuxin@example.com</span>
+          <span>仓库：github.com/zhouyuxin-portfolio</span>
+          <span>所在地：辽宁 · 大连</span>
+        </div>
+        <div class="p-tags" style="margin-top:18px;">
+          <span class="p-tag">HTML5</span><span class="p-tag">CSS3</span><span class="p-tag">JavaScript</span><span class="p-tag">MySQL</span>
+        </div>
+      </aside>
+
+      <div class="p-about-right">
+        <div class="p-card" style="padding:24px 26px;">
+          <div class="p-section-title">学习与项目经历</div>
+          <div class="p-timeline" style="margin-top:18px;">
+            <div class="p-time-item"><b>三级项目 · 个人作品展示网站</b><span>2026.11 – 至今</span><p>原生前端 + Express + MySQL，含登录鉴权、后台管理与 ECharts 仪表盘。</p></div>
+            <div class="p-time-item"><b>四级项目 · 静态页面还原</b><span>2026.09 – 2026.10</span><p>完成 6 个静态页面的结构与样式还原，练习 Flex/Grid 与 CSS 变量。</p></div>
+            <div class="p-time-item" style="padding-bottom:0;"><b>课程练习 · 组件与交互</b><span>2026.09</span><p>轮播图、选项卡、表单校验、分页等原生 JavaScript 效果练习。</p></div>
+          </div>
+        </div>
+
+        <div class="p-card" style="padding:22px 26px;margin-top:16px;">
+          <div class="p-section-title">技能熟练度</div>
+          <div style="margin-top:16px;display:flex;flex-direction:column;gap:12px;font-size:12.5px;color:var(--p-dim);">
+            <div>HTML / CSS　<span style="color:var(--p-faint);">— 熟练</span>
+              <div style="margin-top:6px;height:7px;border-radius:999px;background:rgba(255,255,255,.08);"><div style="width:88%;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--p-cyan),var(--p-violet));"></div></div></div>
+            <div>JavaScript　<span style="color:var(--p-faint);">— 较熟练</span>
+              <div style="margin-top:6px;height:7px;border-radius:999px;background:rgba(255,255,255,.08);"><div style="width:74%;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--p-cyan),var(--p-violet));"></div></div></div>
+            <div>Node.js / Express　<span style="color:var(--p-faint);">— 入门</span>
+              <div style="margin-top:6px;height:7px;border-radius:999px;background:rgba(255,255,255,.08);"><div style="width:56%;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--p-cyan),var(--p-violet));"></div></div></div>
+            <div>MySQL　<span style="color:var(--p-faint);">— 入门</span>
+              <div style="margin-top:6px;height:7px;border-radius:999px;background:rgba(255,255,255,.08);"><div style="width:50%;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--p-cyan),var(--p-violet));"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="p-footer">
+    <span>周雨欣 · 24001010523 · 个人作品展示（自选）</span>
+    <span>关于页 · 静态信息展示</span>
+  </footer>
+</section>
+
+<!-- ================= 9 AI 助手 ================= -->
+<section class="p-screen" id="chat">
+  <header class="p-topbar">
+    <div class="p-logo"><i></i>个人作品展示</div>
+    <nav class="p-menu"><span>首页</span><span>作品</span><span>分类</span><span>搜索</span><span>关于</span><span class="is-on">AI 助手</span></nav>
+    <div class="p-right"><div class="p-mini-search">搜索作品、技术栈…</div><div class="p-avatar">周</div></div>
+  </header>
+
+  <div class="p-wrap">
+    <div class="p-chat">
+      <aside class="p-card p-chat-side">
+        <div class="p-section-title" style="font-size:14px;">AI 助手</div>
+        <p style="margin-top:12px;font-size:12px;line-height:1.8;color:var(--p-faint);">
+          基于本站作品数据回答问题，密钥仅保存在后端 .env。
+        </p>
+        <h4 style="margin-top:20px;">快捷提问</h4>
+        <div class="p-quick">
+          <span>推荐一个适合新手的作品</span>
+          <span>这个网站用了哪些技术？</span>
+          <span>详情页是怎么取到数据的？</span>
+          <span>后台管理有哪些功能？</span>
+        </div>
+      </aside>
+
+      <div class="p-card p-chat-main">
+        <div class="p-bubble-row">
+          <i></i>
+          <div class="p-bubble">你好，我是本站的 AI 助手，可以介绍作品、技术栈或项目实现思路。你想了解什么？</div>
+        </div>
+        <div class="p-bubble-row is-me">
+          <i></i>
+          <div class="p-bubble">推荐一个适合新手的作品</div>
+        </div>
+        <div class="p-bubble-row">
+          <i></i>
+          <div class="p-bubble">
+            推荐「原生轮播图组件」。它只用 HTML/CSS/JavaScript 实现自动播放、指示点与箭头切换，
+            涉及定时器、事件绑定与 CSS 过渡，适合作为入门练习；代码结构也便于扩展。
+          </div>
+        </div>
+        <div class="p-bubble-row is-me">
+          <i></i>
+          <div class="p-bubble">详情页是怎么取到数据的？</div>
+        </div>
+        <div class="p-bubble-row">
+          <i></i>
+          <div class="p-bubble">
+            列表页跳转时带上 id（如 detail.html?id=3），详情页用 URLSearchParams 解析 id，
+            再请求 /api/works/detail?id=3，接口按 id 查询数据库并返回完整内容。
+          </div>
+        </div>
+
+        <div class="p-chat-input">
+          <span>输入你的问题…</span>
+          <button class="p-btn">发送</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="p-footer">
+    <span>周雨欣 · 24001010523 · 个人作品展示（自选）</span>
+    <span>LLM 由后端 /api/llm/chat 代理调用</span>
+  </footer>
+</section>
+
+<!-- ================= 10 后台管理 ================= -->
+<section class="p-screen" id="admin">
+  <div class="p-admin">
+    <aside class="p-admin-side">
+      <div class="p-logo"><i></i>后台管理</div>
+      <nav class="p-admin-menu">
+        <span class="is-on">仪表盘</span>
+        <span>作品管理</span>
+        <span>分类管理</span>
+        <span>用户管理</span>
+        <span>评论管理</span>
+      </nav>
+      <div style="margin-top:24px;padding:12px;border:1px solid var(--p-line);border-radius:12px;font-size:11.5px;color:var(--p-faint);line-height:1.7;">
+        周雨欣<br />管理员 · 24001010523
+      </div>
+    </aside>
+
+    <main class="p-admin-main">
+      <div class="p-admin-top">
+        <h3>仪表盘</h3>
+        <div class="p-right">
+          <div class="p-mini-search" style="width:180px;">搜索…</div>
+          <div class="p-avatar">周</div>
+        </div>
+      </div>
+
+      <div class="p-kpi">
+        <div class="p-card"><b>12</b><span>作品总数</span></div>
+        <div class="p-card"><b>8</b><span>分类数量</span></div>
+        <div class="p-card"><b>10</b><span>注册用户</span></div>
+        <div class="p-card"><b>2.3k</b><span>累计浏览</span></div>
+      </div>
+
+      <div class="p-charts">
+        <div class="p-card p-chart">
+          <h5>各分类作品数量</h5>
+          <div class="p-bars">
+            <div class="p-bar-item"><div class="p-bar" style="height:120px;"></div><small>前端页面</small></div>
+            <div class="p-bar-item"><div class="p-bar" style="height:86px;"></div><small>课程项目</small></div>
+            <div class="p-bar-item"><div class="p-bar" style="height:58px;"></div><small>UI 设计</small></div>
+            <div class="p-bar-item"><div class="p-bar" style="height:40px;"></div><small>工具作品</small></div>
+            <div class="p-bar-item"><div class="p-bar" style="height:30px;"></div><small>练习组件</small></div>
+          </div>
+        </div>
+
+        <div class="p-card p-chart">
+          <h5>近 7 天新增作品</h5>
+          <svg width="100%" height="150" viewBox="0 0 520 150" preserveAspectRatio="none" style="margin-top:10px;">
+            <defs>
+              <linearGradient id="pLine" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(110,231,255,.45)" />
+                <stop offset="100%" stop-color="rgba(110,231,255,0)" />
+              </linearGradient>
+            </defs>
+            <polyline points="10,120 90,96 170,104 250,66 330,80 410,44 500,58" fill="none"
+              stroke="#6ee7ff" stroke-width="2.5" stroke-linecap="round" />
+            <polygon points="10,120 90,96 170,104 250,66 330,80 410,44 500,58 500,145 10,145" fill="url(#pLine)" />
+            <circle cx="410" cy="44" r="4" fill="#a78bfa" />
+          </svg>
+          <div style="display:flex;justify-content:space-between;margin-top:4px;font-size:10.5px;color:var(--p-faint);">
+            <span>11-27</span><span>11-28</span><span>11-29</span><span>11-30</span><span>12-01</span><span>12-02</span><span>12-03</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-card" style="padding:16px 18px;margin-top:14px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <h5 style="font-size:13px;font-weight:600;">作品管理</h5>
+          <div class="p-mini-search" style="width:200px;height:30px;margin-left:auto;">搜索标题 / 技术栈</div>
+          <button class="p-btn" style="padding:7px 16px;">+ 新增作品</button>
+        </div>
+
+        <table class="p-table">
+          <thead>
+            <tr><th>ID</th><th>标题</th><th>分类</th><th>技术栈</th><th>浏览量</th><th>发布时间</th><th>操作</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><b>响应式个人博客首页</b></td><td>前端页面</td><td>HTML/CSS</td><td>286</td><td>2026-11-18</td><td><span class="p-op">编辑</span><span class="p-op is-del">删除</span></td></tr>
+            <tr><td>2</td><td><b>作品展示站前后端联调</b></td><td>课程项目</td><td>Express</td><td>194</td><td>2026-11-26</td><td><span class="p-op">编辑</span><span class="p-op is-del">删除</span></td></tr>
+            <tr><td>3</td><td><b>后台管理界面视觉稿</b></td><td>UI 设计</td><td>UI</td><td>118</td><td>2026-12-01</td><td><span class="p-op">编辑</span><span class="p-op is-del">删除</span></td></tr>
+            <tr><td>4</td><td><b>原生轮播图组件</b></td><td>练习组件</td><td>JavaScript</td><td>152</td><td>2026-10-29</td><td><span class="p-op">编辑</span><span class="p-op is-del">删除</span></td></tr>
+            <tr><td>5</td><td><b>数据库连接自检页</b></td><td>工具作品</td><td>Node.js</td><td>96</td><td>2026-12-03</td><td><span class="p-op">编辑</span><span class="p-op is-del">删除</span></td></tr>
+          </tbody>
+        </table>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:11.5px;color:var(--p-faint);">
+          <span>共 12 条 · 每页 5 条</span>
+          <div class="p-pager"><span>上一页</span><span class="is-on">1</span><span>2</span><span>3</span><span>下一页</span></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<script>
+  if (!location.hash) { location.hash = '#home'; }
+  if (location.search.indexOf('shot') > -1) { document.body.classList.add('p-shot'); }
+</script>
+</body>
+</html>

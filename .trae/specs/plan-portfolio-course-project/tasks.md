@@ -1,0 +1,78 @@
+# Tasks
+
+> 说明：本清单为“个人作品展示”三级项目的实施任务（当前未开始，全部未勾选）。本次仅完成规划，执行阶段按顺序推进，完成一项勾选一项。
+
+- [x] Task 1: 阶段 0 基线与原型稿
+  - [x] SubTask 1.1: 盘点现有资产（`frontend/index.html` 首页、`frontend/database.html` 自检页、`backend` 健康与数据库接口），列出保留、重构、新增清单
+  - [x] SubTask 1.2: 产出原创原型稿 `docs/prototype/`：`zhou_prototype.html`（10 屏）+ `zhou_prototype_home.png`、`_list`、`_detail`、`_login`、`_register`、`_profile`、`_search`、`_about`、`_chat`、`_admin` 共 10 张页面原型图（1440×960）
+  - [x] SubTask 1.3: 校验原型与 Spec 页面清单一致，作为评分项“页面相似度”佐证
+- [x] Task 2: 工程规范补全
+  - [x] SubTask 2.1: `git mv readme.md README.md`，补项目概况、技术架构、目录结构、本地运行步骤、数据库初始化方式、发布链接占位
+  - [x] SubTask 2.2: 补充 `AGENTS.md`：目录约定、前后端职责、代码风格、接口规则、数据库规则（保留原有内容，只追加）
+  - [x] SubTask 2.3: `.gitignore` 追加 `.trae-html-share-packages/`、`*.zip` 等忽略项
+  - [x] SubTask 2.4: `zhouyuxin_prompt.md` 升级为“时间 | 提示词全文 | 模型 | 产出与修改说明”，已记录 8 条真实指令（开发中继续补足 ≥ 10 条）
+- [ ] Task 3: 数据库建表与测试数据
+  - [ ] SubTask 3.1: 建 `zhou_users`、`zhou_categories`、`zhou_works`、`zhou_comments`（主键、唯一索引、外键、时间字段）
+  - [ ] SubTask 3.2: 插入测试数据（用户 10、分类 8、作品 12、评论 12）
+  - [ ] SubTask 3.3: 按执行顺序记录到 `backend/zhou_database.md`（含字段说明与 INSERT），并验证可从零重建
+- [ ] Task 4: 后端基础层
+  - [ ] SubTask 4.1: 统一响应工具与全局错误处理（`{ code, msg, data }`）
+  - [ ] SubTask 4.2: 连接池已有，补 `models/` 层 SQL 封装
+  - [ ] SubTask 4.3: JWT 鉴权中间件（`zhou_auth_middleware.js`）与管理员校验
+  - [ ] SubTask 4.4: 静态资源与前端路由（`express.static` 托管 `frontend/`）确认
+- [ ] Task 5: 前台与公共接口实现（14 个，Task 3、4 完成后）
+  - [ ] SubTask 5.1: 作品列表 / 详情 / 搜索 / 相关推荐
+  - [ ] SubTask 5.2: 分类列表（含各分类作品数）
+  - [ ] SubTask 5.3: 注册 / 登录 / 用户名查重 / 当前用户 / 修改资料 / 图形验证码
+  - [ ] SubTask 5.4: 评论列表 / 发表评论 / 收藏点赞
+  - [ ] SubTask 5.5: 逐个用 Postman 或 PowerShell 测试并保存请求响应示例，同步 `backend/zhou_interface.md`
+- [ ] Task 6: 后台接口与统计
+  - [ ] SubTask 6.1: 作品 / 分类 / 用户三套 CRUD（含搜索、分页）+ 鉴权
+  - [ ] SubTask 6.2: `/api/admin/stat/overview` 返回分类作品数、近 7 天新增、用户与作品总数
+  - [ ] SubTask 6.3: 验证无 token 与普通用户 token 均被拦截（401）
+- [ ] Task 7: 前端公共部分
+  - [ ] SubTask 7.1: 统一页头/页脚结构（各页复制统一结构，样式集中在 `zhou_style.css`）
+  - [ ] SubTask 7.2: `js/zhou_common.js`（token 读写、请求封装、401 拦截、导航吸顶、回到顶部、滚动进度）
+  - [ ] SubTask 7.3: 本地 iconfont 引入并用于 ≥ 3 处；本地图片素材放入 `frontend/images/`
+  - [ ] SubTask 7.4: 核查主样式复用，补齐卡片、表格、表单、分页、按钮等组件类
+- [ ] Task 8: 前台一级/二级/三级页面
+  - [ ] SubTask 8.1: 重构 `index.html` 首页（个人信息、轮播、分类 tab、最新作品接口渲染、canvas 动画保留）
+  - [ ] SubTask 8.2: 新建 `list.html`（分类筛选、卡片列表、分页、搜索框）
+  - [ ] SubTask 8.3: 新建 `detail.html`（URL 传参、详情接口、浏览量、收藏、评论、相关推荐）
+- [ ] Task 9: 登录、注册、个人中心
+  - [ ] SubTask 9.1: `login.html`（校验、验证码、token 保存、登录态保持）
+  - [ ] SubTask 9.2: `register.html`（正则校验、用户名查重、注册成功跳登录）
+  - [ ] SubTask 9.3: `profile.html`（资料展示与修改、收藏与浏览记录、退出登录、未登录拦截）
+- [ ] Task 10: 搜索页与关于页
+  - [ ] SubTask 10.1: `search.html`（关键词搜索、搜索历史、分页、空状态）
+  - [ ] SubTask 10.2: `about.html`（个人经历、技能、联系方式）
+- [ ] Task 11: 后台管理页与仪表盘
+  - [ ] SubTask 11.1: `admin.html` 左侧导航 + hash 视图切换 + 登录拦截
+  - [ ] SubTask 11.2: 作品 / 分类 / 用户三视图的列表、搜索、分页、新增、编辑、删除表单与校验
+  - [ ] SubTask 11.3: 仪表盘接入 ECharts（本地 `echarts.min.js`），图表数据来自统计接口
+- [ ] Task 12: LLM 功能
+  - [ ] SubTask 12.1: `backend/controllers/zhou_llm_controller.js` 代理调用大模型，密钥写入 `.env`
+  - [ ] SubTask 12.2: `chat.html` 对话界面、快捷问题、加载态、`console.log` 输出请求与响应
+  - [ ] SubTask 12.3: 无密钥/失败时降级提示，确保演示不中断
+- [ ] Task 13: 效果、动画与规范自查
+  - [ ] SubTask 13.1: 逐项核对 8 个 JS 效果与 5 处动画（含触发条件、时长、缓动）
+  - [ ] SubTask 13.2: 全局搜索确认无 CDN、无 Vue/React/jQuery/Bootstrap、无带文字截图充当图片
+  - [ ] SubTask 13.3: 检查所有文件头注释、`zhou_` 前缀命名、英文文件名、`viewport`
+- [ ] Task 14: 文档收尾、导出与发布
+  - [ ] SubTask 14.1: 补全 `README.md`（发布链接、运行与数据库初始化步骤）与 `AGENTS.md`
+  - [ ] SubTask 14.2: 导出 `24001010523-周雨欣-prompt.md`、`-interface.md`、`-database.md`、`.sql`
+  - [ ] SubTask 14.3: Git 推送到 GitHub / Gitee 公开仓库，按阶段补提交，确认 ≥ 3 次且 message 规范
+  - [ ] SubTask 14.4: 录制 1–3 分钟 MP4 演示视频，按模板撰写项目报告（页面原图与实现图对照）
+
+# Task Dependencies
+
+- Task 2 依赖 Task 1（原型定稿后补文档，减少返工）
+- Task 3 独立，可与 Task 2 并行
+- Task 4 依赖 Task 3（模型层字段确定）
+- Task 5、Task 6 依赖 Task 4；Task 5 与 Task 6 可分别推进，但先完成 Task 5 便于前台联调
+- Task 7 依赖 Task 2（样式与公共脚本基线），可与 Task 5 并行
+- Task 8、Task 9、Task 10 依赖 Task 5 与 Task 7
+- Task 11 依赖 Task 6 与 Task 7
+- Task 12 依赖 Task 4（后端基础）与 Task 7
+- Task 13 依赖 Task 8–12
+- Task 14 依赖全部任务

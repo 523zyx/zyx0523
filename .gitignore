@@ -15,5 +15,16 @@ cnpm-debug.log*
 .DS_Store
 Thumbs.db
 
-# 临时截图目录
+# 临时截图与工具中间产物
 .screenshots/
+.trae-html-share-packages/
+
+# 提交用的压缩包
+*.zip
+*.rar
+*.7z
+
+# 课程参考资料（教师下发的模板与说明，非项目文件，不参与提交）
+/开发信息.txt
+/Trae个人作品展示项目说明.md
+/高级网页设计I*
