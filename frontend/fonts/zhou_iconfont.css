@@ -1,0 +1,89 @@
+/**
+ * 姓名：周雨欣 | 学号：24001010523 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：本地 iconfont 图标字体样式，字体文件与图标均为原创并保存在 fonts/ 目录，不依赖任何 CDN
+ */
+
+@font-face {
+  font-family: 'zhou_iconfont';
+  src: url('zhou_iconfont.woff') format('woff'),
+       url('zhou_iconfont.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.zhou_icon {
+  font-family: 'zhou_iconfont' !important;
+  font-size: inherit;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: -0.12em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.zhou_icon-home:before {
+  content: '\e600';
+}
+
+.zhou_icon-grid:before {
+  content: '\e601';
+}
+
+.zhou_icon-search:before {
+  content: '\e602';
+}
+
+.zhou_icon-info:before {
+  content: '\e603';
+}
+
+.zhou_icon-heart:before {
+  content: '\e604';
+}
+
+.zhou_icon-comment:before {
+  content: '\e605';
+}
+
+.zhou_icon-user:before {
+  content: '\e606';
+}
+
+.zhou_icon-mail:before {
+  content: '\e607';
+}
+
+.zhou_icon-server:before {
+  content: '\e608';
+}
+
+.zhou_icon-arrow-up:before {
+  content: '\e609';
+}
+
+.zhou_icon-arrow-right:before {
+  content: '\e60a';
+}
+
+.zhou_icon-plus:before {
+  content: '\e60b';
+}
+
+.zhou_icon-edit:before {
+  content: '\e60c';
+}
+
+.zhou_icon-trash:before {
+  content: '\e60d';
+}
+
+.zhou_icon-dashboard:before {
+  content: '\e60e';
+}
+
+.zhou_icon-close:before {
+  content: '\e60f';
+}

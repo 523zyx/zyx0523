@@ -1,81 +1,131 @@
 <!DOCTYPE html>
-<!-- 姓名：周雨欣 | 学号：24001010523 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 姓名：周雨欣 | 学号：24001010523 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="数据库连接测试 - 个人作品展示" />
   <title>数据库连接 | 个人作品展示</title>
+  <link rel="stylesheet" href="fonts/zhou_iconfont.css" />
   <link rel="stylesheet" href="css/zhou_style.css" />
 </head>
 <body>
-  <div class="zhou_wrap">
-    <header class="zhou_header">
-      <div class="zhou_brand">
-        <span class="zhou_brand_dot"></span>
-        <span class="zhou_brand_text">个人作品展示</span>
+  <div class="zhou_progress"><span class="zhou_progress_bar" id="zhou_progress_bar"></span></div>
+
+  <!-- 全站吸顶页头 -->
+  <header class="zhou_site_header" id="zhou_site_header">
+    <div class="zhou_site_header_inner">
+      <a class="zhou_logo" href="index.html">
+        <span class="zhou_logo_mark">周</span>
+        <span class="zhou_logo_text">周雨欣 · 作品集<small>PORTFOLIO 2026</small></span>
+      </a>
+
+      <nav class="zhou_site_nav" id="zhou_site_nav">
+        <a class="zhou_site_nav_link" href="index.html"><i class="zhou_icon zhou_icon-home"></i>首页</a>
+        <a class="zhou_site_nav_link" href="list.html"><i class="zhou_icon zhou_icon-grid"></i>作品列表</a>
+        <a class="zhou_site_nav_link" href="search.html"><i class="zhou_icon zhou_icon-search"></i>搜索</a>
+        <a class="zhou_site_nav_link" href="about.html"><i class="zhou_icon zhou_icon-info"></i>关于我</a>
+        <a class="zhou_site_nav_link" href="database.html"><i class="zhou_icon zhou_icon-server"></i>数据库自检</a>
+      </nav>
+
+      <div class="zhou_site_actions">
+        <span data-zhou-user-entry></span>
       </div>
-      <a class="zhou_back_link" href="index.html">← 返回首页</a>
-    </header>
+    </div>
+  </header>
 
-    <main class="zhou_main">
-      <section class="zhou_hero">
-        <p class="zhou_eyebrow">DATABASE CONNECTION</p>
-        <h1 class="zhou_title zhou_title_page">数据库连接</h1>
-        <p class="zhou_subtitle">输入数据库用户名与密码，测试能否成功连接 MySQL，连接结果会即时提示。</p>
-      </section>
+  <main class="zhou_page">
+    <section class="zhou_hero">
+      <p class="zhou_eyebrow">DATABASE CONNECTION</p>
+      <h1 class="zhou_title zhou_title_page">数据库连接</h1>
+      <p class="zhou_subtitle">输入数据库用户名与密码，测试能否成功连接 MySQL，连接结果会即时提示。</p>
+    </section>
 
-      <section class="zhou_section">
-        <div class="zhou_section_head">
-          <h2 class="zhou_section_title">连接信息</h2>
-          <span class="zhou_section_line"></span>
-        </div>
+    <section class="zhou_section">
+      <div class="zhou_section_head">
+        <h2 class="zhou_section_title">连接信息</h2>
+        <span class="zhou_section_line"></span>
+      </div>
 
-        <div class="zhou_form_card">
-          <form class="zhou_form" id="zhou_db_form" autocomplete="off">
-            <div class="zhou_form_field">
-              <label class="zhou_form_label" for="zhou_username">用户名</label>
-              <input
-                class="zhou_input"
-                id="zhou_username"
-                name="username"
-                type="text"
-                placeholder="请输入数据库用户名，例如 root"
-                autocomplete="off"
-                required
-              />
-            </div>
+      <div class="zhou_form_card">
+        <form class="zhou_form" id="zhou_db_form" autocomplete="off">
+          <div class="zhou_form_field">
+            <label class="zhou_form_label" for="zhou_username">用户名</label>
+            <input
+              class="zhou_input"
+              id="zhou_username"
+              name="username"
+              type="text"
+              placeholder="请输入数据库用户名，例如 root"
+              autocomplete="off"
+              required
+            />
+          </div>
 
-            <div class="zhou_form_field">
-              <label class="zhou_form_label" for="zhou_password">密码</label>
-              <input
-                class="zhou_input"
-                id="zhou_password"
-                name="password"
-                type="password"
-                placeholder="请输入数据库密码"
-                autocomplete="new-password"
-                required
-              />
-            </div>
+          <div class="zhou_form_field">
+            <label class="zhou_form_label" for="zhou_password">密码</label>
+            <input
+              class="zhou_input"
+              id="zhou_password"
+              name="password"
+              type="password"
+              placeholder="请输入数据库密码"
+              autocomplete="new-password"
+              required
+            />
+          </div>
 
-            <div class="zhou_form_actions">
-              <button class="zhou_btn" id="zhou_submit" type="submit">连接数据库</button>
-              <span class="zhou_form_tip">连接目标：backend/.env 中配置的主机与数据库</span>
-            </div>
-          </form>
+          <div class="zhou_form_actions">
+            <button class="zhou_btn" id="zhou_submit" type="submit">连接数据库</button>
+            <span class="zhou_form_tip">连接目标：backend/.env 中配置的主机与数据库</span>
+          </div>
+        </form>
 
-          <div class="zhou_result" id="zhou_db_result" hidden></div>
-        </div>
-      </section>
-    </main>
+        <div class="zhou_result" id="zhou_db_result" hidden></div>
+      </div>
+    </section>
+  </main>
 
-    <footer class="zhou_footer">
-      <span>周雨欣 · 24001010523 · 个人作品展示（自选）</span>
-      <span>后端端口 9523</span>
-    </footer>
-  </div>
+  <!-- 全站页脚 -->
+  <footer class="zhou_site_footer">
+    <div class="zhou_site_footer_inner">
+      <div class="zhou_footer_col">
+        <a class="zhou_logo" href="index.html">
+          <span class="zhou_logo_mark">周</span>
+          <span class="zhou_logo_text">周雨欣 · 作品集<small>PORTFOLIO 2026</small></span>
+        </a>
+        <p class="zhou_footer_desc">
+          《高级网页设计 I》三级项目 · 个人作品展示（自选题目）。本页为扩展页：演示前后端与 MySQL 的实际连通性。
+        </p>
+      </div>
 
+      <div class="zhou_footer_col">
+        <h3 class="zhou_footer_title">页面导航</h3>
+        <a class="zhou_footer_link" href="index.html"><i class="zhou_icon zhou_icon-home"></i>首页</a>
+        <a class="zhou_footer_link" href="list.html"><i class="zhou_icon zhou_icon-grid"></i>作品列表</a>
+        <a class="zhou_footer_link" href="search.html"><i class="zhou_icon zhou_icon-search"></i>搜索</a>
+        <a class="zhou_footer_link" href="about.html"><i class="zhou_icon zhou_icon-info"></i>关于我</a>
+      </div>
+
+      <div class="zhou_footer_col">
+        <h3 class="zhou_footer_title">联系方式</h3>
+        <p class="zhou_footer_item"><i class="zhou_icon zhou_icon-mail"></i>zhouyuxin@example.com</p>
+        <p class="zhou_footer_item"><i class="zhou_icon zhou_icon-user"></i>24001010523 周雨欣</p>
+        <p class="zhou_footer_item"><i class="zhou_icon zhou_icon-server"></i>后端服务端口 9523</p>
+      </div>
+    </div>
+
+    <div class="zhou_footer_bottom">
+      <span>© 2026 周雨欣 · 24001010523 · 个人作品展示</span>
+      <span>原生 HTML / CSS / JavaScript + Node.js + MySQL</span>
+    </div>
+  </footer>
+
+  <button class="zhou_backtop" id="zhou_backtop" type="button" aria-label="回到顶部">
+    <i class="zhou_icon zhou_icon-arrow-up"></i>
+  </button>
+
+  <script src="js/zhou_common.js"></script>
   <script src="js/zhou_database.js"></script>
 </body>
 </html>
