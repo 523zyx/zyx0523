@@ -43,10 +43,23 @@
   </header>
 
   <main class="zhou_page">
+    <!-- 个人信息区 -->
     <section class="zhou_hero">
-      <p class="zhou_eyebrow">WEB 开发课程项目</p>
+      <p class="zhou_eyebrow">WEB 开发课程项目 · 个人作品集</p>
       <h1 class="zhou_title">个人作品展示</h1>
-      <p class="zhou_subtitle">原生 HTML / CSS / JavaScript　+　Node.js / Express　+　MySQL</p>
+      <p class="zhou_subtitle">周雨欣 · 24001010523　|　原生 HTML / CSS / JavaScript + Node.js / Express + MySQL</p>
+
+      <ul class="zhou_hero_tags">
+        <li class="zhou_tag">原生前端</li>
+        <li class="zhou_tag">Node.js 接口</li>
+        <li class="zhou_tag">MySQL 建模</li>
+        <li class="zhou_tag">交互与动效</li>
+      </ul>
+
+      <div class="zhou_hero_actions">
+        <a class="zhou_btn" href="list.html">浏览全部作品</a>
+        <a class="zhou_btn zhou_btn_ghost" href="about.html">关于我</a>
+      </div>
 
       <ul class="zhou_meta">
         <li class="zhou_meta_item">
@@ -68,34 +81,79 @@
       </ul>
     </section>
 
+    <!-- 推荐作品轮播 -->
     <section class="zhou_section">
       <div class="zhou_section_head">
-        <h2 class="zhou_section_title">页面导航</h2>
+        <h2 class="zhou_section_title">推荐作品</h2>
         <span class="zhou_section_line"></span>
       </div>
 
-      <!-- 每新增一个页面，在此追加一个超链接卡片 -->
-      <nav class="zhou_nav" id="zhou_nav">
-        <a class="zhou_nav_card" href="index.html">
-          <span class="zhou_nav_index"><i class="zhou_icon zhou_icon-home"></i> 01</span>
-          <span class="zhou_nav_name">首页</span>
-          <span class="zhou_nav_desc">项目入口 · 信息展示与页面导航</span>
-          <span class="zhou_nav_arrow">→</span>
-        </a>
+      <div class="zhou_carousel" id="zhou_carousel">
+        <div class="zhou_carousel_track" id="zhou_carousel_track"></div>
+        <button class="zhou_carousel_arrow is_prev" id="zhou_carousel_prev" type="button" aria-label="上一张">
+          <i class="zhou_icon zhou_icon-arrow-right"></i>
+        </button>
+        <button class="zhou_carousel_arrow is_next" id="zhou_carousel_next" type="button" aria-label="下一张">
+          <i class="zhou_icon zhou_icon-arrow-right"></i>
+        </button>
+        <div class="zhou_dots" id="zhou_dots"></div>
+      </div>
+    </section>
 
-        <a class="zhou_nav_card" href="database.html">
-          <span class="zhou_nav_index"><i class="zhou_icon zhou_icon-server"></i> 02</span>
-          <span class="zhou_nav_name">数据库连接</span>
-          <span class="zhou_nav_desc">输入用户名与密码 · 测试 MySQL 连接</span>
-          <span class="zhou_nav_arrow">→</span>
-        </a>
+    <!-- 分类 tab + 最新作品 -->
+    <section class="zhou_section">
+      <div class="zhou_section_head">
+        <h2 class="zhou_section_title">最新作品</h2>
+        <span class="zhou_section_line"></span>
+      </div>
 
-        <div class="zhou_nav_card zhou_nav_card_empty">
-          <span class="zhou_nav_index">--</span>
-          <span class="zhou_nav_name">待添加</span>
-          <span class="zhou_nav_desc">后续完成的页面会在此处追加超链接入口</span>
+      <div class="zhou_toolbar">
+        <div class="zhou_tabs" id="zhou_category_tabs"></div>
+        <a class="zhou_btn zhou_btn_ghost zhou_btn_small" href="list.html">
+          查看全部 <i class="zhou_icon zhou_icon-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="zhou_grid" id="zhou_work_grid"></div>
+      <div class="zhou_empty" id="zhou_work_empty" hidden>
+        <i class="zhou_icon zhou_icon-grid"></i>
+        <p class="zhou_empty_title">该分类下暂无作品</p>
+        <p class="zhou_empty_desc">换一个分类看看，或稍后再来</p>
+      </div>
+    </section>
+
+    <!-- 技能展示 -->
+    <section class="zhou_section">
+      <div class="zhou_section_head">
+        <h2 class="zhou_section_title">技能展示</h2>
+        <span class="zhou_section_line"></span>
+      </div>
+
+      <div class="zhou_skill_list" id="zhou_skill_list">
+        <div class="zhou_skill_item">
+          <span class="zhou_skill_name">HTML / CSS<span class="zhou_skill_value">90%</span></span>
+          <span class="zhou_skill_desc">语义化结构、Flex / Grid 布局、玻璃拟态与响应式适配</span>
+          <span class="zhou_skill_bar"><span data-zhou-skill="90"></span></span>
         </div>
-      </nav>
+
+        <div class="zhou_skill_item">
+          <span class="zhou_skill_name">JavaScript<span class="zhou_skill_value">85%</span></span>
+          <span class="zhou_skill_desc">原生 DOM 操作、事件委托、fetch 请求与本地存储</span>
+          <span class="zhou_skill_bar"><span data-zhou-skill="85"></span></span>
+        </div>
+
+        <div class="zhou_skill_item">
+          <span class="zhou_skill_name">Node.js / Express<span class="zhou_skill_value">80%</span></span>
+          <span class="zhou_skill_desc">RESTful 接口、分层架构、JWT 鉴权与统一响应</span>
+          <span class="zhou_skill_bar"><span data-zhou-skill="80"></span></span>
+        </div>
+
+        <div class="zhou_skill_item">
+          <span class="zhou_skill_name">MySQL<span class="zhou_skill_value">75%</span></span>
+          <span class="zhou_skill_desc">建表与索引、多表关联查询、分页与统计 SQL</span>
+          <span class="zhou_skill_bar"><span data-zhou-skill="75"></span></span>
+        </div>
+      </div>
     </section>
   </main>
 

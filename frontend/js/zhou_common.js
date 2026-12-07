@@ -235,7 +235,97 @@
     }
   }
 
-  /* ===== 五、页头交互与滚动效果 ===== */
+  /* ===== 五、公共渲染片段 ===== */
+
+  /**
+   * 作品卡片 HTML（首页、列表页、搜索页共用）
+   */
+  function zhouWorkCardHtml(zhouWork) {
+    var zhouCover = zhouWork.cover || 'images/zhou_work_1.svg';
+    var zhouDate = zhouFormatDate(zhouWork.created_at).slice(0, 10);
+
+    return (
+      '<a class="zhou_work_card" href="detail.html?id=' +
+      Number(zhouWork.id) +
+      '">' +
+      '<div class="zhou_work_cover">' +
+      '<img src="' +
+      zhouEscape(zhouCover) +
+      '" alt="' +
+      zhouEscape(zhouWork.title) +
+      '" loading="lazy" />' +
+      '</div>' +
+      '<div class="zhou_work_body">' +
+      '<h3 class="zhou_work_title">' +
+      zhouEscape(zhouWork.title) +
+      '</h3>' +
+      '<p class="zhou_work_summary">' +
+      zhouEscape(zhouWork.summary) +
+      '</p>' +
+      '<div class="zhou_work_foot">' +
+      '<span class="zhou_tag">' +
+      zhouEscape(zhouWork.category_name || '未分类') +
+      '</span>' +
+      '<span class="zhou_work_meta"><i class="zhou_icon zhou_icon-heart"></i>' +
+      Number(zhouWork.likes || 0) +
+      ' · ' +
+      zhouDate +
+      '</span>' +
+      '</div>' +
+      '</div></a>'
+    );
+  }
+
+  /**
+   * 分页按钮渲染（列表页、搜索页、后台共用）
+   * 点击事件由页面自行用事件委托绑定，按钮统一带 data-page
+   */
+  function zhouRenderPager(zhouContainer, zhouData) {
+    var zhouTotal = Number(zhouData.total || 0);
+    var zhouPage = Number(zhouData.page || 1);
+    var zhouSize = Number(zhouData.size || 9);
+    var zhouPages = Math.max(1, Math.ceil(zhouTotal / zhouSize));
+
+    if (zhouPages <= 1) {
+      zhouContainer.innerHTML = '<span class="zhou_pager_info">共 ' + zhouTotal + ' 条</span>';
+      return;
+    }
+
+    var zhouStart = Math.max(1, zhouPage - 2);
+    var zhouEnd = Math.min(zhouPages, zhouStart + 4);
+    zhouStart = Math.max(1, zhouEnd - 4);
+
+    var zhouHtml =
+      '<button class="zhou_pager_btn" type="button" data-page="' +
+      (zhouPage - 1) +
+      '"' +
+      (zhouPage <= 1 ? ' disabled' : '') +
+      '>上一页</button>';
+
+    for (var zhouI = zhouStart; zhouI <= zhouEnd; zhouI++) {
+      zhouHtml +=
+        '<button class="zhou_pager_btn' +
+        (zhouI === zhouPage ? ' is_active' : '') +
+        '" type="button" data-page="' +
+        zhouI +
+        '">' +
+        zhouI +
+        '</button>';
+    }
+
+    zhouHtml +=
+      '<button class="zhou_pager_btn" type="button" data-page="' +
+      (zhouPage + 1) +
+      '"' +
+      (zhouPage >= zhouPages ? ' disabled' : '') +
+      '>下一页</button>';
+
+    zhouHtml += '<span class="zhou_pager_info">共 ' + zhouTotal + ' 条 / ' + zhouPages + ' 页</span>';
+
+    zhouContainer.innerHTML = zhouHtml;
+  }
+
+  /* ===== 六、页头交互与滚动效果 ===== */
 
   function zhouInitHeader() {
     var zhouHeader = document.querySelector('.zhou_site_header');
@@ -352,6 +442,8 @@
     escape: zhouEscape,
     addView: zhouAddView,
     getViews: zhouGetViews,
+    workCard: zhouWorkCardHtml,
+    renderPager: zhouRenderPager,
     initPage: zhouInitPage
   };
 

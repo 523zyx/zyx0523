@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!-- 姓名：周雨欣 | 学号：24001010523 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="作品列表 - 周雨欣个人作品展示" />
+  <title>作品列表 | 周雨欣 24001010523</title>
+  <link rel="stylesheet" href="fonts/zhou_iconfont.css" />
+  <link rel="stylesheet" href="css/zhou_style.css" />
+</head>
+<body>
+  <div class="zhou_progress"><span class="zhou_progress_bar" id="zhou_progress_bar"></span></div>
+
+  <!-- 全站吸顶页头 -->
+  <header class="zhou_site_header" id="zhou_site_header">
+    <div class="zhou_site_header_inner">
+      <a class="zhou_logo" href="index.html">
+        <span class="zhou_logo_mark">周</span>
+        <span class="zhou_logo_text">周雨欣 · 作品集<small>PORTFOLIO 2026</small></span>
+      </a>
+
+      <nav class="zhou_site_nav" id="zhou_site_nav">
+        <a class="zhou_site_nav_link" href="index.html"><i class="zhou_icon zhou_icon-home"></i>首页</a>
+        <a class="zhou_site_nav_link" href="list.html"><i class="zhou_icon zhou_icon-grid"></i>作品列表</a>
+        <a class="zhou_site_nav_link" href="search.html"><i class="zhou_icon zhou_icon-search"></i>搜索</a>
+        <a class="zhou_site_nav_link" href="about.html"><i class="zhou_icon zhou_icon-info"></i>关于我</a>
+        <a class="zhou_site_nav_link" href="database.html"><i class="zhou_icon zhou_icon-server"></i>数据库自检</a>
+      </nav>
+
+      <div class="zhou_site_actions">
+        <span data-zhou-user-entry></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="zhou_page">
+    <nav class="zhou_breadcrumb">
+      <a href="index.html">首页</a>
+      <span>/</span>
+      <span>作品列表</span>
+    </nav>
+
+    <section class="zhou_hero zhou_hero_compact">
+      <p class="zhou_eyebrow">WORKS</p>
+      <h1 class="zhou_title zhou_title_page">作品列表</h1>
+      <p class="zhou_subtitle">按分类浏览全部作品，点击卡片进入详情页查看完整介绍与评论。</p>
+    </section>
+
+    <section class="zhou_section">
+      <div class="zhou_toolbar">
+        <div class="zhou_tabs" id="zhou_list_tabs"></div>
+
+        <form class="zhou_search_form" id="zhou_list_search" action="search.html" method="get">
+          <input
+            class="zhou_search_input"
+            id="zhou_list_kw"
+            name="kw"
+            type="search"
+            placeholder="输入关键词搜索作品"
+            autocomplete="off"
+          />
+          <button class="zhou_btn zhou_btn_small" type="submit">
+            <i class="zhou_icon zhou_icon-search"></i> 搜索
+          </button>
+        </form>
+      </div>
+
+      <div class="zhou_grid" id="zhou_list_grid"></div>
+
+      <div class="zhou_empty" id="zhou_list_empty" hidden>
+        <i class="zhou_icon zhou_icon-grid"></i>
+        <p class="zhou_empty_title">该分类下暂无作品</p>
+        <p class="zhou_empty_desc">切换其他分类，或返回首页看看推荐作品</p>
+      </div>
+
+      <div class="zhou_pager" id="zhou_list_pager"></div>
+    </section>
+  </main>
+
+  <!-- 全站页脚 -->
+  <footer class="zhou_site_footer">
+    <div class="zhou_site_footer_inner">
+      <div class="zhou_footer_col">
+        <a class="zhou_logo" href="index.html">
+          <span class="zhou_logo_mark">周</span>
+          <span class="zhou_logo_text">周雨欣 · 作品集<small>PORTFOLIO 2026</small></span>
+        </a>
+        <p class="zhou_footer_desc">
+          《高级网页设计 I》三级项目 · 个人作品展示（自选题目）。前端原生 HTML / CSS / JavaScript，
+          后端 Node.js + Express，数据库 MySQL，接口统一以 /api 为前缀。
+        </p>
+      </div>
+
+      <div class="zhou_footer_col">
+        <h3 class="zhou_footer_title">页面导航</h3>
+        <a class="zhou_footer_link" href="index.html"><i class="zhou_icon zhou_icon-home"></i>首页</a>
+        <a class="zhou_footer_link" href="list.html"><i class="zhou_icon zhou_icon-grid"></i>作品列表</a>
+        <a class="zhou_footer_link" href="search.html"><i class="zhou_icon zhou_icon-search"></i>搜索</a>
+        <a class="zhou_footer_link" href="about.html"><i class="zhou_icon zhou_icon-info"></i>关于我</a>
+      </div>
+
+      <div class="zhou_footer_col">
+        <h3 class="zhou_footer_title">联系方式</h3>
+        <p class="zhou_footer_item"><i class="zhou_icon zhou_icon-mail"></i>zhouyuxin@example.com</p>
+        <p class="zhou_footer_item"><i class="zhou_icon zhou_icon-user"></i>24001010523 周雨欣</p>
+        <p class="zhou_footer_item"><i class="zhou_icon zhou_icon-server"></i>后端服务端口 9523</p>
+      </div>
+    </div>
+
+    <div class="zhou_footer_bottom">
+      <span>© 2026 周雨欣 · 24001010523 · 个人作品展示</span>
+      <span>原生 HTML / CSS / JavaScript + Node.js + MySQL</span>
+    </div>
+  </footer>
+
+  <button class="zhou_backtop" id="zhou_backtop" type="button" aria-label="回到顶部">
+    <i class="zhou_icon zhou_icon-arrow-up"></i>
+  </button>
+
+  <script src="js/zhou_common.js"></script>
+  <script src="js/zhou_list.js"></script>
+</body>
+</html>

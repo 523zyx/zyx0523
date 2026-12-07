@@ -754,6 +754,7 @@ body::after {
 .zhou_btn_block {
   display: block;
   width: 100%;
+  text-align: center;
 }
 
 /* 卡片与作品卡片 */
@@ -768,7 +769,7 @@ body::after {
 
 .zhou_grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(292px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(278px, 1fr));
   gap: 20px;
 }
 
@@ -965,6 +966,12 @@ body::after {
   font-weight: 600;
   border-color: transparent;
   background: linear-gradient(120deg, var(--zhou_accent), var(--zhou_accent_2));
+}
+
+.zhou_tab_count {
+  margin-left: 6px;
+  font-size: 11px;
+  opacity: 0.72;
 }
 
 .zhou_search_form {
@@ -1551,6 +1558,452 @@ body::after {
 
   .zhou_skeleton::after,
   .zhou_toast {
+    animation: none;
+  }
+}
+
+/* ===== 首页、列表页、详情页组件（Task 8） ===== */
+
+/* 首屏行动按钮与技能标签 */
+.zhou_hero_actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.zhou_hero_compact {
+  padding: 26px 0 0;
+}
+
+.zhou_hero_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 作品轮播 */
+.zhou_carousel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--zhou_line);
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.022));
+}
+
+.zhou_carousel_track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.22, 0.68, 0, 1);
+}
+
+.zhou_slide {
+  display: grid;
+  flex: 0 0 100%;
+  grid-template-columns: 1.15fr 1fr;
+  min-height: 300px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.zhou_slide_cover {
+  overflow: hidden;
+  background: #0a1020;
+}
+
+.zhou_slide_cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.zhou_slide_body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px 34px;
+}
+
+.zhou_slide_title {
+  margin: 0;
+  font-size: clamp(21px, 2.4vw, 27px);
+  line-height: 1.35;
+}
+
+.zhou_slide_desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--zhou_text_dim);
+}
+
+.zhou_slide_meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--zhou_text_faint);
+}
+
+.zhou_carousel_arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  font-size: 16px;
+  color: var(--zhou_text);
+  background: rgba(5, 7, 15, 0.66);
+  border: 1px solid var(--zhou_line);
+  border-radius: 50%;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.zhou_carousel_arrow:hover {
+  color: var(--zhou_accent);
+  border-color: rgba(110, 231, 255, 0.5);
+  background: rgba(5, 7, 15, 0.86);
+}
+
+.zhou_carousel_arrow.is_prev {
+  left: 16px;
+}
+
+.zhou_carousel_arrow.is_prev .zhou_icon {
+  transform: rotate(180deg);
+}
+
+.zhou_carousel_arrow.is_next {
+  right: 16px;
+}
+
+.zhou_dots {
+  position: absolute;
+  right: 24px;
+  bottom: 18px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+
+.zhou_dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.28);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.zhou_dot.is_active {
+  width: 22px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--zhou_accent), var(--zhou_accent_2));
+  animation: zhou_dot_breathe 2.2s ease-in-out infinite;
+}
+
+@keyframes zhou_dot_breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* 技能展示 */
+.zhou_skill_list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.zhou_skill_item {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 18px 20px;
+  border: 1px solid var(--zhou_line);
+  border-radius: 14px;
+  background: var(--zhou_glass);
+}
+
+.zhou_skill_name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.zhou_skill_value {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--zhou_accent);
+}
+
+.zhou_skill_desc {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--zhou_text_dim);
+}
+
+.zhou_skill_bar {
+  height: 6px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+}
+
+.zhou_skill_bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--zhou_accent), var(--zhou_accent_2));
+  transition: width 1s cubic-bezier(0.22, 0.68, 0, 1);
+}
+
+/* 面包屑 */
+.zhou_breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 12.5px;
+  color: var(--zhou_text_faint);
+}
+
+.zhou_breadcrumb a {
+  color: var(--zhou_text_dim);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.zhou_breadcrumb a:hover {
+  color: var(--zhou_accent);
+}
+
+/* 详情页布局 */
+.zhou_detail_layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 26px;
+  align-items: start;
+}
+
+.zhou_detail_cover {
+  overflow: hidden;
+  border: 1px solid var(--zhou_line);
+  border-radius: 18px;
+  background: #0a1020;
+}
+
+.zhou_detail_cover img {
+  display: block;
+  width: 100%;
+}
+
+.zhou_detail_title {
+  margin: 22px 0 12px;
+  font-size: clamp(25px, 3.2vw, 34px);
+  line-height: 1.28;
+}
+
+.zhou_detail_meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 12.5px;
+  color: var(--zhou_text_faint);
+}
+
+.zhou_detail_meta .zhou_icon {
+  margin-right: 5px;
+}
+
+.zhou_detail_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zhou_detail_actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0 0;
+}
+
+.zhou_detail_side {
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.zhou_side_card {
+  padding: 20px;
+  border: 1px solid var(--zhou_line);
+  border-radius: 16px;
+  background: var(--zhou_glass);
+}
+
+.zhou_side_title {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--zhou_text_faint);
+}
+
+.zhou_side_row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 13px;
+  color: var(--zhou_text_dim);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.07);
+}
+
+.zhou_side_row:last-child {
+  border-bottom: none;
+}
+
+.zhou_side_value {
+  color: var(--zhou_text);
+  text-align: right;
+  word-break: break-all;
+}
+
+.zhou_side_link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 0;
+  font-size: 13px;
+  color: var(--zhou_text_dim);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.zhou_side_link:hover {
+  color: var(--zhou_accent);
+}
+
+/* 评论 */
+.zhou_comment_list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.zhou_comment {
+  display: flex;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--zhou_line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  animation: zhou_rise 0.5s cubic-bezier(0.22, 0.68, 0, 1) both;
+}
+
+.zhou_comment_body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.zhou_comment_head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--zhou_text_faint);
+}
+
+.zhou_comment_name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--zhou_text);
+}
+
+.zhou_comment_text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--zhou_text_dim);
+  word-break: break-word;
+}
+
+/* 响应式 */
+@media (max-width: 980px) {
+  .zhou_detail_layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zhou_detail_side {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .zhou_slide {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .zhou_slide_cover {
+    aspect-ratio: 16 / 9;
+  }
+
+  .zhou_slide_body {
+    padding: 22px 20px 26px;
+  }
+
+  .zhou_carousel_arrow {
+    display: none;
+  }
+
+  .zhou_hero_actions .zhou_btn {
+    flex: 1;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zhou_carousel_track,
+  .zhou_skill_bar span,
+  .zhou_dot {
+    transition: none;
+  }
+
+  .zhou_dot.is_active,
+  .zhou_comment {
     animation: none;
   }
 }
