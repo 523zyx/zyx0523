@@ -7,9 +7,10 @@
 
 本站是一个用于展示个人简介、技能、学习经历与前端作品的网站。前台提供首页、作品列表、作品详情、搜索、登录注册、个人中心、关于我与 AI 助手页面；后台提供仪表盘与作品 / 分类 / 用户三个实体的增删改查；数据全部由 Express 接口与 MySQL 数据库驱动，不使用任何前端框架与 CDN 资源。
 
-- 前台页面：9 个（首页 1 级、列表页 2 级、详情页 3 级、登录、注册、个人中心、搜索、关于、AI 助手）
-- 后台页面：`admin.html` 单页多视图（仪表盘 + 3 个实体管理，单独计算）
-- 前端接口：14 个（含列表、详情、搜索）；后台接口：13 个（含搜索、分页、统计）
+- 前台页面：10 个（首页 1 级、列表页 2 级、详情页 3 级、搜索、关于我、登录、注册、个人中心、AI 助手、数据库自检）
+- 后台页面：`admin.html` 单页多视图（仪表盘 + 3 个实体管理，首页导航 / 个人中心 / 页脚均可进入）
+- 后端接口：30 个（前台与公共 16 个、后台 13 个、大模型 1 个），详见 `backend/zhou_interface.md`
+- 数据库：MySQL 库 `zhou_portfolio`，5 张表（`zhou_users`、`zhou_categories`、`zhou_works`、`zhou_comments`、`zhou_likes`）
 - 登录鉴权：bcrypt 密码加密 + JWT token + 图形验证码
 - 图表：ECharts（本地文件）绘制分类作品数量、近 7 天新增作品
 - LLM：`chat.html` AI 助手，由后端代理调用大模型，密钥只保存在 `backend/.env`
@@ -34,25 +35,40 @@ zhouyuxin1/
 ├── AGENTS.md                     项目开发规则（命名、目录、代码风格、前后端职责）
 ├── README.md                     本文件：项目概况、架构、运行与数据库初始化
 ├── zhouyuxin_prompt.md           AI 提示词记录（时间 | 提示词全文 | 模型 | 产出与修改说明）
+├── 24001010523-周雨欣-prompt.md    提示词记录导出件（交付用）
+├── 24001010523-周雨欣-interface.md 接口文档导出件（交付用）
+├── 24001010523-周雨欣-database.md  数据库文档导出件（交付用）
+├── 24001010523-周雨欣-database.sql 建库建表与测试数据 SQL（可直接导入）
 ├── zhou_start.bat                一键启动后端（Windows）
 ├── docs/
 │   └── prototype/                原创原型稿：zhou_prototype.html + 10 张页面原型图
 ├── frontend/                     前端（原生 HTML/CSS/JS）
-│   ├── index.html                首页
+│   ├── index.html                首页（个人信息 + 轮播 + 分类 tab + 最新作品 + 技能）
+│   ├── list.html                 作品列表（分类筛选 + 分页）
+│   ├── detail.html               作品详情（收藏、评论、相关推荐）
+│   ├── search.html               搜索（关键词 + 搜索历史 + 分页）
+│   ├── about.html                关于我（经历、技能、联系方式）
+│   ├── login.html                登录（图形验证码）
+│   ├── register.html             注册（正则校验 + 用户名查重）
+│   ├── profile.html              个人中心（资料修改、收藏、浏览记录）
+│   ├── chat.html                 AI 站内助手
+│   ├── admin.html                后台管理（看板 + 三套 CRUD）
 │   ├── database.html             数据库连接自检页（扩展）
 │   ├── css/zhou_style.css        全站主样式
-│   ├── js/                       各页面脚本
+│   ├── js/                       各页面脚本 + 本地 echarts.min.js
 │   ├── fonts/                    iconfont 图标文件（本地）
-│   └── images/                   图片素材（本地）
+│   └── images/                   图片素材（12 张原创 SVG 封面）
 └── backend/                      后端（Node.js + Express）
     ├── app.js                    服务入口
     ├── config/zhou_db.js         MySQL 连接池
-    ├── routes/                   路由层
+    ├── routes/                   路由层（9 个路由文件）
     ├── controllers/              控制器层
     ├── models/                   数据模型层（SQL）
+    ├── middlewares/              JWT 鉴权中间件
+    ├── utils/                    统一响应、验证码、数据库助手
     ├── zhou_interface.md         接口文档
     ├── zhou_database.md          数据库文档（建表 SQL + 测试数据，可据此重建）
-    └── .env                      数据库凭据（已被 .gitignore 排除，禁止提交）
+    └── .env                      数据库与大模型凭据（已被 .gitignore 排除，禁止提交）
 ```
 
 ## 4. 本地安装与运行
@@ -83,7 +99,12 @@ DB_PORT=3306
 PORT=9523
 JWT_SECRET=自定义的随机字符串
 JWT_EXPIRES_IN=7d
+LLM_API_KEY=
+LLM_BASE_URL=https://api.deepseek.com/v1/chat/completions
+LLM_MODEL=deepseek-chat
 ```
+
+`LLM_API_KEY` 留空时 AI 助手自动降级为站内知识库回答，不影响其他功能演示；填入任意 OpenAI 兼容服务密钥后即切换为真实大模型回复。
 
 3. 启动服务：
 
@@ -97,15 +118,25 @@ Windows 也可直接双击根目录的 `zhou_start.bat`（会自动进入 `backe
 
 ## 5. 数据库初始化
 
-1. 在 `backend/zhou_database.md` 中按顺序执行 SQL：先 `CREATE DATABASE zhou_portfolio`，再依次执行 4 张表的 `CREATE TABLE` 与测试数据 `INSERT`。
-2. 表清单：`zhou_users`、`zhou_categories`、`zhou_works`、`zhou_comments`（后续按实际开发顺序追加）。
-3. 也可用命令行导入导出文件（提交物中的 `24001010523-周雨欣.sql`）：
+1. 最省事的方式：直接导入根目录的 `24001010523-周雨欣-database.sql`（内含建库、5 张建表语句与全部测试数据）：
 
 ```bash
-mysql -u root -p zhou_portfolio < 24001010523-周雨欣.sql
+mysql -u root -p < 24001010523-周雨欣-database.sql
 ```
 
-4. 自检：启动服务后访问 `/api/health`，`data.database` 为 `connected` 表示数据库连接正常。
+2. 也可以按 `backend/zhou_database.md` 的顺序逐段执行（先 `CREATE DATABASE`，再依次执行 5 张表的 `CREATE TABLE` 与测试数据 `INSERT`）。
+3. 表清单与测试数据量：
+
+| 表 | 用途 | 测试数据 |
+| --- | --- | --- |
+| `zhou_users` | 用户（bcrypt 密码、角色、状态） | 10 条 |
+| `zhou_categories` | 作品分类 | 8 条 |
+| `zhou_works` | 作品（标题、摘要、正文、技术栈、标签、浏览量、收藏数） | 12 条 |
+| `zhou_comments` | 评论 | 12 条 |
+| `zhou_likes` | 收藏关系（作品 + 用户唯一） | 17 条 |
+
+4. 测试账号：`zhouyuxin / admin123`（管理员）、`lintongxue / 123456`（普通用户）。
+5. 自检：启动服务后访问 `/api/health`，`data.database` 为 `connected` 表示数据库连接正常；也可打开 `database.html` 用账号密码手动测试连接。
 
 ## 6. 文档索引
 
@@ -117,13 +148,15 @@ mysql -u root -p zhou_portfolio < 24001010523-周雨欣.sql
 | 数据库文档 | `backend/zhou_database.md` | 建表 SQL、字段说明、测试数据，可据此完整重建 |
 | 原型稿 | `docs/prototype/` | 原创原型 HTML 与 10 张页面原型图 |
 | 开发规划 | `.trae/specs/plan-portfolio-course-project/` | spec / tasks / checklist 三份规划文档 |
+| 交付导出件 | 根目录 `24001010523-周雨欣-*.md/.sql` | 提示词、接口、数据库文档与可导入 SQL |
 
-提交前会将上述文档按 `24001010523-周雨欣-prompt.md`、`-interface.md`、`-database.md` 规则复制导出。
+提交前已将上述文档按命名规则复制导出为 `24001010523-周雨欣-prompt.md`、`24001010523-周雨欣-interface.md`、`24001010523-周雨欣-database.md`、`24001010523-周雨欣-database.sql`。
 
 ## 7. 发布链接
 
-- GitHub 仓库：<https://github.com/523zyx/zyx0523>
-- 在线访问地址：本地运行 `http://localhost:9523`（部署后补充）
+- GitHub 仓库：<https://github.com/523zyx/zyx0523>（main 分支，按阶段提交）
+- 本地访问地址：<http://localhost:9523>（后端启动后即可访问，`frontend/` 由 `express.static` 托管）
+- 在线部署地址：课程要求如为本地演示，则以本地地址为准；如需公网访问，可将 `backend` 部署到支持 Node.js 的服务器并导入同一份 SQL。
 
 ## 8. 页面与技术路线说明
 

@@ -84,3 +84,11 @@
 - 关联字段以 `_id` 结尾并建立外键或索引；删除数据优先使用状态字段而非物理删除（后台删除除外）
 - 每张表建立后必须插入至少 8 条有真实业务意义的测试数据
 - 建表、改表、插入数据的 SQL 必须按执行顺序追加到 `backend/zhou_database.md`，保证可仅凭该文件重建数据库
+
+## 交付与导出
+
+- 交付导出件放项目根目录，命名固定：`24001010523-周雨欣-prompt.md`、`24001010523-周雨欣-interface.md`、`24001010523-周雨欣-database.md`、`24001010523-周雨欣-database.sql`
+- 每次更新 `zhouyuxin_prompt.md`、`backend/zhou_interface.md`、`backend/zhou_database.md` 后，同步重新复制导出，保证交付件与源文档一致
+- `-database.sql` 由 `backend/zhou_database.md` 中按执行顺序的 SQL 代码块汇总，必须能在新机器上一次导入并重建 5 张表与全部测试数据
+- 演示视频、项目报告等非运行资源放 `docs/`，不放入 `frontend/` 或 `backend/`
+- 提交信息使用 `feat:` / `docs:` / `refactor:` 前缀，按阶段拆分提交，禁止把凭据写入提交内容
