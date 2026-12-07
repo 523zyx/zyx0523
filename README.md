@@ -42,6 +42,7 @@ zhouyuxin1/
 ├── zhou_start.bat                一键启动后端（Windows）
 ├── docs/
 │   └── prototype/                原创原型稿：zhou_prototype.html + 10 张页面原型图
+├── demo/                         课程作品演示页（由 Express 以 /demo 静态托管，供作品详情页「在线演示」跳转）
 ├── frontend/                     前端（原生 HTML/CSS/JS）
 │   ├── index.html                首页（个人信息 + 轮播 + 分类 tab + 最新作品 + 技能）
 │   ├── list.html                 作品列表（分类筛选 + 分页）

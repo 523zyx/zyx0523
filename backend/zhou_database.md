@@ -318,3 +318,24 @@ UPDATE zhou_works SET title = '数 7 游戏', summary = '用循环生成 100 个
 UPDATE zhou_works SET title = '数据类型卡片', summary = '把六种数据类型做成卡片网格，每张卡片标出对应的 typeof 返回值。', content = '把字符串、数字、布尔、数组、对象、函数六种数据类型做成卡片，每张卡片给出示例值与 typeof 结果，配合 CSS Grid 排版，作为基础语法速查页。\n\n技术要点：\n1. typeof 运算符；\n2. CSS Grid 卡片布局；\n3. 代码高亮样式。', category_id = 1, tech_stack = 'typeof,基础语法,Grid', tags = '基础,类型,卡片', cover = 'images/zhou_cover_11.jpg', updated_at = NOW() WHERE id = 11;
 UPDATE zhou_works SET title = '个人作品展示网站（本站）', summary = '原生 HTML/CSS/JS + Node.js + Express + MySQL 的全栈作品集，含后台管理与 AI 助手。', content = '本站为《高级网页设计 I》三级项目：前台包含首页、作品列表、详情、搜索、关于我、登录注册、个人中心与 AI 站内助手；后台包含数据看板与作品、分类、用户三套增删改查。\n\n技术要点：\n1. 原生前端 + 统一请求封装与 JWT 鉴权；\n2. Express 分层（routes / controllers / models）；\n3. ECharts 看板、SVG 图形验证码与大模型代理接口。', category_id = 8, tech_stack = 'HTML,CSS,JavaScript,Node.js,Express,MySQL', tags = '全栈,作品集,后台管理', cover = 'images/zhou_cover_12.jpg', updated_at = NOW() WHERE id = 12;
 ```
+
+---
+
+## 作品补充演示地址（2026-12-07）
+
+> 说明：把课程作品页面复制到项目 `demo/` 目录，由 Express 以 `/demo` 静态托管，作品详情页的「在线演示」按钮跳转到对应页面。
+
+```sql
+UPDATE zhou_works SET demo_url = '/demo/18-8.html' WHERE id = 1;
+UPDATE zhou_works SET demo_url = '/demo/18-7.html' WHERE id = 2;
+UPDATE zhou_works SET demo_url = '/demo/18-3.html' WHERE id = 3;
+UPDATE zhou_works SET demo_url = '/demo/18-6.html' WHERE id = 4;
+UPDATE zhou_works SET demo_url = '/demo/18-1.html' WHERE id = 5;
+UPDATE zhou_works SET demo_url = '/demo/17-6.html' WHERE id = 6;
+UPDATE zhou_works SET demo_url = '/demo/17-3.html' WHERE id = 7;
+UPDATE zhou_works SET demo_url = '/demo/17-5.html' WHERE id = 8;
+UPDATE zhou_works SET demo_url = '/demo/17-2.html' WHERE id = 9;
+UPDATE zhou_works SET demo_url = '/demo/15-1.html' WHERE id = 10;
+UPDATE zhou_works SET demo_url = '/demo/14-1.html' WHERE id = 11;
+UPDATE zhou_works SET demo_url = '/index.html' WHERE id = 12;
+```

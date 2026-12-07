@@ -31,6 +31,9 @@ zhouApp.use(express.urlencoded({ extended: true }));
 // 托管前端静态资源
 zhouApp.use(express.static(path.join(__dirname, '..', 'frontend')));
 
+// 托管课程作品演示页面（works 的演示地址指向此目录）
+zhouApp.use('/demo', express.static(path.join(__dirname, '..', 'demo')));
+
 // 业务接口统一挂载在 /api 下
 zhouApp.use('/api', zhouHealthRouter);
 zhouApp.use('/api', zhouDatabaseRouter);
