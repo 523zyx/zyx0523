@@ -46,10 +46,10 @@
 - [x] Task 10: 搜索页与关于页
   - [x] SubTask 10.1: `search.html`（关键词搜索、搜索历史、分页、空状态）
   - [x] SubTask 10.2: `about.html`（个人经历、技能、联系方式）
-- [ ] Task 11: 后台管理页与仪表盘
-  - [ ] SubTask 11.1: `admin.html` 左侧导航 + hash 视图切换 + 登录拦截
-  - [ ] SubTask 11.2: 作品 / 分类 / 用户三视图的列表、搜索、分页、新增、编辑、删除表单与校验
-  - [ ] SubTask 11.3: 仪表盘接入 ECharts（本地 `echarts.min.js`），图表数据来自统计接口
+- [x] Task 11: 后台管理页与仪表盘
+  - [x] SubTask 11.1: `admin.html` 左侧导航 + hash 视图切换 + 登录拦截
+  - [x] SubTask 11.2: 作品 / 分类 / 用户三视图的列表、搜索、分页、新增、编辑、删除表单与校验
+  - [x] SubTask 11.3: 仪表盘接入 ECharts（本地 `echarts.min.js`），图表数据来自统计接口
 - [ ] Task 12: LLM 功能
   - [ ] SubTask 12.1: `backend/controllers/zhou_llm_controller.js` 代理调用大模型，密钥写入 `.env`
   - [ ] SubTask 12.2: `chat.html` 对话界面、快捷问题、加载态、`console.log` 输出请求与响应
