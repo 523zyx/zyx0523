@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <!-- 姓名：周雨欣 | 学号：24001010523 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+  <defs>
+    <linearGradient id="g10" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.75"/>
+    </linearGradient>
+    <radialGradient id="r10" cx="0.75" cy="0.2" r="0.8">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="#0b1224"/>
+  <rect width="640" height="360" fill="url(#g10)"/>
+  <circle cx="120" cy="270" r="150" fill="#ffffff" opacity="0.08"/>
+  <circle cx="470" cy="110" r="190" fill="url(#r10)"/>
+  <path d="M0 300 Q160 240 320 300 T640 290 L640 360 L0 360 Z" fill="#05070f" opacity="0.45"/>
+</svg>
