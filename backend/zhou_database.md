@@ -274,3 +274,26 @@ INSERT INTO zhou_likes (id, work_id, user_id, created_at) VALUES
 | 表 | 记录数 |
 | --- | --- |
 | zhou_likes | 12 |
+
+---
+
+## 2026-12-07 补充演示账号收藏数据
+
+说明：个人中心“我的收藏”需要演示数据，为两个测试账号（`zhouyuxin` id=1、`lintongxue` id=2）补充收藏记录，并同步增加对应作品的收藏数。
+
+```sql
+INSERT INTO zhou_likes (work_id, user_id) VALUES
+  (1, 1),
+  (2, 1),
+  (5, 1),
+  (3, 2),
+  (7, 2);
+
+UPDATE zhou_works SET likes = likes + 1 WHERE id IN (1, 2, 3, 5, 7);
+```
+
+### 执行结果
+
+| 表 | 记录数 |
+| --- | --- |
+| zhou_likes | 17 |

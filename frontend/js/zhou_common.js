@@ -88,10 +88,10 @@
 
         if (zhouResult.code === 401) {
           zhouClearToken();
-          zhouToast(zhouResult.msg || '登录状态已失效，请重新登录', 'error');
 
           var zhouPage = window.location.pathname.split('/').pop() || 'index.html';
           if (zhouPage !== 'login.html') {
+            zhouToast(zhouResult.msg || '登录状态已失效，请重新登录', 'error');
             window.location.href = 'login.html?redirect=' + encodeURIComponent(zhouPage + window.location.search);
           }
         }
@@ -233,6 +233,14 @@
       console.error('[浏览记录解析失败]', zhouErr);
       return [];
     }
+  }
+
+  /**
+   * 清空浏览记录
+   */
+  function zhouClearViews() {
+    localStorage.removeItem(ZHOU_VIEW_KEY);
+    console.log('[浏览记录] 已清空');
   }
 
   /* ===== 五、公共渲染片段 ===== */
@@ -442,6 +450,7 @@
     escape: zhouEscape,
     addView: zhouAddView,
     getViews: zhouGetViews,
+    clearViews: zhouClearViews,
     workCard: zhouWorkCardHtml,
     renderPager: zhouRenderPager,
     initPage: zhouInitPage

@@ -2007,3 +2007,248 @@ body::after {
     animation: none;
   }
 }
+
+/* ===== 登录、注册与个人中心（Task 9） ===== */
+
+.zhou_auth_wrap {
+  display: flex;
+  justify-content: center;
+  padding: 26px 0 30px;
+}
+
+.zhou_auth_card {
+  width: 100%;
+  max-width: 460px;
+  padding: 32px 30px 26px;
+  border: 1px solid var(--zhou_line);
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: zhou_rise 0.6s cubic-bezier(0.22, 0.68, 0, 1) both;
+}
+
+.zhou_auth_head {
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.zhou_auth_title {
+  margin: 0 0 8px;
+  font-size: 24px;
+  letter-spacing: 0.02em;
+}
+
+.zhou_auth_desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--zhou_text_dim);
+}
+
+.zhou_auth_switch {
+  margin: 18px 0 0;
+  font-size: 13px;
+  text-align: center;
+  color: var(--zhou_text_faint);
+}
+
+.zhou_auth_tip {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: center;
+  color: var(--zhou_text_faint);
+}
+
+.zhou_captcha_row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.zhou_captcha_row .zhou_input {
+  flex: 1;
+  min-width: 0;
+}
+
+.zhou_captcha_img {
+  width: 118px;
+  height: 46px;
+  object-fit: cover;
+  cursor: pointer;
+  background: #ffffff;
+  border: 1px solid var(--zhou_line);
+  border-radius: 12px;
+}
+
+.zhou_link {
+  color: var(--zhou_accent);
+  text-decoration: none;
+}
+
+.zhou_link:hover {
+  text-decoration: underline;
+}
+
+/* 个人中心 */
+.zhou_profile_layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.zhou_profile_card {
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 26px 22px;
+  text-align: center;
+  border: 1px solid var(--zhou_line);
+  border-radius: 18px;
+  background: var(--zhou_glass);
+}
+
+.zhou_profile_avatar {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  font-size: 28px;
+  font-weight: 600;
+  color: #06131c;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--zhou_accent), var(--zhou_accent_2));
+  box-shadow: 0 16px 34px -22px rgba(110, 231, 255, 0.95);
+}
+
+.zhou_profile_name {
+  margin: 0;
+  font-size: 18px;
+}
+
+.zhou_profile_meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--zhou_text_dim);
+  word-break: break-all;
+}
+
+.zhou_profile_stats {
+  display: flex;
+  gap: 18px;
+  margin: 4px 0 0;
+}
+
+.zhou_profile_stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--zhou_text_faint);
+}
+
+.zhou_profile_stat b {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--zhou_text);
+}
+
+.zhou_profile_actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.zhou_tab_panel {
+  display: none;
+}
+
+.zhou_tab_panel.is_active {
+  display: block;
+}
+
+.zhou_history_list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zhou_history_item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid var(--zhou_line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.zhou_history_item:hover {
+  border-color: rgba(110, 231, 255, 0.45);
+  transform: translateX(3px);
+}
+
+.zhou_history_cover {
+  flex-shrink: 0;
+  width: 84px;
+  height: 52px;
+  overflow: hidden;
+  background: #0a1020;
+  border-radius: 8px;
+}
+
+.zhou_history_cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.zhou_history_body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.zhou_history_title {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.zhou_history_time {
+  font-size: 12px;
+  color: var(--zhou_text_faint);
+}
+
+@media (max-width: 900px) {
+  .zhou_profile_layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zhou_profile_card {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .zhou_auth_card {
+    padding: 24px 18px 20px;
+  }
+
+  .zhou_captcha_img {
+    width: 104px;
+  }
+}

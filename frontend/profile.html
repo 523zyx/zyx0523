@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<!-- 姓名：周雨欣 | 学号：24001010523 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="个人中心 - 周雨欣个人作品展示" />
+  <title>个人中心 | 周雨欣 24001010523</title>
+  <link rel="stylesheet" href="fonts/zhou_iconfont.css" />
+  <link rel="stylesheet" href="css/zhou_style.css" />
+</head>
+<body>
+  <div class="zhou_progress"><span class="zhou_progress_bar" id="zhou_progress_bar"></span></div>
+
+  <header class="zhou_site_header" id="zhou_site_header">
+    <div class="zhou_site_header_inner">
+      <a class="zhou_logo" href="index.html">
+        <span class="zhou_logo_mark">周</span>
+        <span class="zhou_logo_text">周雨欣 · 作品集<small>PORTFOLIO 2026</small></span>
+      </a>
+
+      <nav class="zhou_site_nav" id="zhou_site_nav">
+        <a class="zhou_site_nav_link" href="index.html"><i class="zhou_icon zhou_icon-home"></i>首页</a>
+        <a class="zhou_site_nav_link" href="list.html"><i class="zhou_icon zhou_icon-grid"></i>作品列表</a>
+        <a class="zhou_site_nav_link" href="search.html"><i class="zhou_icon zhou_icon-search"></i>搜索</a>
+        <a class="zhou_site_nav_link" href="about.html"><i class="zhou_icon zhou_icon-info"></i>关于我</a>
+        <a class="zhou_site_nav_link" href="database.html"><i class="zhou_icon zhou_icon-server"></i>数据库自检</a>
+      </nav>
+
+      <div class="zhou_site_actions">
+        <span data-zhou-user-entry></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="zhou_page">
+    <nav class="zhou_breadcrumb">
+      <a href="index.html">首页</a>
+      <span>/</span>
+      <span>个人中心</span>
+    </nav>
+
+    <section class="zhou_hero zhou_hero_compact">
+      <p class="zhou_eyebrow">MY PROFILE</p>
+      <h1 class="zhou_title zhou_title_page">个人中心</h1>
+      <p class="zhou_subtitle">查看与修改个人资料，管理我的收藏与浏览记录。</p>
+    </section>
+
+    <section class="zhou_section">
+      <div class="zhou_profile_layout">
+        <aside class="zhou_profile_card">
+          <span class="zhou_profile_avatar" id="zhou_profile_avatar">周</span>
+          <h2 class="zhou_profile_name" id="zhou_profile_name">加载中…</h2>
+          <div class="zhou_profile_meta">
+            <span id="zhou_profile_username">用户名：—</span>
+            <span id="zhou_profile_email">邮箱：—</span>
+            <span id="zhou_profile_role">角色：—</span>
+            <span id="zhou_profile_created">注册时间：—</span>
+          </div>
+
+          <div class="zhou_profile_stats">
+            <span class="zhou_profile_stat">收藏作品<b id="zhou_profile_like_count">0</b></span>
+            <span class="zhou_profile_stat">浏览记录<b id="zhou_profile_view_count">0</b></span>
+          </div>
+
+          <div class="zhou_profile_actions">
+            <a class="zhou_btn zhou_btn_ghost zhou_btn_small" href="admin.html" id="zhou_profile_admin" hidden>
+              <i class="zhou_icon zhou_icon-dashboard"></i> 后台管理
+            </a>
+            <button class="zhou_btn zhou_btn_ghost zhou_btn_small" id="zhou_profile_logout" type="button">
+              <i class="zhou_icon zhou_icon-close"></i> 退出登录
+            </button>
+          </div>
+        </aside>
+
+        <div>
+          <div class="zhou_tabs" id="zhou_profile_tabs">
+            <button class="zhou_tab is_active" type="button" data-tab="zhou_panel_setting">资料设置</button>
+            <button class="zhou_tab" type="button" data-tab="zhou_panel_likes">我的收藏</button>
+            <button class="zhou_tab" type="button" data-tab="zhou_panel_views">浏览记录</button>
+          </div>
+
+          <!-- 资料设置 -->
+          <div class="zhou_tab_panel is_active" id="zhou_panel_setting">
+            <div class="zhou_form_card">
+              <form class="zhou_form" id="zhou_profile_form" novalidate>
+                <div class="zhou_form_row">
+                  <div class="zhou_form_field">
+                    <label class="zhou_form_label" for="zhou_profile_nickname">昵称</label>
+                    <input class="zhou_input" id="zhou_profile_nickname" type="text" maxlength="32" placeholder="请输入昵称" />
+                  </div>
+                  <div class="zhou_form_field">
+                    <label class="zhou_form_label" for="zhou_profile_email_input">邮箱</label>
+                    <input class="zhou_input" id="zhou_profile_email_input" type="email" placeholder="请输入邮箱" />
+                  </div>
+                </div>
+
+                <div class="zhou_form_row">
+                  <div class="zhou_form_field">
+                    <label class="zhou_form_label" for="zhou_profile_old_password">原密码</label>
+                    <input
+                      class="zhou_input"
+                      id="zhou_profile_old_password"
+                      type="password"
+                      placeholder="修改密码时填写"
+                      autocomplete="current-password"
+                    />
+                  </div>
+                  <div class="zhou_form_field">
+                    <label class="zhou_form_label" for="zhou_profile_new_password">新密码</label>
+                    <input
+                      class="zhou_input"
+                      id="zhou_profile_new_password"
+                      type="password"
+                      placeholder="不修改请留空，6-32 位"
+                      autocomplete="new-password"
+                    />
+                  </div>
+                </div>
+
+                <span class="zhou_form_error" id="zhou_profile_form_error"></span>
+
+                <div class="zhou_form_actions">
+                  <button class="zhou_btn" id="zhou_profile_submit" type="submit">保存修改</button>
+                  <span class="zhou_form_tip">用户名注册后不可修改，修改密码需填写原密码</span>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- 我的收藏 -->
+          <div class="zhou_tab_panel" id="zhou_panel_likes">
+            <div class="zhou_grid" id="zhou_profile_likes"></div>
+            <div class="zhou_empty" id="zhou_profile_likes_empty" hidden>
+              <i class="zhou_icon zhou_icon-heart"></i>
+              <p class="zhou_empty_title">还没有收藏作品</p>
+              <p class="zhou_empty_desc">在详情页点击收藏，之后可在这里快速找到</p>
+            </div>
+          </div>
+
+          <!-- 浏览记录 -->
+          <div class="zhou_tab_panel" id="zhou_panel_views">
+            <div class="zhou_history_list" id="zhou_profile_views"></div>
+            <div class="zhou_empty" id="zhou_profile_views_empty" hidden>
+              <i class="zhou_icon zhou_icon-grid"></i>
+              <p class="zhou_empty_title">还没有浏览记录</p>
+              <p class="zhou_empty_desc">浏览过的作品会记录在本机浏览器中（最多 20 条）</p>
+            </div>
+            <div class="zhou_form_actions">
+              <button class="zhou_btn zhou_btn_ghost zhou_btn_small" id="zhou_profile_clear_views" type="button">
+                清空浏览记录
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="zhou_site_footer">
+    <div class="zhou_site_footer_inner">
+      <div class="zhou_footer_col">
+        <a class="zhou_logo" href="index.html">
+          <span class="zhou_logo_mark">周</span>
+          <span class="zhou_logo_text">周雨欣 · 作品集<small>PORTFOLIO 2026</small></span>
+        </a>
+        <p class="zhou_footer_desc">
+          《高级网页设计 I》三级项目 · 个人作品展示（自选题目）。前端原生 HTML / CSS / JavaScript，
+          后端 Node.js + Express，数据库 MySQL，接口统一以 /api 为前缀。
+        </p>
+      </div>
+
+      <div class="zhou_footer_col">
+        <h3 class="zhou_footer_title">页面导航</h3>
+        <a class="zhou_footer_link" href="index.html"><i class="zhou_icon zhou_icon-home"></i>首页</a>
+        <a class="zhou_footer_link" href="list.html"><i class="zhou_icon zhou_icon-grid"></i>作品列表</a>
+        <a class="zhou_footer_link" href="search.html"><i class="zhou_icon zhou_icon-search"></i>搜索</a>
+        <a class="zhou_footer_link" href="about.html"><i class="zhou_icon zhou_icon-info"></i>关于我</a>
+        <a class="zhou_footer_link" href="login.html"><i class="zhou_icon zhou_icon-user"></i>登录</a>
+        <a class="zhou_footer_link" href="register.html"><i class="zhou_icon zhou_icon-plus"></i>注册</a>
+        <a class="zhou_footer_link" href="profile.html"><i class="zhou_icon zhou_icon-dashboard"></i>个人中心</a>
+      </div>
+
+      <div class="zhou_footer_col">
+        <h3 class="zhou_footer_title">联系方式</h3>
+        <p class="zhou_footer_item"><i class="zhou_icon zhou_icon-mail"></i>zhouyuxin@example.com</p>
+        <p class="zhou_footer_item"><i class="zhou_icon zhou_icon-user"></i>24001010523 周雨欣</p>
+        <p class="zhou_footer_item"><i class="zhou_icon zhou_icon-server"></i>后端服务端口 9523</p>
+      </div>
+    </div>
+
+    <div class="zhou_footer_bottom">
+      <span>© 2026 周雨欣 · 24001010523 · 个人作品展示</span>
+      <span>原生 HTML / CSS / JavaScript + Node.js + MySQL</span>
+    </div>
+  </footer>
+
+  <button class="zhou_backtop" id="zhou_backtop" type="button" aria-label="回到顶部">
+    <i class="zhou_icon zhou_icon-arrow-up"></i>
+  </button>
+
+  <script src="js/zhou_common.js"></script>
+  <script src="js/zhou_profile.js"></script>
+</body>
+</html>
