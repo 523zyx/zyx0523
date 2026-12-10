@@ -6,7 +6,7 @@
 
 ---
 
-## 1. 2026-12-03 约 13:45 | 建立项目开发规则
+## 1. 2026-12-03 约 13:45 | 大模型：DeepSeek-V4.1-Flash | 建立项目开发规则
 
 **提示词全文**
 
@@ -27,7 +27,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 2. 2026-12-03 约 14:00 | 修正端口
+## 2. 2026-12-03 约 14:00 | 大模型：DeepSeek-V4.1-Flash | 修正端口
 
 **提示词全文**
 
@@ -41,7 +41,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 3. 2026-12-03 约 14:02 | 调整第三方库限制
+## 3. 2026-12-03 约 14:02 | 大模型：DeepSeek-V4.1-Flash | 调整第三方库限制
 
 **提示词全文**
 
@@ -55,7 +55,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 4. 2026-12-03 14:07 | 初始化项目骨架与首页
+## 4. 2026-12-03 14:07 | 大模型：DeepSeek-V4.1-Flash | 初始化项目骨架与首页
 
 **提示词全文**
 
@@ -74,7 +74,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 5. 2026-12-03 约 14:18 | 后端启动脚本
+## 5. 2026-12-03 约 14:18 | 大模型：DeepSeek-V4.1-Flash | 后端启动脚本
 
 **提示词全文**
 
@@ -89,7 +89,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 6. 2026-12-03 约 14:32 | 数据库连接测试页
+## 6. 2026-12-03 约 14:32 | 大模型：DeepSeek-V4.1-Flash | 数据库连接测试页
 
 **提示词全文**
 
@@ -104,7 +104,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 7. 2026-12-03 约 14:45 | 项目规划（Spec）
+## 7. 2026-12-03 约 14:45 | 大模型：DeepSeek-V4.1-Flash | 项目规划（Spec）
 
 **提示词全文**
 
@@ -121,7 +121,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 8. 2026-12-03 14:57 | 执行 Task 1 与 Task 2
+## 8. 2026-12-03 14:57 | 大模型：DeepSeek-V4.1-Flash | 执行 Task 1 与 Task 2
 
 **提示词全文**
 
@@ -136,7 +136,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 9. 2026-12-07 13:32 | 提交本轮改动
+## 9. 2026-12-07 13:32 | 大模型：DeepSeek-V4.1-Flash | 提交本轮改动
 
 **提示词全文**
 
@@ -151,7 +151,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 10. 2026-12-07 13:37 | 执行 Task 3 与 Task 4
+## 10. 2026-12-07 13:37 | 大模型：DeepSeek-V4.1-Flash | 执行 Task 3 与 Task 4
 
 **提示词全文**
 
@@ -166,7 +166,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 11. 2026-12-07 13:52 | 推送仓库到 GitHub
+## 11. 2026-12-07 13:52 | 大模型：DeepSeek-V4.1-Flash | 推送仓库到 GitHub
 
 **提示词全文**
 
@@ -182,7 +182,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 12. 2026-12-07 14:05 | 执行 Task 5：前台与公共接口
+## 12. 2026-12-07 14:05 | 大模型：DeepSeek-V4.1-Flash | 执行 Task 5：前台与公共接口
 
 **提示词全文**
 
@@ -198,7 +198,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 13. 2026-12-07 14:40 | 执行 Task 6：后台接口与统计
+## 13. 2026-12-07 14:40 | 大模型：DeepSeek-V4.1-Flash | 执行 Task 6：后台接口与统计
 
 **提示词全文**
 
@@ -214,7 +214,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 14. 2026-12-07 14:45 | 执行 Task 7：前端公共部分
+## 14. 2026-12-07 14:45 | 大模型：DeepSeek-V4.1-Flash | 执行 Task 7：前端公共部分
 
 **提示词全文**
 
@@ -230,7 +230,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 15. 2026-12-07 15:10 | 执行 Task 8：前台一级/二级/三级页面
+## 15. 2026-12-07 15:10 | 大模型：DeepSeek-V4.1-Flash | 执行 Task 8：前台一级/二级/三级页面
 
 **提示词全文**
 
@@ -246,7 +246,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 16. 2026-12-07 15:20 | 执行 Task 9：登录、注册、个人中心
+## 16. 2026-12-07 15:20 | 大模型：DeepSeek-V4.1-Flash | 执行 Task 9：登录、注册、个人中心
 
 **提示词全文**
 
@@ -263,7 +263,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 17. 2026-12-07 15:50 | 执行 Task 10：搜索页与关于页
+## 17. 2026-12-07 15:50 | 大模型：DeepSeek-V4.1-Flash | 执行 Task 10：搜索页与关于页
 
 **提示词全文**
 
@@ -279,7 +279,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 18. 2026-12-07 16:10 | 执行 Task 11：后台管理页与仪表盘
+## 18. 2026-12-07 16:10 | 大模型：DeepSeek-V4.1-Flash | 执行 Task 11：后台管理页与仪表盘
 
 **提示词全文**
 
@@ -296,7 +296,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 19. 2026-12-07 16:40 | 执行 Task 12：LLM 站内助手
+## 19. 2026-12-07 16:40 | 大模型：DeepSeek-V4.1-Flash | 执行 Task 12：LLM 站内助手
 
 **提示词全文**
 
@@ -312,7 +312,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 20. 2026-12-07 17:05 | 执行 Task 13：效果、动画与规范自查
+## 20. 2026-12-07 17:05 | 大模型：DeepSeek-V4.1-Flash | 执行 Task 13：效果、动画与规范自查
 
 **提示词全文**
 
@@ -330,7 +330,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 21. 2026-12-07 17:35 | 执行 Task 14：文档收尾与导出
+## 21. 2026-12-07 17:35 | 大模型：DeepSeek-V4.1-Flash | 执行 Task 14：文档收尾与导出
 
 **提示词全文**
 
@@ -348,7 +348,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 22. 2026-12-07 18:10 | 执行 Task 14.4：项目报告与录屏脚本
+## 22. 2026-12-07 18:10 | 大模型：DeepSeek-V4.1-Flash | 执行 Task 14.4：项目报告与录屏脚本
 
 **提示词全文**
 
@@ -365,7 +365,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 23. 2026-12-07 19:20 | 按课程模板重做项目报告
+## 23. 2026-12-07 19:20 | 大模型：DeepSeek-V4.1-Flash | 按课程模板重做项目报告
 
 **提示词全文**
 
@@ -382,7 +382,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 24. 2026-12-07 20:05 | 运行项目查看效果
+## 24. 2026-12-07 20:05 | 大模型：DeepSeek-V4.1-Flash | 运行项目查看效果
 
 **提示词全文**
 
@@ -397,7 +397,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 25. 2026-12-07 20:30 | 配置大模型、作品改为真实课程作品、封面美化
+## 25. 2026-12-07 20:30 | 大模型：DeepSeek-V4.1-Flash | 配置大模型、作品改为真实课程作品、封面美化
 
 **提示词全文**
 
@@ -415,7 +415,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 26. 2026-12-07 20:45 | 作品演示页并入项目
+## 26. 2026-12-07 20:45 | 大模型：DeepSeek-V4.1-Flash | 作品演示页并入项目
 
 **提示词全文**
 
@@ -432,7 +432,7 @@ backend/zhou_interface.md、backend/zhou_database.md 追加写入。统一响应
 
 ---
 
-## 27. 2026-12-07 21:10 | 接入真实大模型
+## 27. 2026-12-07 21:10 | 大模型：DeepSeek-V4.1-Flash | 接入真实大模型
 
 **提示词全文**
 
@@ -449,7 +449,7 @@ sk-enfyntcphjxtssbisqfemdzcjmmwehowkjcngiogmqgbhwzc
 
 ---
 
-## 28. 2026-12-07 21:30 | 交付件同步与 favicon
+## 28. 2026-12-07 21:30 | 大模型：DeepSeek-V4.1-Flash | 交付件同步与 favicon
 
 **提示词全文**
 
@@ -464,7 +464,7 @@ sk-enfyntcphjxtssbisqfemdzcjmmwehowkjcngiogmqgbhwzc
 
 ---
 
-## 29. 2026-12-07 22:05 | 刷新报告中的过时截图
+## 29. 2026-12-07 22:05 | 大模型：DeepSeek-V4.1-Flash | 刷新报告中的过时截图
 
 **提示词全文**
 
@@ -481,7 +481,7 @@ sk-enfyntcphjxtssbisqfemdzcjmmwehowkjcngiogmqgbhwzc
 
 ---
 
-## 30. 2026-12-07 22:30 | 核对「后台管理」评分项并加强鉴权状态码
+## 30. 2026-12-07 22:30 | 大模型：DeepSeek-V4.1-Flash | 核对「后台管理」评分项并加强鉴权状态码
 
 **提示词全文**
 
@@ -497,7 +497,7 @@ sk-enfyntcphjxtssbisqfemdzcjmmwehowkjcngiogmqgbhwzc
 
 ---
 
-## 31. 2026-12-07 23:00 | 修复后台入口点击闪退
+## 31. 2026-12-07 23:00 | 大模型：DeepSeek-V4.1-Flash | 修复后台入口点击闪退
 
 **提示词全文**
 
@@ -514,7 +514,7 @@ sk-enfyntcphjxtssbisqfemdzcjmmwehowkjcngiogmqgbhwzc
 
 ---
 
-## 32. 2026-12-10 14:05 | 部署到 Trae Site
+## 32. 2026-12-10 14:05 | 大模型：DeepSeek-V4.1-Flash | 部署到 Trae Site
 
 **提示词全文**
 
@@ -533,7 +533,7 @@ sk-enfyntcphjxtssbisqfemdzcjmmwehowkjcngiogmqgbhwzc
 
 ---
 
-## 33. 2026-12-10 14:25 | 按《附录A 常见错误预警》自查并清理 CDN 残留
+## 33. 2026-12-10 14:25 | 大模型：DeepSeek-V4.1-Flash | 按《附录A 常见错误预警》自查并清理 CDN 残留
 
 **提示词全文**
 
@@ -550,6 +550,24 @@ sk-enfyntcphjxtssbisqfemdzcjmmwehowkjcngiogmqgbhwzc
 - 逐条自查：`node_modules` 未被跟踪且已在 `.gitignore`；`frontend/` 无任何外链；详情页用 `URLSearchParams` 取 id 后调 `/api/works/detail`；图表数据来自 `/api/admin/stat/overview`；后台接口无 token 实测返回 HTTP 401；提示词记录 32 条；运行代码全部英文命名；根目录 `AGENTS.md` 已提交；`.env` 未入库（跟踪数 0）。
 - 清理：删除 iconfont 自动生成的示例文件 `demo/font/font_5244716_y7f6ouk7gp8/demo.css` 与 `demo_index.html`（全站无引用，含 `at.alicdn.com`、`g.alicdn.com` 等 13 处外链，是唯一残留的 CDN 引用）。保留 `iconfont.css`、`iconfont.js` 与字体文件，其 `url()` 均为本地相对路径。
 - 复查：`demo/` 内不再有 iconfont 相关外链。
+
+---
+
+## 34. 2026-12-10 14:40 | 大模型：DeepSeek-V4.1-Flash | 按附录B 提交物清单补齐记录与导出命名
+
+**提示词全文**
+
+```text
+我需要提交的东西里面还差什么吗
+（附截图：附录B 提交物清单 表 B-1：源码包、项目说明、提示词记录、接口文档、数据库文档、数据库导出）
+第一个不用管 最后我自己打包 帮我修改别的
+```
+
+**产出与修改说明**
+
+- 对照表 B-1 自查：源码包（用户自行打包）、README.md 与 AGENTS.md（齐备）、接口文档 32 条（齐备）、数据库文档 5 表 6 段 INSERT（齐备）；补齐两处不合规项。
+- 提示词记录：为全部 33 条标题补充「大模型：DeepSeek-V4.1-Flash」字段，使每条同时含时间、模型名称、提示词全文与产出说明，并同步导出件 `24001010523-周雨欣-prompt.md`。
+- 数据库导出：按清单 `学号-姓名.sql` 命名新增 `24001010523-周雨欣.sql`，与原有 `24001010523-周雨欣-database.sql` 内容一致，两种命名并存。
 
 ---
 
