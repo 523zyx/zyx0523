@@ -533,4 +533,24 @@ sk-enfyntcphjxtssbisqfemdzcjmmwehowkjcngiogmqgbhwzc
 
 ---
 
+## 33. 2026-12-10 14:25 | 按《附录A 常见错误预警》自查并清理 CDN 残留
+
+**提示词全文**
+
+```text
+帮我检查一下我有没有这些错误
+（附截图：附录A 常见错误预警 表 A-1：提交 node_modules、使用 CDN/Vue/jQuery、详情页未用 URL 传参、
+图表数据写死、未登录可直接进入后台、用带文字截图充当页面图片、提示词记录不足 10 条、
+汉字文件名或目录名、缺少 agents.md）
+先只执行第 1 项，封面截图暂时不动
+```
+
+**产出与修改说明**
+
+- 逐条自查：`node_modules` 未被跟踪且已在 `.gitignore`；`frontend/` 无任何外链；详情页用 `URLSearchParams` 取 id 后调 `/api/works/detail`；图表数据来自 `/api/admin/stat/overview`；后台接口无 token 实测返回 HTTP 401；提示词记录 32 条；运行代码全部英文命名；根目录 `AGENTS.md` 已提交；`.env` 未入库（跟踪数 0）。
+- 清理：删除 iconfont 自动生成的示例文件 `demo/font/font_5244716_y7f6ouk7gp8/demo.css` 与 `demo_index.html`（全站无引用，含 `at.alicdn.com`、`g.alicdn.com` 等 13 处外链，是唯一残留的 CDN 引用）。保留 `iconfont.css`、`iconfont.js` 与字体文件，其 `url()` 均为本地相对路径。
+- 复查：`demo/` 内不再有 iconfont 相关外链。
+
+---
+
 > 后续开发指令将继续追加于此文件。
