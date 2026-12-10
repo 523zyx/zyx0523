@@ -31,3 +31,6 @@ Thumbs.db
 
 # Word 临时锁文件
 ~$*
+
+# 数据库导出备份（交付件由 zhou_database.md 汇总，备份不入库）
+backend/zhou_portfolio_dump_*.sql
