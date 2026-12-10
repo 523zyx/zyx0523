@@ -514,4 +514,23 @@ sk-enfyntcphjxtssbisqfemdzcjmmwehowkjcngiogmqgbhwzc
 
 ---
 
+## 32. 2026-12-10 14:05 | 部署到 Trae Site
+
+**提示词全文**
+
+```text
+帮我上传treaside
+（澄清后：说错了 是traesite；可见性选择「所有人可见」）
+```
+
+**产出与修改说明**
+
+- 云端没有本地 MySQL，凭据 `root/zyxzyx830` 只对 `localhost` 生效，因此新增只读降级能力：`models/zhou_offline_store.js` 读取 `data/zhou_snapshot.json` 快照，`controllers/zhou_offline_controller.js` 提供列表、详情、搜索、推荐、分类、评论列表，`routes/zhou_offline_routes.js` 仅在数据库不可用时挂载。
+- `app.js` 改为启动时先探测数据库（`zhouTestConnection`），失败或 `ZHOU_OFFLINE=1` 时启用快照模式，并以 `0.0.0.0` 监听 `PORT`（默认 9523）以适配云端健康检查；写操作统一提示「当前为云端只读演示环境」。
+- 部署：`trae-deploy` 创建站点 `个人作品展示-周雨欣`（所有人可见），FunctionWeb 类型，`build.sh` 用官方源安装依赖并把 `backend`、`frontend`、`node_modules` 复制进 `dist`，`run.sh` 前台启动 `node backend/app.js`。
+- 首次部署被内容审核拒绝（`demo/img/1.jpg`、`2.jpg`），故部署包剔除 `demo/` 目录，并在快照模式下隐藏 `demo_url`，避免线上出现 404 的「在线演示」按钮。
+- 结果：部署成功，地址 https://37oum1t9krf9gsl5owa.traesite.cn ，作品、详情、分类、评论、搜索均可正常访问。
+
+---
+
 > 后续开发指令将继续追加于此文件。

@@ -15,6 +15,7 @@
 - 图表：ECharts（本地文件）绘制分类作品数量、近 7 天新增作品
 - LLM：`chat.html` AI 助手，由后端代理调用大模型，密钥只保存在 `backend/.env`
 - 扩展页：`database.html` 数据库连接自检页（输入账号密码测试 MySQL 连通性，属扩展技术演示）
+- 在线发布：Trae Site 云端演示 https://37oum1t9krf9gsl5owa.traesite.cn （云端没有 MySQL，后端自动切换为只读快照模式，作品、分类、详情、评论、搜索可正常浏览；登录、评论发表、收藏与后台需在本地运行）
 
 ## 2. 技术架构
 
